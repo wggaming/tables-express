@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jeu des tables de multiplication chronométré | Tables Express</title>
-<meta name="description" content="Jeu pour apprendre et réviser les tables de multiplication de 1 à 10 : choisis tes tables, bats le chrono, retravaille tes erreurs. 5 parties gratuites, sans inscription, sur tablette, téléphone ou ordinateur.">
+<meta name="description" content="Jeu pour apprendre et réviser les tables de multiplication de 1 à 10 : choisis tes tables, bats le chrono, retravaille tes erreurs. 3 parties gratuites, sans inscription, sur tablette, téléphone ou ordinateur.">
 <link rel="canonical" href="https://jeux.wagramconseil.fr/jeu.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jeux Express">
 <meta property="og:title" content="Jeu des tables de multiplication chronométré | Tables Express">
-<meta property="og:description" content="Jeu pour apprendre et réviser les tables de multiplication de 1 à 10 : choisis tes tables, bats le chrono, retravaille tes erreurs. 5 parties gratuites, sans inscription, sur tablette, téléphone ou ordinateur.">
+<meta property="og:description" content="Jeu pour apprendre et réviser les tables de multiplication de 1 à 10 : choisis tes tables, bats le chrono, retravaille tes erreurs. 3 parties gratuites, sans inscription, sur tablette, téléphone ou ordinateur.">
 <meta property="og:url" content="https://jeux.wagramconseil.fr/jeu.html">
 <meta property="og:image" content="https://jeux.wagramconseil.fr/og.png">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
  "@type": "WebApplication",
  "name": "Tables Express",
  "url": "https://jeux.wagramconseil.fr/jeu.html",
- "description": "Jeu pour apprendre et réviser les tables de multiplication de 1 à 10 : choisis tes tables, bats le chrono, retravaille tes erreurs. 5 parties gratuites, sans inscription, sur tablette, téléphone ou ordinateur.",
+ "description": "Jeu pour apprendre et réviser les tables de multiplication de 1 à 10 : choisis tes tables, bats le chrono, retravaille tes erreurs. 3 parties gratuites, sans inscription, sur tablette, téléphone ou ordinateur.",
  "applicationCategory": "EducationalApplication",
  "applicationSubCategory": "Jeu éducatif",
  "operatingSystem": "Tous (navigateur web)",
@@ -269,7 +269,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   var PAYMENT_URL = 'https://payment-links.mollie.com/payment/agDScFLzD3ujfdAKSewWo';
   var CONTACT_EMAIL = 'matthieu@wagramconseil.fr';          // lien de paiement Stripe (Payment Link), à coller entre les guillemets
   var PRICE_LABEL = '4,99 €';    // prix affiché sur le bouton
-  var FREE_PLAYS = 5;            // nombre de parties gratuites
+  var FREE_PLAYS = 3;            // nombre de parties gratuites
   var cfg = load('te-cfg', { t: 30, g: 2, b: 3 });
   var START_TIME = clamp(cfg.t, 10, 90, 30), GOOD = clamp(cfg.g, 0, 5, 2), BAD = clamp(cfg.b, 0, 10, 3), MAX_TIME = 99;
   function clamp(v, lo, hi, d) { v = Number(v); return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; }
@@ -611,7 +611,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   <summary style="cursor:pointer;font-weight:700;text-align:center">Pour les parents : comment marche Tables Express ?</summary>
   <p style="margin:10px 0 0">Tables Express fait réviser les tables de multiplication de 1 à 10 en parties de quelques secondes à quelques minutes. L'enfant choisit les tables à travailler, puis répond avant la fin du chrono : une bonne réponse redonne du temps, une erreur en retire.</p>
   <p style="margin:10px 0 0">À la fin de la partie, la liste des calculs ratés s'affiche avec leur résultat, pour savoir quoi retravailler. Le record personnel donne envie de rejouer. Idéal en CE1, CE2 et pour entretenir les tables jusqu'au CM2.</p>
-  <p style="margin:10px 0 0">5 parties gratuites, sans compte ni publicité. Les scores restent sur l'appareil.</p>
+  <p style="margin:10px 0 0">3 parties gratuites, sans compte ni publicité. Les scores restent sur l'appareil.</p>
   <p style="margin:10px 0 0">Fiches et astuces par table : <a href="table-de-1.html" style="color:inherit">1</a> · <a href="table-de-2.html" style="color:inherit">2</a> · <a href="table-de-3.html" style="color:inherit">3</a> · <a href="table-de-4.html" style="color:inherit">4</a> · <a href="table-de-5.html" style="color:inherit">5</a> · <a href="table-de-6.html" style="color:inherit">6</a> · <a href="table-de-7.html" style="color:inherit">7</a> · <a href="table-de-8.html" style="color:inherit">8</a> · <a href="table-de-9.html" style="color:inherit">9</a> · <a href="table-de-10.html" style="color:inherit">10</a></p>
   <p style="margin:10px 0 0"><a href="index.html" style="color:inherit">Les deux jeux et les questions des parents</a></p>
 </details>
