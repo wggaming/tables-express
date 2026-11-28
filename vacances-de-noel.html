@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Réviser les tables de multiplication pendant les vacances de Noël : 10 jours, 10 minutes par jour</title>
+<link rel="canonical" href="https://jeux.wagramconseil.fr/vacances-de-noel.html">
+<meta name="description" content="Un programme de 10 jours, 10 minutes par jour, pour réviser les tables de multiplication pendant les vacances de Noël 2026 (19 décembre au 4 janvier), avec un jeu chronométré gratuit.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Jeux Express">
+<meta property="og:title" content="Les tables de multiplication en 10 jours, pendant les vacances de Noël">
+<meta property="og:description" content="Un programme de 10 jours, 10 minutes par jour, pour réviser les tables de multiplication pendant les vacances de Noël 2026 (19 décembre au 4 janvier), avec un jeu chronométré gratuit.">
+<meta property="og:url" content="https://jeux.wagramconseil.fr/vacances-de-noel.html">
+<meta property="og:image" content="https://jeux.wagramconseil.fr/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root {
+  --bg: #e9efff;
+  --card: #ffffff;
+  --ink: #1b2150;
+  --muted: #565e92;
+  --violet: #6c4dff;
+  --coral: #e8434a;
+  --sun: #ffc83d;
+  --mint: #12b886;
+  --line: #d5dcf5;
+  --key: #f3f5ff;
+  --display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Nunito", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12153a; --card: #1d2252; --ink: #f1f3ff; --muted: #a9b0e0;
+    --violet: #8f78ff; --coral: #ff7b7f; --cta: #d33b44; --sun: #ffd25e; --mint: #3fd5a6;
+    --line: #333a7a; --key: #272e68; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12153a; --card: #1d2252; --ink: #f1f3ff; --muted: #a9b0e0;
+  --violet: #8f78ff; --coral: #ff7b7f; --cta: #d33b44; --sun: #ffd25e; --mint: #3fd5a6;
+  --line: #333a7a; --key: #272e68; color-scheme: dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 56px;display:flex;flex-direction:column;gap:20px}
+h1,h2{font-family:var(--display);line-height:1.1;margin:0}
+h1{font-size:clamp(34px,7vw,52px);font-weight:800}
+h1 span{color:var(--violet)}
+h2{font-size:26px;font-weight:800}
+p{margin:0}
+a{color:var(--violet)}
+.top{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+.top a{color:var(--muted);text-decoration:none}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.tbl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 20px}
+.tbl li{display:flex;justify-content:space-between;font:800 24px var(--display);border-bottom:2px dashed var(--line);padding:4px 2px}
+.tbl b{color:var(--violet)}
+.btn{display:inline-flex;justify-content:center;align-items:center;font:800 20px var(--display);padding:14px 24px;border-radius:16px;background:var(--coral);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{background:var(--cta)}}
+ul.tips{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.other{display:flex;flex-wrap:wrap;gap:8px}
+.other a{font:800 18px var(--display);min-width:44px;text-align:center;padding:8px 10px;border-radius:12px;background:var(--key);border:2px solid var(--line);color:var(--ink);text-decoration:none}
+.other a[aria-current]{background:var(--violet);border-color:var(--violet);color:#fff}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{font-weight:800;cursor:pointer}
+details p{color:var(--muted);margin-top:6px}
+footer{text-align:center;font-size:13px;color:var(--muted)}
+footer a{color:inherit}
+.plan{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.plan li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--key);border:2px solid var(--line)}
+.plan input{width:26px;height:26px;flex:none;margin-top:2px;accent-color:var(--mint)}
+.plan b{font-family:var(--display);font-size:19px}
+.plan a{font-weight:800}
+.plan li.done{opacity:.6}
+.bar{height:14px;border-radius:8px;background:var(--key);border:2px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--mint);transition:width .3s}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.btn.alt{background:var(--violet)}
+@media (max-width:420px){.tbl{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Réviser les tables de multiplication pendant les vacances de Noël","description":"Un programme de 10 jours, 10 minutes par jour, pour réviser les tables de multiplication pendant les vacances de Noël 2026 (19 décembre au 4 janvier), avec un jeu chronométré gratuit.","url":"https://jeux.wagramconseil.fr/vacances-de-noel.html","inLanguage":"fr-FR","educationalLevel":"Primaire","learningResourceType":"Programme de révision","teaches":"Tables de multiplication","isAccessibleForFree":true,"timeRequired":"PT10M","publisher":{"@type":"Organization","name":"WG Conseil","url":"https://wagramconseil.fr/"}}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a href="index.html">← Jeux Express</a><a href="jeu.html">Jouer</a></nav>
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <h1>Les tables en <span>10 jours</span>, pendant les vacances de Noël</h1>
+    <p style="color:var(--muted)">Dix minutes par jour, pas plus. Une table par jour, une partie de jeu chronométré, et l'enfant reprend l'école en janvier avec ses tables en tête. Les vacances vont du samedi 19 décembre 2026 au lundi 4 janvier 2027 : il reste des jours pour souffler.</p>
+  </header>
+  <section class="card" aria-labelledby="p">
+    <h2 id="p">Le programme</h2>
+    <p style="color:var(--muted);font-size:15px">Cochez chaque jour réussi : la progression reste sur cet appareil.</p>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <p id="count" style="font-weight:800">0 jour sur 10</p>
+    <ul class="plan"><li><input type="checkbox" id="j1" aria-label="Jour 1 fait"><div><b>Jour 1 · Échauffement : tables de 2, 3 et 5</b><br>Une partie sur la table de 2, puis une sur la 3 et une sur la 5. Ce sont les plus faciles : on prend confiance. <a href="jeu.html?table=2" class="go" data-j="1">C'est parti</a></div></li><li><input type="checkbox" id="j2" aria-label="Jour 2 fait"><div><b>Jour 2 · La table de 4</b><br>Astuce : c'est le double du double. Lire la fiche, puis une partie. <a href="table-de-4.html" class="go" data-j="2">C'est parti</a></div></li><li><input type="checkbox" id="j3" aria-label="Jour 3 fait"><div><b>Jour 3 · La table de 6</b><br>Lire la fiche, puis une partie. Repérer les 2 calculs ratés et les écrire sur un post-it. <a href="table-de-6.html" class="go" data-j="3">C'est parti</a></div></li><li><input type="checkbox" id="j4" aria-label="Jour 4 fait"><div><b>Jour 4 · La table de 9</b><br>L'astuce des doigts marche à tous les coups. Une partie pour vérifier. <a href="table-de-9.html" class="go" data-j="4">C'est parti</a></div></li><li><input type="checkbox" id="j5" aria-label="Jour 5 fait"><div><b>Jour 5 · Bilan de la semaine</b><br>Une partie avec toutes les tables déjà vues. Noter le score : c'est le record à battre. <a href="jeu.html" class="go" data-j="5">C'est parti</a></div></li><li><input type="checkbox" id="j6" aria-label="Jour 6 fait"><div><b>Jour 6 · La table de 7</b><br>La plus redoutée, mais il ne reste que 7 × 7, 7 × 8 et 7 × 9 à vraiment apprendre. <a href="table-de-7.html" class="go" data-j="6">C'est parti</a></div></li><li><input type="checkbox" id="j7" aria-label="Jour 7 fait"><div><b>Jour 7 · La table de 8</b><br>Astuce : c'est le double de la table de 4. Une partie. <a href="table-de-8.html" class="go" data-j="7">C'est parti</a></div></li><li><input type="checkbox" id="j8" aria-label="Jour 8 fait"><div><b>Jour 8 · Les pièges</b><br>7 × 8 = 56, 6 × 7 = 42, 8 × 6 = 48 : les trois calculs les plus souvent ratés. Les dire à voix haute, puis une partie. <a href="table-de-7.html" class="go" data-j="8">C'est parti</a></div></li><li><input type="checkbox" id="j9" aria-label="Jour 9 fait"><div><b>Jour 9 · Le grand mélange</b><br>Une partie avec toutes les tables de 2 à 9, puis une partie de Calcul Express pour varier. <a href="jeu.html" class="go" data-j="9">C'est parti</a></div></li><li><input type="checkbox" id="j10" aria-label="Jour 10 fait"><div><b>Jour 10 · Le défi en famille</b><br>Chacun fait une partie, enfant contre parents. Qui bat le record du jour 5 ? <a href="jeu.html" class="go" data-j="10">C'est parti</a></div></li></ul>
+  </section>
+  <section class="card">
+    <h2>Pourquoi 10 minutes suffisent</h2>
+    <ul class="tips">
+      <li>Une révision courte et régulière marche mieux qu'une longue séance la veille de la rentrée.</li>
+      <li>Le chrono transforme la révision en défi : l'enfant redemande souvent « encore une ».</li>
+      <li>À la fin de chaque partie, les calculs ratés s'affichent : c'est là qu'il faut insister.</li>
+    </ul>
+  </section>
+  <section class="card" style="align-items:flex-start">
+    <h2>Partager le programme</h2>
+    <p>Pour les cousins, la classe ou le groupe de parents.</p>
+    <div class="row"><a class="btn" href="jeu.html" id="play">Commencer le jour 1</a><button class="btn alt" id="share" type="button" style="border:0;cursor:pointer">Partager</button></div>
+    <p id="shared" style="color:var(--muted);font-size:15px" role="status"></p>
+  </section>
+  <section class="card">
+    <h2>Les fiches par table</h2>
+    <div class="other"><a href="table-de-1.html">1</a> <a href="table-de-2.html">2</a> <a href="table-de-3.html">3</a> <a href="table-de-4.html">4</a> <a href="table-de-5.html">5</a> <a href="table-de-6.html">6</a> <a href="table-de-7.html">7</a> <a href="table-de-8.html">8</a> <a href="table-de-9.html">9</a> <a href="table-de-10.html">10</a></div>
+    <p style="font-size:15px;color:var(--muted)">5 parties offertes par jeu, puis 4,99 € une seule fois pour jouer sans limite. Enseignants : <a href="enseignants.html">licence classe</a>.</p>
+  </section>
+  <footer>© 2026 WG Conseil · <a href="index.html">Jeux Express</a> · <a href="legal.html">Mentions légales, CGV, confidentialité</a></footer>
+</div>
+<script src="stats.js"></script>
+<script>
+(function () {
+  var KEY = 'noel2026';
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  var st = load();
+  var boxes = document.querySelectorAll('.plan input');
+  function render() {
+    var n = 0;
+    Array.prototype.forEach.call(boxes, function (b) { b.checked = !!st[b.id]; b.closest('li').classList.toggle('done', b.checked); if (b.checked) n++; });
+    document.getElementById('bar').style.width = (n * 10) + '%';
+    document.getElementById('count').textContent = n === 10 ? 'Bravo, les 10 jours sont faits !' : n + (n > 1 ? ' jours' : ' jour') + ' sur 10';
+  }
+  Array.prototype.forEach.call(boxes, function (b) {
+    b.addEventListener('change', function () { st[b.id] = b.checked; save(st); render(); if (b.checked && window.track) track('noel-' + b.id + '-fait'); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.plan a.go'), function (a) {
+    a.addEventListener('click', function () { if (window.track) track('noel-j' + a.getAttribute('data-j') + '-clic'); });
+  });
+  document.getElementById('play').addEventListener('click', function () { if (window.track) track('noel-commencer'); });
+  var url = 'https://jeux.wagramconseil.fr/vacances-de-noel.html';
+  var text = 'Les tables de multiplication en 10 jours, 10 minutes par jour, pendant les vacances de Noël : ';
+  document.getElementById('share').addEventListener('click', function () {
+    if (window.track) track('noel-partage');
+    if (navigator.share) { navigator.share({ title: 'Les tables en 10 jours', text: text, url: url }).catch(function () {}); return; }
+    var done = function () { document.getElementById('shared').textContent = 'Lien copié : collez-le où vous voulez.'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(text + url).then(done, function () { window.open('https://wa.me/?text=' + encodeURIComponent(text + url)); });
+    else window.open('https://wa.me/?text=' + encodeURIComponent(text + url));
+  });
+  render();
+})();
+</script>
+</body>
+</html>
