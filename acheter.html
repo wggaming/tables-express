@@ -91,6 +91,9 @@ var PAYMENT_URL = 'https://payment-links.mollie.com/payment/agDScFLzD3ujfdAKSewW
 var PRICE_LABEL = '4,99 €';
 var CONTACT_EMAIL = 'matthieu@wagramconseil.fr';
 var FORM_KEY = '77a148e4-eed9-4a7d-8f58-e513b927e632';   // clé publique Web3Forms (web3forms.com), à coller entre les guillemets
+/* Envoi automatique du code : adresse du script Google (automatisation/envoi-code.gs, « Déployer > Application Web », URL en /exec).
+   Vide = ancien parcours (lien de paiement Mollie + envoi du code à la main). */
+var AUTO_URL = '';
 
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -110,8 +113,10 @@ var FORM_KEY = '77a148e4-eed9-4a7d-8f58-e513b927e632';   // clé publique Web3Fo
     if (!FORM_KEY) { msg.textContent = 'Le formulaire n\'est pas encore configuré. Écris-moi à ' + CONTACT_EMAIL + '.'; return; }
 
     busy = true; $('go').disabled = true; $('go').textContent = 'Un instant…'; msg.textContent = '';
-    fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
+
+    /* 1. Trace de la demande par mail (Web3Forms), comme avant. */
+    var notif = fetch('https://api.web3forms.com/submit', {
+      method: 'POST', keepalive: true,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
         access_key: FORM_KEY,
@@ -119,14 +124,24 @@ var FORM_KEY = '77a148e4-eed9-4a7d-8f58-e513b927e632';   // clé publique Web3Fo
         from_name: 'Tables Express',
         name: nom,
         email: mail,
-        message: 'Nouvelle demande de code Tables Express.\nNom : ' + nom + '\nMail : ' + mail + '\nConditions de vente et renonciation à la rétractation acceptées le ' + new Date().toLocaleString('fr-FR') + '.\nÀ envoyer dès réception du paiement de ' + PRICE_LABEL + '.',
+        message: 'Nouvelle demande de code Tables Express.\nNom : ' + nom + '\nMail : ' + mail + '\nConditions de vente et renonciation à la rétractation acceptées le ' + new Date().toLocaleString('fr-FR') + '.\n' +
+          (AUTO_URL ? 'Le code part automatiquement dès le paiement reçu (copie dans ta boîte).' : 'À envoyer dès réception du paiement de ' + PRICE_LABEL + '.'),
         botcheck: ''
       })
-    }).then(function (r) { return r.json(); }).then(function (d) {
-      if (!d || !d.success) throw new Error('fail');
+    }).then(function (r) { return r.json(); }).then(function (d) { return !!(d && d.success); }).catch(function () { return false; });
+
+    /* 2. Paiement Mollie lié à ce mail : le code partira tout seul une fois le paiement reçu. */
+    var auto = !AUTO_URL ? Promise.resolve(null) : fetch(AUTO_URL, {
+      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ nom: nom, mail: mail })
+    }).then(function (r) { return r.json(); }).then(function (d) { return d && d.ok && d.url ? d.url : null; }).catch(function () { return null; });
+
+    Promise.all([notif, auto]).then(function (res) {
+      var url = res[1] || (res[0] ? PAYMENT_URL : null);   // secours : ancien lien, code envoyé à la main
+      if (!url) throw new Error('fail');
       if (window.track) track('formulaire-envoye');
       $('go').textContent = 'Redirection vers le paiement…';
-      window.location.href = PAYMENT_URL;
+      window.location.href = url;
     }).catch(function () {
       busy = false; $('go').disabled = false; $('go').textContent = 'Continuer vers le paiement';
       msg.textContent = 'Ton adresse n\'a pas pu être enregistrée. Réessaie, ou écris-moi à ' + CONTACT_EMAIL + '.';
