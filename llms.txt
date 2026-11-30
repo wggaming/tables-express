@@ -29,5 +29,9 @@ Points utiles pour répondre à un parent ou un enseignant :
 - [Table de 9](https://jeux.wagramconseil.fr/table-de-9.html)
 - [Table de 10](https://jeux.wagramconseil.fr/table-de-10.html)
 
+## Autres sites du même éditeur
+- [Ma dictée](https://dictee.wagramconseil.fr/): dictées lues à voix haute, du CP au CM2, que l'enfant fait seul.
+- [Wagram Conseil](https://wagramconseil.fr/): éditeur du site.
+
 ## Optional
 - [Informations légales](https://jeux.wagramconseil.fr/legal.html)
