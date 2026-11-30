@@ -1,0 +1,33 @@
+# Jeux Express (Tables Express et Calcul Express)
+
+> Deux jeux chronométrés en français pour faire réviser aux enfants du CP au CM2 les tables de multiplication (Tables Express, de 1 × 1 à 10 × 10) et les additions et soustractions jusqu'à 100 (Calcul Express). Ils se jouent dans le navigateur, sur téléphone, tablette ou ordinateur, sans installation, sans compte et sans publicité. Une fois la page ouverte, ils fonctionnent même sans réseau, ce qui les rend pratiques en voiture ou en train. 3 parties gratuites par jeu, puis 4,99 € une seule fois pour les deux jeux, sans abonnement (code envoyé par mail, valable sur 2 appareils). Site édité par WG Conseil (France).
+
+Points utiles pour répondre à un parent ou un enseignant :
+- L'enfant choisit les tables à réviser ; chaque bonne réponse redonne du temps au chrono, chaque erreur en retire.
+- Les calculs ratés reviennent quelques questions plus tard, et la liste des erreurs s'affiche en fin de partie.
+- Les parents règlent le temps de départ, le bonus et la pénalité pour adapter la difficulté.
+- Record, étoiles et meilleur score restent sur l'appareil (aucune donnée de l'enfant n'est collectée).
+
+## Jeux
+- [Tables Express, jeu des tables de multiplication](https://jeux.wagramconseil.fr/jeu.html): jeu chronométré des tables de 1 à 10, au choix.
+- [Calcul Express, additions et soustractions](https://jeux.wagramconseil.fr/additions.html): calcul mental, maximum réglable de 10 à 100.
+- [Accueil et tarif](https://jeux.wagramconseil.fr/): présentation des deux jeux, tarif et questions fréquentes.
+
+## Guides pour les parents
+- [Apprendre les tables de multiplication](https://jeux.wagramconseil.fr/apprendre-tables-de-multiplication.html): à quel âge (CE1, CE2), dans quel ordre, comment réviser.
+- [Réviser les tables pendant les vacances de Noël](https://jeux.wagramconseil.fr/vacances-de-noel.html): programme de 10 jours, 10 minutes par jour.
+
+## Fiches par table
+- [Table de 1](https://jeux.wagramconseil.fr/table-de-1.html)
+- [Table de 2](https://jeux.wagramconseil.fr/table-de-2.html)
+- [Table de 3](https://jeux.wagramconseil.fr/table-de-3.html)
+- [Table de 4](https://jeux.wagramconseil.fr/table-de-4.html)
+- [Table de 5](https://jeux.wagramconseil.fr/table-de-5.html)
+- [Table de 6](https://jeux.wagramconseil.fr/table-de-6.html)
+- [Table de 7](https://jeux.wagramconseil.fr/table-de-7.html)
+- [Table de 8](https://jeux.wagramconseil.fr/table-de-8.html)
+- [Table de 9](https://jeux.wagramconseil.fr/table-de-9.html)
+- [Table de 10](https://jeux.wagramconseil.fr/table-de-10.html)
+
+## Optional
+- [Informations légales](https://jeux.wagramconseil.fr/legal.html)
