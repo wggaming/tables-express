@@ -96,6 +96,12 @@ button:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
 .logo { font-size: 44px; line-height: 1; color: var(--violet); }
 .logo span { color: var(--coral); }
 .sub { color: var(--muted); margin: 6px 0 18px; }
+.opts { margin: 14px 0 0; }
+.opts > summary { cursor: pointer; list-style: none; margin: 0; padding: 6px 0; }
+.opts > summary::-webkit-details-marker { display: none; }
+.opts > summary::after { content: " ▾"; }
+.opts[open] > summary::after { content: " ▴"; }
+.opts[open] > summary { margin-bottom: 8px; }
 .label { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 800; margin: 0 0 8px; }
 .chips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
 .chip { background: var(--key); border-radius: 14px; padding: 12px 0; font-family: var(--display); font-weight: 800; font-size: 22px; box-shadow: 0 3px 0 var(--line); }
@@ -194,14 +200,6 @@ a.cta { display: block; text-align: center; text-decoration: none; }
       <button class="link" id="noneBtn" type="button">Tout effacer</button>
     </div>
 
-    <p class="label">Réglages de la partie</p>
-    <div class="set" id="settings"></div>
-
-    <ul class="rules">
-      <li>Réponds en moins de 4 secondes pour des <b>points bonus</b>, et enchaîne pour le <b>combo</b>.</li>
-      <li>Un calcul raté revient quelques questions plus tard.</li>
-    </ul>
-
     <button class="cta" id="start" type="button">C'est parti !</button>
     <div class="lock" id="lock" hidden>
       <h2>Parties gratuites terminées</h2>
@@ -216,6 +214,15 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     </div>
     <p class="free" id="free"></p>
     <p class="best">Meilleur score avec ces réglages : <b id="best">0</b></p>
+    <details class="opts" id="opts">
+      <summary class="label">Réglages et règles</summary>
+      <div class="set" id="settings"></div>
+
+      <ul class="rules">
+        <li>Réponds en moins de 4 secondes pour des <b>points bonus</b>, et enchaîne pour le <b>combo</b>.</li>
+        <li>Un calcul raté revient quelques questions plus tard.</li>
+      </ul>
+    </details>
   </section>
 
   <!-- JEU -->
