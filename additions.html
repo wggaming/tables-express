@@ -284,7 +284,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 
 <div class="countdown" id="cd" hidden></div>
 
-<script src="codes.js?v=20261202"></script>
+<script src="codes.js?v=20261202b"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -725,7 +725,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     $('codemsg').textContent = 'Vérification…';
     tryUnlock($('code').value).then(function (ok) {
       if (ok) { $('codemsg').textContent = ''; if (window.track) track('code-ok-calcul'); sfx.ok(); }
-      else { $('codemsg').textContent = 'Ce code ne fonctionne pas. Vérifie-le et réessaie.'; sfx.ko(); }
+      else { $('codemsg').textContent = window.codeRefus === 'appareils' ? 'Ce code est déjà utilisé sur 3 appareils, le maximum prévu. Si c\'est une erreur, écris à matthieu@wagramconseil.fr.' : 'Ce code ne fonctionne pas. Vérifie-le et réessaie.'; sfx.ko(); }
     });
   };
   $('code').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('codeOk').click(); });
