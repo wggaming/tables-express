@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jeu des tables de multiplication chronométré | Tables Express</title>
-<meta name="description" content="Jeu pour apprendre et réviser les tables de multiplication de 1 à 10 : choisis tes tables, bats le chrono, retravaille tes erreurs. 3 parties gratuites, sans inscription, sur tablette, téléphone ou ordinateur.">
+<meta name="description" content="Jeu pour apprendre et réviser les tables de multiplication de 1 à 10 : calcule ou compare (plus grand que, plus petit que), bats le chrono, retravaille tes erreurs. 3 parties gratuites, sans inscription, sur tablette, téléphone ou ordinateur.">
 <link rel="canonical" href="https://jeux.wagramconseil.fr/jeu.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jeux Express">
 <meta property="og:title" content="Jeu des tables de multiplication chronométré | Tables Express">
-<meta property="og:description" content="Jeu pour apprendre et réviser les tables de multiplication de 1 à 10 : choisis tes tables, bats le chrono, retravaille tes erreurs. 3 parties gratuites, sans inscription, sur tablette, téléphone ou ordinateur.">
+<meta property="og:description" content="Jeu pour apprendre et réviser les tables de multiplication de 1 à 10 : calcule ou compare (plus grand que, plus petit que), bats le chrono, retravaille tes erreurs. 3 parties gratuites, sans inscription, sur tablette, téléphone ou ordinateur.">
 <meta property="og:url" content="https://jeux.wagramconseil.fr/jeu.html">
 <meta property="og:image" content="https://jeux.wagramconseil.fr/og.png">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
  "@type": "WebApplication",
  "name": "Tables Express",
  "url": "https://jeux.wagramconseil.fr/jeu.html",
- "description": "Jeu pour apprendre et réviser les tables de multiplication de 1 à 10 : choisis tes tables, bats le chrono, retravaille tes erreurs. 3 parties gratuites, sans inscription, sur tablette, téléphone ou ordinateur.",
+ "description": "Jeu pour apprendre et réviser les tables de multiplication de 1 à 10 : calcule ou compare (plus grand que, plus petit que), bats le chrono, retravaille tes erreurs. 3 parties gratuites, sans inscription, sur tablette, téléphone ou ordinateur.",
  "applicationCategory": "EducationalApplication",
  "applicationSubCategory": "Jeu éducatif",
  "operatingSystem": "Tous (navigateur web)",
@@ -154,6 +154,17 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 .combo { height: 28px; font-weight: 800; color: var(--sun); font-size: 18px; text-shadow: 0 1px 0 rgba(0,0,0,.25); }
 .q { font-size: clamp(56px, 18vw, 84px); line-height: 1.05; margin: 2px 0 6px; font-variant-numeric: tabular-nums; }
 .q .x { color: var(--coral); }
+.seg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 18px; }
+.seg button { background: var(--key); border-radius: 14px; padding: 12px 4px; font-family: var(--display); font-weight: 800; font-size: 18px; line-height: 1.15; box-shadow: 0 3px 0 var(--line); }
+.seg button[aria-pressed="true"] { background: var(--violet); color: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+.q.cmp { font-size: clamp(30px, 9vw, 50px); display: flex; align-items: center; justify-content: center; gap: .3em; white-space: nowrap; }
+.q.cmp .sym { display: inline-grid; place-items: center; width: 1.5em; height: 1.4em; border-radius: 14px; background: var(--key); border: 3px solid var(--line); color: var(--muted); }
+.q.cmp .sym.ok { border-color: #22a06b; color: #22a06b; }
+.q.cmp .sym.ko { border-color: var(--coral); color: var(--coral); }
+.ans.cmp:empty { visibility: hidden; }
+.ans.cmp { font-size: 26px; min-height: 44px; line-height: 44px; max-width: 300px; }
+.pad.cmp { grid-template-columns: repeat(3, 1fr); }
+.pad.cmp button { height: clamp(72px, 13vh, 96px); font-size: 46px; }
 .speed { height: 8px; max-width: 220px; margin: 0 auto 12px; background: var(--line); border-radius: 99px; overflow: hidden; }
 .speed > i { display: block; height: 100%; width: 100%; background: var(--sun); transform-origin: left; }
 .ans { font-family: var(--display); font-weight: 800; font-size: 52px; min-height: 70px; line-height: 70px; max-width: 220px; margin: 0 auto 12px; border-radius: 18px; background: var(--key); border: 3px solid var(--line); font-variant-numeric: tabular-nums; }
@@ -195,6 +206,8 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     <h1 class="logo">Tables <span>Express</span></h1>
     <p class="sub">Réponds vite, gagne du temps, bats ton record !</p>
 
+    <p class="label">Que veux-tu faire ?</p>
+    <div class="seg" id="modes" role="group" aria-label="Mode de jeu"></div>
     <p class="label">Quelles tables veux-tu réviser ?</p>
     <div class="chips" id="chips"></div>
     <div class="row">
@@ -224,6 +237,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
       <ul class="rules">
         <li>Réponds en moins de 4 secondes pour des <b>points bonus</b>, et enchaîne pour le <b>combo</b>.</li>
         <li>Un calcul raté revient quelques questions plus tard.</li>
+        <li>Mode <b>Comparer</b> : choisis &lt; (plus petit que), = (égal) ou &gt; (plus grand que).</li>
       </ul>
     </details>
   </section>
@@ -291,7 +305,10 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   var selected = load('te-tables', [2, 3, 4, 5, 6, 7, 8, 9, 10]);
   // jeu.html?table=7 (lien depuis les fiches table-de-N.html) : ne présélectionne que cette table
   (function () { var m = location.search.match(/[?&]table=(10|[1-9])(?:&|$)/); if (m) selected = [+m[1]]; })();
-  function bestKey() { return 'te-best-' + START_TIME + '-' + GOOD + '-' + BAD; }
+  // mode de jeu : 'calc' (trouver le résultat) ou 'cmp' (comparer avec <, =, >)
+  var mode = load('te-mode', 'calc') === 'cmp' ? 'cmp' : 'calc';
+  (function () { var m = location.search.match(/[?&]mode=(comparer|calculer)(?:&|$)/); if (m) mode = m[1] === 'comparer' ? 'cmp' : 'calc'; })();
+  function bestKey() { return 'te-best-' + START_TIME + '-' + GOOD + '-' + BAD + (mode === 'cmp' ? '-cmp' : ''); }
   var best = load(bestKey(), 0);
   var soundOn = load('te-sound', true);
   var plays = load('te-plays', 0);
@@ -353,7 +370,16 @@ a.cta { display: block; text-align: center; text-decoration: none; }
       chips.appendChild(b);
     })(n);
   }
+  var modes = $('modes');
+  [['calc', 'Calculer ×'], ['cmp', 'Comparer < = >']].forEach(function (m) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = m[1]; b.dataset.mode = m[0];
+    b.onclick = function () { mode = m[0]; best = load(bestKey(), 0); $('best').textContent = best; refreshChips(); sfx.tick(); };
+    modes.appendChild(b);
+  });
   function refreshChips() {
+    Array.prototype.forEach.call(modes.children, function (b) { b.setAttribute('aria-pressed', b.dataset.mode === mode); });
+    save('te-mode', mode);
     Array.prototype.forEach.call(chips.children, function (b, i) {
       b.setAttribute('aria-pressed', selected.indexOf(i + 1) > -1);
     });
@@ -414,18 +440,30 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     window.scrollTo(0, 0);
   }
 
-  // ---------- pavé numérique ----------
+  // ---------- pavé numérique (ou <, =, > en mode Comparer) ----------
   var pad = $('pad');
-  ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', 'OK'].forEach(function (k) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.textContent = k;
-    if (k === 'OK') b.className = 'okb';
-    b.setAttribute('aria-label', k === '⌫' ? 'Effacer' : k === 'OK' ? 'Valider' : k);
-    b.onclick = function () { press(k); };
-    pad.appendChild(b);
-  });
+  function buildPad() {
+    pad.innerHTML = '';
+    pad.className = mode === 'cmp' ? 'pad cmp' : 'pad';
+    var keys = mode === 'cmp' ? ['<', '=', '>'] : ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', 'OK'];
+    keys.forEach(function (k) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = k;
+      if (k === 'OK') b.className = 'okb';
+      b.setAttribute('aria-label', { '⌫': 'Effacer', 'OK': 'Valider', '<': 'Plus petit que', '=': 'Égal à', '>': 'Plus grand que' }[k] || k);
+      b.onclick = function () { mode === 'cmp' ? choose(k) : press(k); };
+      pad.appendChild(b);
+    });
+  }
+  buildPad();
   document.addEventListener('keydown', function (e) {
     if ($('game').hidden) return;
+    if (mode === 'cmp') {
+      if (e.key === '<' || e.key === ',' || e.key === 'ArrowLeft') choose('<');
+      else if (e.key === '>' || e.key === '.' || e.key === 'ArrowRight') choose('>');
+      else if (e.key === '=' || e.key === ' ' || e.key === 'Enter') choose('=');
+      return;
+    }
     if (e.key >= '0' && e.key <= '9') press(e.key);
     else if (e.key === 'Backspace') press('⌫');
     else if (e.key === 'Enter') press('OK');
@@ -452,7 +490,81 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     return { a: a, b: b };
   }
 
+  // ---------- mode Comparer ----------
+  // côté = { a, b } (produit a × b) ou { n } (nombre seul)
+  function val(t) { return t.n !== undefined ? t.n : t.a * t.b; }
+  function txt(t) { return t.n !== undefined ? String(t.n) : t.a + ' × ' + t.b; }
+  function html(t) { return t.n !== undefined ? String(t.n) : t.a + ' <span class="x">×</span> ' + t.b; }
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function prod() {
+    var a = selected[rnd(selected.length)], b = 1 + rnd(10);
+    return Math.random() < .5 ? { a: a, b: b } : { a: b, b: a };
+  }
+  function pickCompare() {
+    if (G.retry.length && G.asked >= G.retry[0].at) return G.retry.shift().q;
+    var L, R, key, tries = 0;
+    do {
+      L = prod(); var p = val(L), r = Math.random();
+      if (r < .2) {
+        // égalité : même produit écrit autrement (4 × 6 = 3 × 8, 6 × 7 = 7 × 6) ou le résultat lui-même
+        var alt = [];
+        for (var c = 1; c <= 10; c++) if (p % c === 0 && p / c <= 10 && c !== L.a) alt.push({ a: c, b: p / c });
+        R = alt.length && Math.random() < .7 ? alt[rnd(alt.length)] : { n: p };
+      } else if (r < .55) {
+        // un nombre proche du résultat
+        var d = 1 + rnd(Math.max(3, Math.min(10, Math.round(p / 5))));
+        R = { n: Math.max(0, p + (Math.random() < .5 ? -d : d)) };
+      } else {
+        // un autre produit, de préférence proche (le piège : 6 × 7 et 5 × 8)
+        var best2 = null;
+        for (var k = 0; k < 8; k++) {
+          var c2 = 1 + rnd(10), d2 = 1 + rnd(10);
+          if (c2 * d2 === p) continue;
+          var o = Math.random() < .5 ? { a: c2, b: d2 } : { a: d2, b: c2 };
+          if (!best2 || Math.abs(val(o) - p) < Math.abs(val(best2) - p)) best2 = o;
+        }
+        R = best2 || { n: p + 1 };
+      }
+      if (Math.random() < .5) { var t = L; L = R; R = t; }
+      if (L.n !== undefined && R.n !== undefined) { R = L; L = prod(); }
+      key = txt(L) + '|' + txt(R); tries++;
+    } while (key === G.lastKey && tries < 12);
+    return { L: L, R: R };
+  }
+  function sign(q) { var x = val(q.L), y = val(q.R); return x < y ? '<' : x > y ? '>' : '='; }
+  function nextCompare() {
+    var q = pickCompare();
+    G.cur = q; G.lastKey = txt(q.L) + '|' + txt(q.R);
+    G.locked = false; G.qStart = performance.now();
+    $('q').className = 'q big cmp';
+    $('q').innerHTML = '<span>' + html(q.L) + '</span><span class="sym" id="sym">?</span><span>' + html(q.R) + '</span>';
+    $('ans').className = 'ans cmp'; $('ans').textContent = '';
+  }
+  function choose(k) {
+    if (!G || G.locked || G.over) return;
+    var q = G.cur, good = sign(q);
+    var secs = (performance.now() - G.qStart) / 1000;
+    G.asked++; G.locked = true;
+    var sym = $('sym');
+    if (k === good) {
+      sym.textContent = k; sym.className = 'sym ok';
+      win(secs);
+      setTimeout(function () { if (!G.over) nextQuestion(); }, 350);
+    } else {
+      sym.textContent = good; sym.className = 'sym ko';
+      lose();
+      var key = txt(q.L) + ' ' + good + ' ' + txt(q.R);
+      G.missed[key] = { line: html(q.L) + ' ' + good.replace('<', '&lt;').replace('>', '&gt;') + ' ' + html(q.R), why: val(q.L) + ' ' + good + ' ' + val(q.R) };
+      G.retry.push({ q: q, at: G.asked + 3 + rnd(3) });
+      $('ans').className = 'ans cmp ko';
+      $('ans').textContent = val(q.L) + ' ' + good + ' ' + val(q.R);
+      setTimeout(function () { if (!G.over) nextQuestion(); }, 1400);
+    }
+  }
+
   function nextQuestion() {
+    if (mode === 'cmp') return nextCompare();
+    $('q').className = 'q big';
     var q = pickQuestion();
     G.cur = q; G.lastKey = q.a + 'x' + q.b;
     G.typed = ''; G.locked = false; G.qStart = performance.now();
@@ -483,29 +595,35 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     G.asked++;
     G.locked = true;
     if (parseInt(G.typed, 10) === good) {
-      G.ok++; G.streak++; G.bestCombo = Math.max(G.bestCombo, G.streak);
-      G.sumTime += secs;
-      var bonus = secs < 2 ? 10 : secs < 4 ? 5 : 0;
-      var mult = Math.min(4, 1 + Math.floor(G.streak / 5));
-      G.score += (10 + bonus) * mult;
-      G.time = Math.min(MAX_TIME, G.time + GOOD);
-      floatMsg('+' + GOOD + ' s', 'good');
       $('ans').className = 'ans ok';
-      (bonus === 10 ? sfx.fast : sfx.ok)();
-      updateHud();
+      win(secs);
       setTimeout(function () { if (!G.over) nextQuestion(); }, 220);
     } else {
-      G.streak = 0;
-      G.time = Math.max(0, G.time - BAD);
-      floatMsg('−' + BAD + ' s', 'bad');
-      G.missed[q.a + 'x' + q.b] = { a: q.a, b: q.b };
+      lose();
+      G.missed[q.a + 'x' + q.b] = { line: q.a + ' × ' + q.b + ' = <em>' + good + '</em>' };
       G.retry.push({ a: q.a, b: q.b, at: G.asked + 3 + Math.floor(Math.random() * 3) });
       $('ans').className = 'ans ko';
-      $('ans').textContent = q.a * q.b;
-      sfx.ko();
-      updateHud();
+      $('ans').textContent = good;
       setTimeout(function () { if (!G.over) nextQuestion(); }, 1000);
     }
+  }
+  function win(secs) {
+    G.ok++; G.streak++; G.bestCombo = Math.max(G.bestCombo, G.streak);
+    G.sumTime += secs;
+    var bonus = secs < 2 ? 10 : secs < 4 ? 5 : 0;
+    var mult = Math.min(4, 1 + Math.floor(G.streak / 5));
+    G.score += (10 + bonus) * mult;
+    G.time = Math.min(MAX_TIME, G.time + GOOD);
+    floatMsg('+' + GOOD + ' s', 'good');
+    (bonus === 10 ? sfx.fast : sfx.ok)();
+    updateHud();
+  }
+  function lose() {
+    G.streak = 0;
+    G.time = Math.max(0, G.time - BAD);
+    floatMsg('−' + BAD + ' s', 'bad');
+    sfx.ko();
+    updateHud();
   }
 
   function updateHud() {
@@ -542,12 +660,13 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     if (!selected.length) return;
     if (!unlocked && plays >= FREE_PLAYS) { show('menu'); refreshAccess(); return; }
     if (!unlocked) { plays++; save('te-plays', plays); }
-    track('partie-tables' + (unlocked ? '-payant' : '-gratuit'));
+    track('partie-' + (mode === 'cmp' ? 'comparer' : 'tables') + (unlocked ? '-payant' : '-gratuit'));
+    buildPad();
     G = { time: START_TIME, score: 0, ok: 0, asked: 0, streak: 0, bestCombo: 0, sumTime: 0, retry: [], missed: {}, locked: true, over: false, last: performance.now(), lastKey: '', lastTick: -1 };
     show('game');
     $('clock').textContent = START_TIME;
     updateHud();
-    $('q').textContent = ''; $('ans').textContent = ''; $('ans').className = 'ans';
+    $('q').textContent = ''; $('q').className = 'q big'; $('ans').textContent = ''; $('ans').className = mode === 'cmp' ? 'ans cmp' : 'ans';
     var cd = $('cd'), n = 3;
     cd.hidden = false; cd.textContent = n; sfx.tick();
     var iv = setInterval(function () {
@@ -589,7 +708,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     var keys = Object.keys(G.missed);
     keys.forEach(function (k) {
       var m = G.missed[k], li = document.createElement('li');
-      li.innerHTML = m.a + ' × ' + m.b + ' = <em>' + (m.a * m.b) + '</em>';
+      li.innerHTML = m.line + (m.why ? ' <em>(' + m.why.replace('<', '&lt;').replace('>', '&gt;') + ')</em>' : '');
       list.appendChild(li);
     });
     $('reviewBox').hidden = keys.length === 0;
@@ -620,6 +739,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 <details class="parents" style="max-width:640px;margin:24px auto 0;padding:0 16px;font-size:15px;line-height:1.55;opacity:.85">
   <summary style="cursor:pointer;font-weight:700;text-align:center">Pour les parents : comment marche Tables Express ?</summary>
   <p style="margin:10px 0 0">Tables Express fait réviser les tables de multiplication de 1 à 10 en parties de quelques secondes à quelques minutes. L'enfant choisit les tables à travailler, puis répond avant la fin du chrono : une bonne réponse redonne du temps, une erreur en retire.</p>
+  <p style="margin:10px 0 0">Le mode Comparer fait choisir entre &lt; (plus petit que), = (égal à) et &gt; (plus grand que), par exemple 6 × 7 ? 5 × 8 ou 4 × 6 ? 3 × 8 : il entraîne à la fois les tables et la comparaison des nombres vue au CP et au CE1.</p>
   <p style="margin:10px 0 0">À la fin de la partie, la liste des calculs ratés s'affiche avec leur résultat, pour savoir quoi retravailler. Le record personnel donne envie de rejouer. Idéal en CE1, CE2 et pour entretenir les tables jusqu'au CM2.</p>
   <p style="margin:10px 0 0">3 parties gratuites, sans compte ni publicité. Les scores restent sur l'appareil.</p>
   <p style="margin:10px 0 0">Fiches et astuces par table : <a href="table-de-1.html" style="color:inherit">1</a> · <a href="table-de-2.html" style="color:inherit">2</a> · <a href="table-de-3.html" style="color:inherit">3</a> · <a href="table-de-4.html" style="color:inherit">4</a> · <a href="table-de-5.html" style="color:inherit">5</a> · <a href="table-de-6.html" style="color:inherit">6</a> · <a href="table-de-7.html" style="color:inherit">7</a> · <a href="table-de-8.html" style="color:inherit">8</a> · <a href="table-de-9.html" style="color:inherit">9</a> · <a href="table-de-10.html" style="color:inherit">10</a></p>
