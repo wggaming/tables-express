@@ -164,6 +164,8 @@ footer a { text-underline-offset: 3px; }
 .autre-lien h2 { margin: 0; font-size: clamp(22px, 5vw, 28px); }
 .autre-lien p { margin: 0; color: var(--muted); }
 .autre-lien .btn { align-self: flex-start; }
+.autres { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 14px; }
+.autre-lien h3 { margin: 0; font-size: 22px; }
 
 @media (max-width: 820px) {
   .games { grid-template-columns: 1fr; }
@@ -310,11 +312,13 @@ footer a { text-underline-offset: 3px; }
 </script>
 </head>
 <body>
+<!-- Barre commune des jeux Wagram Conseil (même code sur jeux, dictee, geographie) -->
+<nav class="wg-jeux" aria-label="Nos jeux pour réviser"><b>Nos jeux :</b><a href="https://jeux.wagramconseil.fr/" aria-current="page" data-wg="tables" onclick="window.track&&track('barre-jeux-tables')">✖️ Tables</a><a href="https://dictee.wagramconseil.fr/" data-wg="dictee" onclick="window.track&&track('barre-jeux-dictee')">✏️ Dictée</a><a href="https://geographie.wagramconseil.fr/" data-wg="geo" onclick="window.track&&track('barre-jeux-geo')">🗺️ Géo<span class="wg-l">graphie</span></a><a href="https://geographie.wagramconseil.fr/frise.html" data-wg="histoire" onclick="window.track&&track('barre-jeux-histoire')">📜 Histoire</a></nav><style>.wg-jeux{display:flex;gap:6px;justify-content:center;overflow-x:auto;scrollbar-width:none;padding:max(8px,env(safe-area-inset-top,0px)) 10px 4px;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}.wg-jeux::-webkit-scrollbar{display:none}.wg-jeux b{flex:0 0 auto;align-self:center;font-weight:600;opacity:.7;margin-right:2px}.wg-jeux a{flex:0 0 auto;padding:7px 11px;border-radius:999px;background:rgba(127,127,127,.14);color:inherit;text-decoration:none;white-space:nowrap}.wg-jeux a:hover{background:rgba(127,127,127,.24)}.wg-jeux a[aria-current]{background:rgba(127,127,127,.34)}@media (max-width:420px){.wg-jeux{justify-content:flex-start;gap:4px;padding-left:8px;padding-right:8px;font-size:13px;letter-spacing:-.1px}.wg-jeux a{padding:6px 8px}.wg-jeux b,.wg-jeux .wg-l{display:none}}</style>
 <div class="wrap">
 
   <header class="top">
     <a class="brand" href="#">Jeux <span>Express</span></a>
-    <a class="link" href="#tarif">Tarif</a>
+    <a class="link" href="#jeux">Jouer</a>
   </header>
 
   <main>
@@ -326,9 +330,8 @@ footer a { text-underline-offset: 3px; }
         <div class="cta-row">
           <a class="btn" href="jeu.html" id="play">Jouer aux tables</a>
           <a class="btn" href="additions.html" id="play1">Jouer aux additions</a>
-          <a class="btn alt" href="#tarif">Voir le tarif</a>
         </div>
-        <p class="note">3 parties offertes par jeu, puis 4,99 € une seule fois pour les deux jeux sans limite. Pas de compte à créer, pas de publicité.</p>
+        <p class="note">Gratuit pour essayer : 3 parties par jeu. Pas de compte à créer, pas de publicité.</p>
       </div>
 
       <div class="mocks" role="img" aria-label="Aperçu des deux jeux : Tables Express avec 7 fois 8 égale 56, et Calcul Express avec 45 plus 37">
@@ -360,7 +363,7 @@ footer a { text-underline-offset: 3px; }
     <!-- DEUX JEUX -->
     <section id="jeux">
       <p class="eyebrow">Les jeux</p>
-      <h2>Deux jeux, un seul prix.</h2>
+      <h2>Deux jeux, quelques minutes par jour.</h2>
       <div class="games">
         <div class="game">
           <div class="sym">× ×  ×</div>
@@ -375,7 +378,6 @@ footer a { text-underline-offset: 3px; }
           <a class="btn" href="additions.html">Essayer</a>
         </div>
       </div>
-      <p class="same">Les deux jeux pour <span class="js-price">4,99</span> € seulement, avec un seul code.</p>
     </section>
 
     <!-- COMMENT ÇA MARCHE -->
@@ -432,39 +434,10 @@ footer a { text-underline-offset: 3px; }
       </div>
     </section>
 
-    <!-- TARIF -->
-    <section id="tarif">
-      <p class="eyebrow">Tarif</p>
-      <h2>3 parties offertes, puis 4,99 € pour jouer sans limite.</h2>
-      <div class="price-grid">
-        <div class="plan">
-          <h3>Découverte</h3>
-          <div class="amount">0 <small>€</small></div>
-          <ul>
-            <li>3 parties offertes par jeu</li>
-            <li>Tables de 1 à 10, additions et soustractions</li>
-            <li>Tous les réglages</li>
-          </ul>
-          <a class="btn alt" href="#jeux">Jouer maintenant</a>
-        </div>
-        <div class="plan main">
-          <h3>Accès illimité</h3>
-          <div class="amount"><span class="js-price">4,99</span> <small>€, une seule fois</small></div>
-          <ul>
-            <li>Les deux jeux, parties illimitées, pour toujours</li>
-            <li>Pas d'abonnement</li>
-            <li>Code envoyé par mail, valable sur 2 appareils</li>
-          </ul>
-          <a class="btn" href="#" id="buy">Me contacter</a>
-          <p class="after">Tu indiques ton nom et ton mail, tu paies, puis ton code t'est envoyé par mail.</p>
-        </div>
-      </div>
-    </section>
-
     <!-- QUESTIONS -->
     <section style="padding-top:8px;padding-bottom:8px">
   <p style="font-weight:700"><a href="apprendre-tables-de-multiplication.html">Apprendre les tables : à quel âge et comment</a> · Fiches et astuces par table de multiplication : <a href="table-de-1.html">table de 1</a> · <a href="table-de-2.html">table de 2</a> · <a href="table-de-3.html">table de 3</a> · <a href="table-de-4.html">table de 4</a> · <a href="table-de-5.html">table de 5</a> · <a href="table-de-6.html">table de 6</a> · <a href="table-de-7.html">table de 7</a> · <a href="table-de-8.html">table de 8</a> · <a href="table-de-9.html">table de 9</a> · <a href="table-de-10.html">table de 10</a></p>
-  <p style="margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)"><b>Et pour l'orthographe ?</b> <a href="https://dictee.wagramconseil.fr/" id="lien-dictee" style="font-weight:700">Ma dictée</a> lit la dictée à voix haute, phrase par phrase, du CP au CM2 : l'enfant la fait seul, sur téléphone ou tablette.</p>
+  <p style="margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)"><b>Et pour l'orthographe ?</b> <a href="https://dictee.wagramconseil.fr/" class="lien-dictee" style="font-weight:700">Ma dictée</a> lit la dictée à voix haute, phrase par phrase, du CP au CM2 : l'enfant la fait seul, sur téléphone ou tablette.</p>
 </section>
 <section>
       <p class="eyebrow">Questions fréquentes</p>
@@ -518,11 +491,24 @@ footer a { text-underline-offset: 3px; }
     </section>
 
     <section class="autre-site" aria-labelledby="autre-titre">
-      <a class="game autre-lien" href="https://dictee.wagramconseil.fr/" id="lien-dictee">
-        <h2 id="autre-titre">✏️ Aussi pour s'entraîner seul : Ma dictée</h2>
-        <p>Des dictées lues à voix haute du CP au CM2, avec un gros bouton pause et la correction affichée à la fin. Gratuit, sur téléphone et tablette.</p>
-        <span class="btn alt">Faire une dictée →</span>
-      </a>
+      <h2 id="autre-titre">Nos autres jeux pour réviser</h2>
+      <div class="autres">
+        <a class="game autre-lien lien-dictee" href="https://dictee.wagramconseil.fr/">
+          <h3>✏️ Ma dictée</h3>
+          <p>La dictée lue à voix haute, du CP au CM2 : l'enfant la fait seul, puis se corrige.</p>
+          <span class="btn alt">Faire une dictée →</span>
+        </a>
+        <a class="game autre-lien" href="https://geographie.wagramconseil.fr/" onclick="track('clic-site-geographie')">
+          <h3>🗺️ Les régions de France</h3>
+          <p>Un puzzle pour placer les 13 régions, puis la carte de France : fleuves, montagnes, départements.</p>
+          <span class="btn alt">Faire le puzzle →</span>
+        </a>
+        <a class="game autre-lien" href="https://geographie.wagramconseil.fr/frise.html" onclick="track('clic-site-frise')">
+          <h3>📜 La frise d'histoire</h3>
+          <p>Les grandes dates du CM1 et du CM2 à placer sur la frise, de Clovis à l'euro.</p>
+          <span class="btn alt">Placer les dates →</span>
+        </a>
+      </div>
     </section>
 
     <section class="final">
@@ -533,8 +519,8 @@ footer a { text-underline-offset: 3px; }
 
   <footer>
     <p>Jeux Express · <a class="js-mail" href="#">Nous contacter</a> · <a href="vacances-de-noel.html" id="lien-noel">Les tables en 10 jours pendant Noël</a> · <a href="legal.html">Mentions légales, CGV, confidentialité</a></p>
-    <p>Pour les enfants, notre autre site : <a href="https://dictee.wagramconseil.fr/">Ma dictée, lue à voix haute du CP au CM2</a></p>
-    <p>Pour les parents, nos autres simulateurs : <a href="https://frais.wagramconseil.fr/">Ce que me coûtent mes frais</a> · <a href="https://vote.wagramconseil.fr/">Ce que coûte mon vote</a> · <a href="https://freelance.wagramconseil.fr/">Simulateur freelance</a> · Édité par <a href="https://wagramconseil.fr/">Wagram Conseil</a></p>
+    <p>Nos jeux pour réviser : <a href="https://dictee.wagramconseil.fr/">Ma dictée</a> · <a href="https://geographie.wagramconseil.fr/">Les régions de France</a> · <a href="https://geographie.wagramconseil.fr/france.html">La carte de France</a> · <a href="https://geographie.wagramconseil.fr/frise.html">La frise d'histoire</a></p>
+    <p>Pour les parents, nos simulateurs gratuits : <a href="https://frais.wagramconseil.fr/">Ce que me coûtent mes frais</a> · <a href="https://vote.wagramconseil.fr/">Ce que coûte mon vote</a> · <a href="https://freelance.wagramconseil.fr/">Simulateur freelance</a> · Édité par <a href="https://wagramconseil.fr/">Wagram Conseil</a></p>
   </footer>
 </div>
 
@@ -546,7 +532,7 @@ var CONTACT_EMAIL = 'matthieu@wagramconseil.fr';  // adresse où écrire pour de
 
 (function () {
   Array.prototype.forEach.call(document.querySelectorAll('.js-price'), function (e) { e.textContent = PRICE_LABEL; });
-  var buy = document.getElementById('buy');
+  var buy = document.getElementById('buy') || document.createElement('a');
   if (PAYMENT_URL) { buy.href = 'acheter.html'; buy.textContent = 'Débloquer les deux jeux'; }
   else if (CONTACT_EMAIL) { buy.href = 'mailto:matthieu@wagramconseil.fr?subject=Tables%20Express%20-%20demande%20de%20code&body=Bonjour%2C%0A%0AJe%20souhaite%20recevoir%20un%20code%20pour%20d%C3%A9bloquer%20Tables%20Express.%0A%0AMon%20pr%C3%A9nom%20%3A%20'; }
   else { buy.href = '#tarif'; }
@@ -558,8 +544,7 @@ var CONTACT_EMAIL = 'matthieu@wagramconseil.fr';  // adresse où écrire pour de
 (function () {
   Array.prototype.forEach.call(document.querySelectorAll('a[href="jeu.html"]'), function (a) { a.addEventListener('click', function () { track('clic-jeu-tables'); }); });
   Array.prototype.forEach.call(document.querySelectorAll('a[href="additions.html"]'), function (a) { a.addEventListener('click', function () { track('clic-jeu-calcul'); }); });
-  document.getElementById('buy').addEventListener('click', function () { track('clic-debloquer-accueil'); });
-  document.getElementById('lien-dictee').addEventListener('click', function () { track('clic-site-dictee'); });
+  Array.prototype.forEach.call(document.querySelectorAll('.lien-dictee'), function (a) { a.addEventListener('click', function () { track('clic-site-dictee'); }); });
 })();
 </script>
 <script src="stats.js"></script>

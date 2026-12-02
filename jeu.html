@@ -126,6 +126,8 @@ a.btn2 { display: block; text-align: center; text-decoration: none; color: inher
 .lock { background: var(--key); border-radius: 18px; padding: 16px; text-align: center; }
 .lock h2 { font-size: 24px; margin-bottom: 6px; }
 .lock p { margin: 0 0 12px; color: var(--muted); }
+.lock .pass { margin: 14px 0 0; font-size: 15px; }
+.lock .pass a { color: inherit; font-weight: 800; }
 a.cta { display: block; text-align: center; text-decoration: none; }
 .codebox { display: flex; gap: 8px; margin-top: 14px; }
 .codebox input { flex: 1; min-width: 0; font: inherit; font-weight: 800; text-transform: uppercase; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--ink); user-select: text; -webkit-user-select: text; }
@@ -211,6 +213,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
         <button id="codeOk" type="button">Valider</button>
       </div>
       <div class="codemsg" id="codemsg" role="status"></div>
+      <p class="pass">Ou le <a href="https://geographie.wagramconseil.fr/france.html?offre=pass" onclick="track('clic-pass-tables')">Pass tous les jeux</a> à 14,99&nbsp;€ : Tables Express, Ma dictée, la carte de France et la frise d'histoire.</p>
     </div>
     <p class="free" id="free"></p>
     <p class="best">Meilleur score avec ces réglages : <b id="best">0</b></p>
@@ -303,7 +306,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     $('lock').hidden = !locked;
     if (locked && !window.__lockSeen) { window.__lockSeen = true; setTimeout(function () { if (window.track) track('blocage-tables'); }, 0); }
     $('start').hidden = locked;
-    $('free').textContent = unlocked ? 'Version complète débloquée' : left + (left > 1 ? ' parties gratuites restantes' : ' partie gratuite restante') + ', puis ' + PRICE_LABEL + ' pour jouer sans limite';
+    $('free').textContent = unlocked ? 'Version complète débloquée' : left + (left > 1 ? ' parties gratuites restantes' : ' partie gratuite restante');
     $('free').hidden = locked;
     var pay = $('pay');
     if (PAYMENT_URL) { pay.textContent = 'Débloquer pour ' + PRICE_LABEL; pay.removeAttribute('target'); pay.href = 'acheter.html'; $('mailline').hidden = false;
