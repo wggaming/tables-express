@@ -20,7 +20,31 @@
   function oldPart(serial) { var n = cyrb53(OLD + ':' + serial, 7) % 33554432, s = ''; for (var i = 0; i < 5; i++) { s = ALPHA.charAt(n % 32) + s; n = Math.floor(n / 32); } return s; }
   function norm(raw) { return String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
   function pretty(c) { return c.length === 12 ? c.slice(0, 2) + '-' + c.slice(2, 7) + '-' + c.slice(7) : c; }
+  /* Identifiant aléatoire de l'appareil (cookie partagé par tous les sites *.wagramconseil.fr) : le service de paiement accepte chaque code sur 3 appareils au plus. */
+  function appareil() {
+    try {
+      var m = document.cookie.match(/(?:^|; )wg_appareil=([a-z0-9]{8,40})/), v = m ? m[1] : localStorage.getItem('wg_appareil');
+      if (!v || !/^[a-z0-9]{8,40}$/.test(v)) { var b = new Uint8Array(12); crypto.getRandomValues(b); v = Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
+      localStorage.setItem('wg_appareil', v);
+      var dom = /(^|\.)wagramconseil\.fr$/.test(location.hostname) ? '; domain=.wagramconseil.fr' : '';
+      document.cookie = 'wg_appareil=' + v + dom + '; path=/; max-age=34560000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+      return v;
+    } catch (e) { return ''; }
+  }
+  // Plafond de 3 appareils par code, tenu par le service de paiement. Sans réseau ou en cas de panne, le code reste accepté.
+  var SERVICE = 'https://dictee-ia.wagramconseil15.workers.dev';
+  function plafond(c) {
+    return fetch(SERVICE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'appareil', code: c, appareil: appareil() }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.erreur === 'appareils') { window.codeRefus = 'appareils'; try { window.track && window.track('code-plafond'); } catch (e) {} return false; } return true; })
+      .catch(function () { return true; });
+  }
+  window.codeRefus = '';
   window.checkCode = function (raw) {
+    window.codeRefus = '';
+    return verifier(raw).then(function (ok) { return ok ? plafond(norm(raw)) : false; });
+  };
+  function verifier(raw) {
     var c = norm(raw);
     if (REVOKED.indexOf(pretty(c)) > -1) return Promise.resolve(false);
     var m = new RegExp('^' + PREFIX + '(\\d{4})([A-Z0-9]{5})$').exec(c);
@@ -31,5 +55,5 @@
       .then(function (k) { return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(SALT), iterations: ITER }, k, 64); })
       .then(function (b) { var h = Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); return !!SET[h]; })
       .catch(function () { return false; });
-  };
+  }
 })();
