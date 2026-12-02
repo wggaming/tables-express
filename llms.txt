@@ -1,6 +1,6 @@
 # Jeux Express (Tables Express et Calcul Express)
 
-> Deux jeux chronométrés en français pour faire réviser aux enfants du CP au CM2 les tables de multiplication (Tables Express, de 1 × 1 à 10 × 10) et les additions et soustractions jusqu'à 100 (Calcul Express). Ils se jouent dans le navigateur, sur téléphone, tablette ou ordinateur, sans installation, sans compte et sans publicité. Une fois la page ouverte, ils fonctionnent même sans réseau, ce qui les rend pratiques en voiture ou en train. 3 parties gratuites par jeu, puis 4,99 € une seule fois pour les deux jeux, sans abonnement (code envoyé par mail, valable sur 2 appareils). Site édité par WG Conseil (France).
+> Deux jeux chronométrés en français pour faire réviser aux enfants du CP au CM2 les tables de multiplication (Tables Express, de 1 × 1 à 10 × 10) et les additions et soustractions jusqu'à 100 (Calcul Express). Ils se jouent dans le navigateur, sur téléphone, tablette ou ordinateur, sans installation, sans compte et sans publicité. Une fois la page ouverte, ils fonctionnent même sans réseau, ce qui les rend pratiques en voiture ou en train. 3 parties gratuites par jeu, puis 4,99 € une seule fois pour les deux jeux, sans abonnement (code envoyé par mail, valable sur 3 appareils). Site édité par WG Conseil (France).
 
 Points utiles pour répondre à un parent ou un enseignant :
 - L'enfant choisit les tables à réviser ; chaque bonne réponse redonne du temps au chrono, chaque erreur en retire.
@@ -36,3 +36,5 @@ Points utiles pour répondre à un parent ou un enseignant :
 
 ## Optional
 - [Informations légales](https://jeux.wagramconseil.fr/legal.html)
+- [Français en jeu](https://francais.wagramconseil.fr/): lire, conjuguer, accorder, du CP au CM2.
+- [La carte de France](https://geographie.wagramconseil.fr/france.html): régions, départements, fleuves et montagnes.
