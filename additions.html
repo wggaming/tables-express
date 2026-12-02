@@ -373,7 +373,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     Array.prototype.forEach.call(ops.children, function (b) { b.setAttribute('aria-pressed', b.dataset.mode === mode); });
     var what = mode === 'add' ? 'Additions dont la somme ne dépasse pas ' + maxN
       : mode === 'sub' ? 'Soustractions dont le premier nombre ne dépasse pas ' + maxN
-      : mode === 'cmp' ? 'Compare deux additions, ou une addition et un nombre (total jusqu\'à ' + maxN + ') : plus petit, égal ou plus grand ?'
+      : mode === 'cmp' ? 'Compare deux nombres jusqu\'à ' + maxN + ' : plus petit, égal ou plus grand ?'
       : 'Additions (somme jusqu\'à ' + maxN + ') et soustractions (jusqu\'à ' + maxN + ')';
     $('hint').textContent = what + (mode === 'cmp' ? '' : '.');
     save('ca-max', maxN); save('ca-mode', mode);
@@ -489,32 +489,19 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   function txt(t) { return t.n !== undefined ? String(t.n) : t.a + ' + ' + t.b; }
   function sideHtml(t) { return t.n !== undefined ? String(t.n) : t.a + ' <span class="x">+</span> ' + t.b; }
   function rnd(n) { return Math.floor(Math.random() * n); }
-  function addOf(sum) { var a = 1 + rnd(sum - 1); return { a: a, b: sum - a }; }
   function pickCompare() {
     if (G.retry.length && G.asked >= G.retry[0].at) return G.retry.shift().q;
-    var L, R, key, tries = 0;
+    // deux nombres de 0 au maximum choisi (niveau CP)
+    var x, y, key, tries = 0, r;
     do {
-      L = addOf(2 + rnd(maxN - 1)); var p = val(L), r = Math.random();
-      if (r < .2) {
-        // égalité : même total écrit autrement (7 + 5 = 8 + 4) ou le total lui-même
-        R = p >= 3 && Math.random() < .7 ? (function () { var o; do { o = addOf(p); } while (o.a === L.a && p > 3); return o; })() : { n: p };
-      } else if (r < .55) {
-        // un nombre proche du total
-        var d = 1 + rnd(Math.max(2, Math.round(maxN / 10)));
-        var nn = p + (Math.random() < .5 ? -d : d);
-        if (nn > maxN || nn < 1) nn = p + d <= maxN ? p + d : Math.max(1, p - d);
-        R = { n: nn };
-      } else {
-        // une autre addition au total proche (le piège : 8 + 6 et 9 + 4)
-        var d2 = 1 + rnd(Math.max(2, Math.round(maxN / 10)));
-        var s2 = p + (Math.random() < .5 ? -d2 : d2);
-        if (s2 < 2 || s2 > maxN) s2 = p - d2 >= 2 ? p - d2 : Math.min(maxN, p + d2);
-        R = s2 === p ? { n: p + 1 } : addOf(s2);
-      }
-      if (Math.random() < .5) { var t = L; L = R; R = t; }
-      key = txt(L) + '|' + txt(R); tries++;
+      x = rnd(maxN + 1); r = Math.random();
+      if (r < .15) y = x;                                    // égalité
+      else if (r < .35 && x >= 10 && x % 10 !== Math.floor(x / 10) && x % 10 * 10 + Math.floor(x / 10) <= maxN && x % 10 !== 0) y = x % 10 * 10 + Math.floor(x / 10); // chiffres inversés : 12 et 21
+      else if (r < .75) { var d = 1 + rnd(Math.max(2, Math.round(maxN / 10))); y = x + (Math.random() < .5 ? -d : d); if (y < 0 || y > maxN) y = x - d >= 0 ? x - d : Math.min(maxN, x + d); }
+      else { do { y = rnd(maxN + 1); } while (y === x && maxN > 0); }
+      key = x + '|' + y; tries++;
     } while (key === G.lastKey && tries < 12);
-    return { L: L, R: R };
+    return { L: { n: x }, R: { n: y } };
   }
   function sign(q) { var x = val(q.L), y = val(q.R); return x < y ? '<' : x > y ? '>' : '='; }
   function esc(c) { return c === '<' ? '&lt;' : c === '>' ? '&gt;' : c; }
@@ -540,7 +527,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
       sym.textContent = good; sym.className = 'sym ko';
       lose();
       var why = val(q.L) + ' ' + good + ' ' + val(q.R);
-      G.missed[txt(q.L) + good + txt(q.R)] = { line: sideHtml(q.L) + ' ' + esc(good) + ' ' + sideHtml(q.R) + ' <em>(' + esc(why) + ')</em>' };
+      G.missed[txt(q.L) + good + txt(q.R)] = { line: sideHtml(q.L) + ' ' + esc(good) + ' ' + sideHtml(q.R) + (why === txt(q.L) + ' ' + good + ' ' + txt(q.R) ? '' : ' <em>(' + esc(why) + ')</em>') };
       G.retry.push({ q: q, at: G.asked + 3 + rnd(3) });
       $('ans').className = 'ans cmp ko';
       $('ans').textContent = why;
@@ -724,7 +711,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 <details class="parents" style="max-width:640px;margin:24px auto 0;padding:0 16px;font-size:15px;line-height:1.55;opacity:.85">
   <summary style="cursor:pointer;font-weight:700;text-align:center">Pour les parents : comment marche Calcul Express ?</summary>
   <p style="margin:10px 0 0">Calcul Express fait réviser les additions et les soustractions en calcul mental, jusqu'à 10, 20, 30… ou 100. L'enfant choisit le type de calcul et le niveau, puis répond avant la fin du chrono : une bonne réponse redonne du temps, une erreur en retire.</p>
-  <p style="margin:10px 0 0">Le mode Comparer fait choisir entre &lt; (plus petit que), = (égal à) et &gt; (plus grand que), par exemple 7 + 5 ? 13 ou 8 + 6 ? 9 + 4 : on compare des nombres et des additions sans forcément tout calculer, comme au CP et au CE1.</p>
+  <p style="margin:10px 0 0">Le mode Comparer fait choisir entre &lt; (plus petit que), = (égal à) et &gt; (plus grand que), par exemple 14 ? 9 ou 12 ? 21 : l'enfant compare deux nombres, jusqu'au maximum choisi, comme au CP.</p>
   <p style="margin:10px 0 0">À la fin de la partie, la liste des calculs ratés s'affiche avec leur résultat. Du CP (jusqu'à 10 ou 20) au CM2 (jusqu'à 100), chacun révise à son niveau ce qui a été vu en classe.</p>
   <p style="margin:10px 0 0">3 parties gratuites, sans compte ni publicité. Les scores restent sur l'appareil.</p>
   <p style="margin:10px 0 0"><a href="index.html" style="color:inherit">Les deux jeux et les questions des parents</a></p>

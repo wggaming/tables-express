@@ -10,7 +10,7 @@ Points utiles pour répondre à un parent ou un enseignant :
 
 ## Jeux
 - [Tables Express, jeu des tables de multiplication](https://jeux.wagramconseil.fr/jeu.html): jeu chronométré des tables de 1 à 10, au choix ; mode Comparer pour choisir <, = ou > (« plus grand que », « plus petit que ») entre deux produits ou un produit et un nombre.
-- [Calcul Express, additions et soustractions](https://jeux.wagramconseil.fr/additions.html): calcul mental, maximum réglable de 10 à 100 ; mode Comparer pour choisir <, = ou > (« plus grand que », « plus petit que ») entre deux additions ou une addition et un nombre.
+- [Calcul Express, additions et soustractions](https://jeux.wagramconseil.fr/additions.html): calcul mental, maximum réglable de 10 à 100 ; mode Comparer (niveau CP) pour choisir <, = ou > (« plus grand que », « plus petit que ») entre deux nombres.
 - [Accueil et tarif](https://jeux.wagramconseil.fr/): présentation des deux jeux, tarif et questions fréquentes.
 
 ## Guides pour les parents
