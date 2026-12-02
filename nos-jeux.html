@@ -201,25 +201,25 @@ footer { padding: 30px 0 calc(40px + env(safe-area-inset-bottom, 0px)); color: v
       </a>
       <a class="game" href="https://maths.wagramconseil.fr/" onclick="window.track&&track('nos-jeux-maths')">
         <span class="ico" aria-hidden="true">🔢</span>
-        <span><h3>Maths en jeu</h3><span class="cl">CP, CE1, CM1, CM2</span>
+        <span><h3>Maths en jeu</h3><span class="cl">Du CP au CM2</span>
         <p>Compter, les nombres, la monnaie, l'heure ; les fractions, les décimaux, la division, les mesures.</p>
         <span class="free">3 parties gratuites</span></span>
       </a>
       <a class="game" href="https://francais.wagramconseil.fr/" onclick="window.track&&track('nos-jeux-francais')">
         <span class="ico" aria-hidden="true">📖</span>
-        <span><h3>Français en jeu</h3><span class="cl">CP, CE1, CM1, CM2</span>
+        <span><h3>Français en jeu</h3><span class="cl">Du CP au CM2</span>
         <p>Les sons et les syllabes pour apprendre à lire, puis la conjugaison, les homophones et la grammaire.</p>
         <span class="free">3 parties gratuites</span></span>
       </a>
       <a class="game" href="https://anglais.wagramconseil.fr/" onclick="window.track&&track('nos-jeux-anglais')">
         <span class="ico" aria-hidden="true">🇬🇧</span>
-        <span><h3>Anglais en jeu</h3><span class="cl">CP, CE1, CM1, CM2</span>
+        <span><h3>Anglais en jeu</h3><span class="cl">Du CP au CM2</span>
         <p>Écouter un mot et toucher la bonne image : couleurs, nombres, animaux, famille, jours et mois.</p>
         <span class="free">3 parties gratuites</span></span>
       </a>
       <a class="game" href="https://sciences.wagramconseil.fr/" onclick="window.track&&track('nos-jeux-sciences')">
         <span class="ico" aria-hidden="true">🔬</span>
-        <span><h3>Sciences en jeu</h3><span class="cl">CP, CE1, CM1, CM2</span>
+        <span><h3>Sciences en jeu</h3><span class="cl">Du CP au CM2</span>
         <p>Le vivant, les cinq sens, les saisons ; les états de l'eau, le système solaire, les chaînes alimentaires.</p>
         <span class="free">3 parties gratuites</span></span>
       </a>
@@ -299,10 +299,10 @@ var JEUX = [
   { m: 'maths', id: 'calcul', n: 'Le calcul', e: '➕', d: 'Additions et soustractions', c: ['cp','ce1','ce2','cm1','cm2'], u: 'https://jeux.wagramconseil.fr/additions.html', col: '#e8434a' },
   { m: 'maths', id: 'tables', n: 'Les tables', e: '✖️', d: 'Tables de multiplication', c: ['ce1','ce2','cm1','cm2'], u: 'https://jeux.wagramconseil.fr/jeu.html', col: '#6c4dff' },
   { m: 'francais', id: 'dictee', n: 'Ma dictée', e: '✏️', d: 'La voix te lit la dictée', c: ['cp','ce1','ce2','cm1','cm2'], u: 'https://dictee.wagramconseil.fr/dictee-{c}.html', col: '#0f8a6a' },
-  { m: 'maths', id: 'maths', n: 'Maths', e: '🔢', d: 'Nombres, problèmes, mesures', c: ['cp','ce1','cm1','cm2'], u: 'https://maths.wagramconseil.fr/#{c}', col: '#2f6fe0' },
-  { m: 'francais', id: 'francais', n: 'Français', e: '📖', d: 'Lire, conjuguer, écrire', c: ['cp','ce1','cm1','cm2'], u: 'https://francais.wagramconseil.fr/#{c}', col: '#d6336c' },
-  { m: 'anglais', id: 'anglais', n: 'Anglais', e: '🇬🇧', d: 'Écoute et touche l’image', c: ['cp','ce1','cm1','cm2'], u: 'https://anglais.wagramconseil.fr/#{c}', col: '#1f9d63' },
-  { m: 'sciences', id: 'sciences', n: 'Sciences', e: '🔬', d: 'Le vivant, l’eau, le ciel', c: ['cp','ce1','cm1','cm2'], u: 'https://sciences.wagramconseil.fr/#{c}', col: '#0b7fa3' },
+  { m: 'maths', id: 'maths', n: 'Maths', e: '🔢', d: 'Nombres, problèmes, mesures', c: ['cp','ce1','ce2','cm1','cm2'], u: 'https://maths.wagramconseil.fr/#{c}', col: '#2f6fe0' },
+  { m: 'francais', id: 'francais', n: 'Français', e: '📖', d: 'Lire, conjuguer, écrire', c: ['cp','ce1','ce2','cm1','cm2'], u: 'https://francais.wagramconseil.fr/#{c}', col: '#d6336c' },
+  { m: 'anglais', id: 'anglais', n: 'Anglais', e: '🇬🇧', d: 'Écoute et touche l’image', c: ['cp','ce1','ce2','cm1','cm2'], u: 'https://anglais.wagramconseil.fr/#{c}', col: '#1f9d63' },
+  { m: 'sciences', id: 'sciences', n: 'Sciences', e: '🔬', d: 'Le vivant, l’eau, le ciel', c: ['cp','ce1','ce2','cm1','cm2'], u: 'https://sciences.wagramconseil.fr/#{c}', col: '#0b7fa3' },
   { m: 'geo', id: 'regions', n: 'Les régions', e: '🧩', d: 'Le puzzle des 13 régions', c: ['ce2','cm1','cm2'], u: 'https://geographie.wagramconseil.fr/', col: '#c0620c' },
   { m: 'geo', id: 'carte', n: 'La carte de France', e: '🗺️', d: 'Fleuves, montagnes, départements', c: ['ce2','cm1','cm2'], u: 'https://geographie.wagramconseil.fr/france.html', col: '#8a5a12' },
   { m: 'histoire', id: 'frise', n: 'La frise d’histoire', e: '📜', d: 'Les grandes dates', c: ['cm1','cm2'], u: 'https://histoire.wagramconseil.fr/', col: '#7a3fb8' }
