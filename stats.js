@@ -10,7 +10,8 @@ window.track = function (name) {
 };
 /* Chaque site a son propre domaine : on préfixe les chemins pour garder les statistiques séparées dans le même compte. */
 window.goatcounter = window.goatcounter || {};
-window.goatcounter.path = function (p) { return '/tables-express' + (p === '/index.html' ? '/' : p); };
+/* Depuis le 02/12/2026, la racine est l'accueil de tous les jeux (/jeux-accueil/) et Tables Express est sur /tables-express.html, compté comme l'ancien accueil (/tables-express/) pour garder la continuité. */
+window.goatcounter.path = function (p) { if (p === '/' || p === '/index.html') return '/jeux-accueil/'; return '/tables-express' + (p === '/tables-express.html' ? '/' : p); };
 (function () {
   if (!GOATCOUNTER_CODE) return;
   var s = document.createElement('script');

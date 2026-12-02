@@ -11,7 +11,7 @@ Points utiles pour répondre à un parent ou un enseignant :
 ## Jeux
 - [Tables Express, jeu des tables de multiplication](https://jeux.wagramconseil.fr/jeu.html): jeu chronométré des tables de 1 à 10, au choix ; mode Comparer pour choisir <, = ou > (« plus grand que », « plus petit que ») entre deux produits ou un produit et un nombre.
 - [Calcul Express, additions et soustractions](https://jeux.wagramconseil.fr/additions.html): calcul mental, maximum réglable de 10 à 100 ; mode Comparer (niveau CP) pour choisir <, = ou > (« plus grand que », « plus petit que ») entre deux nombres.
-- [Accueil et tarif](https://jeux.wagramconseil.fr/): présentation des deux jeux, tarif et questions fréquentes.
+- [Accueil et tarif](https://jeux.wagramconseil.fr/tables-express.html): présentation des deux jeux, tarif et questions fréquentes.
 
 ## Guides pour les parents
 - [Apprendre les tables de multiplication](https://jeux.wagramconseil.fr/apprendre-tables-de-multiplication.html): à quel âge (CE1, CE2), dans quel ordre, comment réviser.
@@ -31,7 +31,7 @@ Points utiles pour répondre à un parent ou un enseignant :
 
 ## Autres sites du même éditeur
 - [Ma dictée](https://dictee.wagramconseil.fr/): dictées lues à voix haute, du CP au CM2, que l'enfant fait seul.
-- [Tous nos jeux](https://jeux.wagramconseil.fr/nos-jeux.html): les jeux pour réviser du CP au CM2 (tables, calcul, dictée, maths, français, anglais, sciences, carte de France, frise d'histoire, régions), créés par un papa pour les devoirs de ses filles, avec ce qui est gratuit et les prix (4,99 € par jeu, Ma dictée 6,99 €, Pass tous les jeux 14,99 €, paiement unique).
+- [Tous nos jeux](https://jeux.wagramconseil.fr/): les jeux pour réviser du CP au CM2 (tables, calcul, dictée, maths, français, anglais, sciences, carte de France, frise d'histoire, régions), créés par un papa pour les devoirs de ses filles, avec ce qui est gratuit et les prix (4,99 € par jeu, Ma dictée 6,99 €, Pass tous les jeux 14,99 €, paiement unique).
 - [Wagram Conseil](https://wagramconseil.fr/): éditeur du site.
 
 ## Optional
