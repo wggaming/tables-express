@@ -192,6 +192,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 .review li em { font-style: normal; color: var(--coral); }
 .btns { display: grid; gap: 10px; }
 #share { width: 100%; margin-top: 10px; }
+.errbtn { display: block; width: 100%; margin-top: 10px; font-size: 18px; }
 .btn2 { background: var(--key); border-radius: 18px; padding: 12px; font-family: var(--display); font-weight: 800; font-size: 20px; box-shadow: 0 4px 0 var(--line); }
 .mute { position: absolute; right: 0; top: 0; background: var(--key); border-radius: 12px; padding: 6px 10px; font-size: 14px; font-weight: 800; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
@@ -216,6 +217,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     </div>
 
     <button class="cta" id="start" type="button">C'est parti !</button>
+    <button class="btn2 errbtn" id="errBtn" type="button" hidden></button>
     <div class="lock" id="lock" hidden>
       <h2>Parties gratuites terminées</h2>
       <p>Débloque les deux jeux, Tables Express et Calcul Express, pour toujours : 4,99 €, une seule fois.</p>
@@ -317,12 +319,38 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   function tryUnlock(raw) {
     return window.checkCode(raw).then(function (ok) { if (ok) { unlocked = true; save('te-unlock', true); refreshAccess(); } return ok; });
   }
+  // « Mes erreurs » : chaque erreur de calcul est gardée sur l'appareil et disparaît après 2 bonnes réponses
+  var errBank = load('te-err', {});
+  if (!errBank || typeof errBank !== 'object') errBank = {};
+  function errKey(q) { return Math.min(q.a, q.b) + 'x' + Math.max(q.a, q.b); }
+  function errCount() { return Object.keys(errBank).length; }
+  function errNote(q, ok) {
+    if (mode === 'cmp') return;
+    var k = errKey(q);
+    if (!ok) errBank[k] = { q: q.op ? { a: q.a, b: q.b, op: q.op } : { a: q.a, b: q.b }, n: 2 };
+    else if (errBank[k] && --errBank[k].n <= 0) delete errBank[k];
+    else if (!errBank[k]) return;
+    save('te-err', errBank);
+  }
+  function errPick(onlyErr) {
+    var ks = Object.keys(errBank).filter(function (k) { var e = errBank[k]; return onlyErr || (selected.indexOf(e.q.a) > -1 || selected.indexOf(e.q.b) > -1); });
+    ks = ks.filter(function (k) { var e = errBank[k]; return errKey(e.q) !== G.lastErr || ks.length === 1; });
+    if (!ks.length || (!onlyErr && Math.random() > .25)) return null;
+    var e = errBank[ks[Math.floor(Math.random() * ks.length)]];
+    return e.q.op ? { a: e.q.a, b: e.q.b, op: e.q.op } : { a: e.q.a, b: e.q.b };
+  }
+  function refreshErrBtn(locked) {
+    var n = errCount(), b = $('errBtn');
+    b.hidden = locked || mode === 'cmp' || n === 0;
+    b.textContent = 'Réviser mes erreurs (' + n + ')';
+  }
   function refreshAccess() {
     var left = Math.max(0, FREE_PLAYS - plays);
     var locked = !unlocked && left === 0;
     $('lock').hidden = !locked;
     if (locked && !window.__lockSeen) { window.__lockSeen = true; setTimeout(function () { if (window.track) track('blocage-tables'); }, 0); }
     $('start').hidden = locked;
+    refreshErrBtn(locked);
     $('free').textContent = unlocked ? 'Version complète débloquée' : left + (left > 1 ? ' parties gratuites restantes' : ' partie gratuite restante');
     $('free').hidden = locked;
     var pay = $('pay');
@@ -378,6 +406,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     modes.appendChild(b);
   });
   function refreshChips() {
+    refreshErrBtn(!unlocked && plays >= FREE_PLAYS);
     Array.prototype.forEach.call(modes.children, function (b) { b.setAttribute('aria-pressed', b.dataset.mode === mode); });
     save('te-mode', mode);
     Array.prototype.forEach.call(chips.children, function (b, i) {
@@ -479,6 +508,8 @@ a.cta { display: block; text-align: center; text-decoration: none; }
       var r = G.retry.shift();
       return { a: r.a, b: r.b };
     }
+    var ep = errPick(G.onlyErr);
+    if (ep) { G.lastErr = errKey(ep); return ep; }
     var a, b, key, tries = 0;
     do {
       a = selected[Math.floor(Math.random() * selected.length)];
@@ -594,6 +625,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     var secs = (performance.now() - G.qStart) / 1000;
     G.asked++;
     G.locked = true;
+    errNote(q, parseInt(G.typed, 10) === good);
     if (parseInt(G.typed, 10) === good) {
       $('ans').className = 'ans ok';
       win(secs);
@@ -656,13 +688,14 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     if (low && t !== G.lastTick) { G.lastTick = t; sfx.tick(); }
   }
 
-  function startGame() {
+  function startGame(onlyErr) {
+    onlyErr = onlyErr === true && mode !== 'cmp' && errCount() > 0;
     if (!selected.length) return;
     if (!unlocked && plays >= FREE_PLAYS) { show('menu'); refreshAccess(); return; }
     if (!unlocked) { plays++; save('te-plays', plays); }
     track('partie-' + (mode === 'cmp' ? 'comparer' : 'tables') + (unlocked ? '-payant' : '-gratuit'));
     buildPad();
-    G = { time: START_TIME, score: 0, ok: 0, asked: 0, streak: 0, bestCombo: 0, sumTime: 0, retry: [], missed: {}, locked: true, over: false, last: performance.now(), lastKey: '', lastTick: -1 };
+    G = { time: START_TIME, score: 0, ok: 0, asked: 0, streak: 0, bestCombo: 0, sumTime: 0, retry: [], missed: {}, locked: true, over: false, last: performance.now(), lastKey: '', lastTick: -1, onlyErr: onlyErr, lastErr: '' };
     show('game');
     $('clock').textContent = START_TIME;
     updateHud();
@@ -731,10 +764,22 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   refreshAccess();
   $('start').onclick = startGame;
   $('again').onclick = startGame;
+  $('errBtn').onclick = function () { startGame(true); };
   $('toMenu').onclick = function () { show('menu'); };
 })();
 </script>
 
+<!-- Aller plus loin : les notions du jeu, repliées pour ne pas gêner la partie -->
+<details class="plus" style="max-width:640px;margin:24px auto 0;padding:0 16px;font-size:15px;line-height:1.55">
+  <summary style="cursor:pointer;font-weight:700;text-align:center">Aller plus loin : les astuces pour retenir les tables</summary>
+  <p style="margin:10px 0 0"><b>L'ordre ne compte pas.</b> 7 × 8 = 8 × 7. Quand on connaît 3 × 7, on connaît aussi 7 × 3 : il reste bien moins de calculs à apprendre qu'on ne le croit.</p>
+  <p style="margin:10px 0 0"><b>× 2, × 4, × 8 : on double.</b> × 2, c'est le double. × 4, c'est le double du double (4 × 7 = 14 + 14 = 28). × 8, c'est encore le double (8 × 7 = 28 + 28 = 56).</p>
+  <p style="margin:10px 0 0"><b>× 5, c'est la moitié de × 10.</b> 5 × 8 = la moitié de 80 = 40. Les résultats de la table de 5 finissent toujours par 0 ou 5.</p>
+  <p style="margin:10px 0 0"><b>× 9 : un de moins que × 10.</b> 9 × 6 = 60 − 6 = 54. Autre repère : les deux chiffres du résultat font 9 en tout (5 + 4 = 9), et le chiffre des dizaines est un de moins que le nombre multiplié (6 → 5).</p>
+  <p style="margin:10px 0 0"><b>Les pièges les plus fréquents.</b> 6 × 7 = 42, 6 × 8 = 48, 7 × 8 = 56, 7 × 7 = 49, 8 × 8 = 64. Astuce pour 7 × 8 : on écrit 5, 6, 7, 8 dans l'ordre, et 56 = 7 × 8.</p>
+  <p style="margin:10px 0 0"><b>Comparer sans tout calculer.</b> Pour 6 × 7 ? 5 × 8, on peut estimer : 6 × 7 = 42 et 5 × 8 = 40, donc 6 × 7 &gt; 5 × 8. Les nombres « au milieu » donnent un produit plus grand que les nombres écartés, pour une même somme.</p>
+  <p style="margin:10px 0 0"><b>Mes erreurs.</b> Chaque calcul raté est gardé sur l'appareil : le bouton « Réviser mes erreurs » le repose jusqu'à deux bonnes réponses. C'est la répétition espacée : revoir ce qui coince, au bon moment, fait progresser plus vite que tout recommencer.</p>
+</details>
 <!-- Texte pour les parents (lu par Google), replié pour ne pas gêner le jeu -->
 <details class="parents" style="max-width:640px;margin:24px auto 0;padding:0 16px;font-size:15px;line-height:1.55;opacity:.85">
   <summary style="cursor:pointer;font-weight:700;text-align:center">Pour les parents : comment marche Tables Express ?</summary>
