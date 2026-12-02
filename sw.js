@@ -1,6 +1,6 @@
 /* Hors ligne : garde les jeux en cache pour jouer sans réseau (train, voiture).
    Pages : réseau d'abord, cache si pas de réseau. Polices : cache d'abord. Les statistiques ne passent pas par ici. */
-var CACHE = 'jeux-v2';
+var CACHE = 'jeux-v3';
 var BASE = ['./', 'index.html', 'jeu.html', 'additions.html', 'codes.js', 'favicon.svg', 'apple-touch-icon.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(BASE); }).then(function () { return self.skipWaiting(); }));
