@@ -38,3 +38,10 @@ Points utiles pour répondre à un parent ou un enseignant :
 - [Informations légales](https://jeux.wagramconseil.fr/legal.html)
 - [Français en jeu](https://francais.wagramconseil.fr/): lire, conjuguer, accorder, du CP au CM2.
 - [La carte de France](https://geographie.wagramconseil.fr/france.html): régions, départements, fleuves et montagnes.
+
+## Tous les jeux par classe
+- [Jeux éducatifs CP](https://jeux.wagramconseil.fr/jeux-educatifs-cp.html): tous les jeux du CP (6-7 ans) sur une page, pour les devoirs du soir.
+- [Jeux éducatifs CE1](https://jeux.wagramconseil.fr/jeux-educatifs-ce1.html): tous les jeux du CE1 (7-8 ans) sur une page, pour les devoirs du soir.
+- [Jeux éducatifs CE2](https://jeux.wagramconseil.fr/jeux-educatifs-ce2.html): tous les jeux du CE2 (8-9 ans) sur une page, pour les devoirs du soir.
+- [Jeux éducatifs CM1](https://jeux.wagramconseil.fr/jeux-educatifs-cm1.html): tous les jeux du CM1 (9-10 ans) sur une page, pour les devoirs du soir.
+- [Jeux éducatifs CM2](https://jeux.wagramconseil.fr/jeux-educatifs-cm2.html): tous les jeux du CM2 (10-11 ans) sur une page, pour les devoirs du soir.
