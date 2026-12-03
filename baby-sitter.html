@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baby-sitter, nounou : faire les devoirs du soir en jouant, sur votre téléphone</title>
+<meta name="description" content="Vous gardez des enfants le soir ? Mettez nos jeux de révision sur votre téléphone : tables, dictée lue à voix haute, maths, français, anglais, du CP au CM2. Sans pub, sans inscription, parties gratuites pour essayer.">
+<link rel="canonical" href="https://jeux.wagramconseil.fr/baby-sitter.html">
+<meta property="og:title" content="Baby-sitter, nounou : les devoirs du soir deviennent un jeu">
+<meta property="og:description" content="Des jeux de révision du CP au CM2 à mettre sur votre téléphone, pour les enfants que vous gardez. Sans pub, sans inscription.">
+<meta property="og:url" content="https://jeux.wagramconseil.fr/baby-sitter.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jeux.wagramconseil.fr/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/jeux.webmanifest">
+<meta name="theme-color" content="#6c4dff">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+/* Page pour les baby-sitters et les nounous : mettre les jeux sur son téléphone. Mobile d'abord. */
+:root {
+  --bg: #e9efff; --card: #ffffff; --ink: #1b2150; --muted: #565e92;
+  --violet: #6c4dff; --coral: #e8434a; --sun: #ffc83d; --mint: #12b886;
+  --line: #d5dcf5; --key: #f3f5ff;
+  --display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Nunito", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12153a; --card: #1d2252; --ink: #f1f3ff; --muted: #a9b0e0;
+    --violet: #8f78ff; --coral: #ff7b7f; --sun: #ffd25e; --mint: #3fd5a6;
+    --line: #333a7a; --key: #272e68; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12153a; --card: #1d2252; --ink: #f1f3ff; --muted: #a9b0e0;
+  --violet: #8f78ff; --coral: #ff7b7f; --sun: #ffd25e; --mint: #3fd5a6;
+  --line: #333a7a; --key: #272e68; color-scheme: dark;
+}
+* { box-sizing: border-box; touch-action: manipulation; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-weight: 600; font-size: 18px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.1; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+.wrap { max-width: 760px; margin: 0 auto; }
+header { padding-top: 22px; }
+h1 { font-size: clamp(32px, 7vw, 52px); }
+h1 em { font-style: normal; color: var(--coral); }
+.lead { margin-top: 12px; color: var(--muted); font-size: 19px; }
+section { padding-block: 26px; }
+h2 { font-size: clamp(26px, 5vw, 34px); margin-bottom: 12px; }
+.card { background: var(--card); border-radius: 24px; padding: 20px max(18px, 4vw); box-shadow: 0 6px 0 var(--line); display: grid; gap: 12px; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.btn { font: 800 20px/1.1 var(--display); text-decoration: none; border: 0; cursor: pointer; padding: 14px 20px; border-radius: 18px; color: #fff; background: var(--violet); box-shadow: 0 5px 0 rgba(0,0,0,.22); }
+.btn.sec { background: var(--card); color: var(--ink); box-shadow: 0 5px 0 var(--line); }
+.btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.22); }
+ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 12px; }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; }
+ol.steps li::before { content: counter(s); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--sun); color: #1b2150; font: 800 24px/1 var(--display); }
+.os { display: grid; gap: 8px; margin-top: 6px; font-size: 16px; color: var(--muted); }
+.os b { color: var(--ink); }
+.moments { display: grid; gap: 12px; }
+@media (min-width: 640px) { .moments { grid-template-columns: 1fr 1fr; } }
+.moment { background: var(--card); border-radius: 20px; padding: 16px 18px; box-shadow: 0 5px 0 var(--line); text-decoration: none; display: grid; gap: 4px; }
+.moment b { font-family: var(--display); font-size: 21px; color: var(--violet); }
+.moment span { color: var(--muted); font-size: 16px; }
+.promise { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding: 0; list-style: none; }
+.promise li { background: var(--card); border-radius: 999px; padding: 6px 14px; font-size: 15px; font-weight: 800; box-shadow: 0 3px 0 var(--line); }
+details { background: var(--card); border-radius: 18px; padding: 14px 18px; box-shadow: 0 4px 0 var(--line); }
+details + details { margin-top: 10px; }
+summary { cursor: pointer; font-weight: 800; }
+details p { margin-top: 8px; color: var(--muted); font-size: 16px; }
+.ok { color: var(--mint); font-weight: 800; }
+footer { padding: 30px 0 calc(40px + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: 15px; display: grid; gap: 8px; }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Comment faire faire les devoirs aux enfants que je garde le soir ?","acceptedAnswer":{"@type":"Answer","text":"Mettez nos jeux de révision sur votre téléphone : l'enfant choisit sa classe, du CP au CM2, et révise seul les tables, la dictée lue à voix haute, les maths, le français ou l'anglais, en 5 à 10 minutes. Sans pub et sans inscription."}},
+{"@type":"Question","name":"Faut-il créer un compte ou installer une application ?","acceptedAnswer":{"@type":"Answer","text":"Non. Les jeux s'ouvrent dans le navigateur du téléphone. Pour les retrouver en un geste, ajoutez la page à l'écran d'accueil : sur iPhone, bouton Partager puis Sur l'écran d'accueil ; sur Android, menu ⋮ puis Ajouter à l'écran d'accueil."}},
+{"@type":"Question","name":"C'est gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Chaque jeu se teste gratuitement (parties offertes, dictées lues gratuites, jeu des 13 régions entièrement gratuit). La version complète se débloque une seule fois, à vie, sans abonnement."}},
+{"@type":"Question","name":"Les parents ont déjà un code : marche-t-il sur mon téléphone ?","acceptedAnswer":{"@type":"Answer","text":"Oui, avec l'accord des parents : un code marche sur 3 appareils. Il suffit de le saisir sur votre téléphone."}}
+]}</script>
+</head>
+<body>
+<!-- Barre commune des jeux Wagram Conseil (même code sur jeux, dictee, geographie, histoire, maths, francais, anglais, sciences) -->
+<nav class="wg-jeux" aria-label="Nos jeux pour réviser"><a href="https://jeux.wagramconseil.fr/nos-jeux.html" data-wg="tous" onclick="window.track&&track('barre-jeux-tous')">🏠 Tous<span class="wg-l"> nos jeux</span></a><a href="https://jeux.wagramconseil.fr/" data-wg="tables" onclick="window.track&&track('barre-jeux-tables')">✖️ Tables</a><a href="https://dictee.wagramconseil.fr/" data-wg="dictee" onclick="window.track&&track('barre-jeux-dictee')">✏️ Dictée</a><a href="https://maths.wagramconseil.fr/" data-wg="maths" onclick="window.track&&track('barre-jeux-maths')">🔢 Maths</a><a href="https://francais.wagramconseil.fr/" data-wg="francais" onclick="window.track&&track('barre-jeux-francais')">📖 Français</a><a href="https://anglais.wagramconseil.fr/" data-wg="anglais" onclick="window.track&&track('barre-jeux-anglais')">🇬🇧 Anglais</a><a href="https://sciences.wagramconseil.fr/" data-wg="sciences" onclick="window.track&&track('barre-jeux-sciences')">🔬 Sciences</a><a href="https://geographie.wagramconseil.fr/" data-wg="geo" onclick="window.track&&track('barre-jeux-geo')">🗺️ Géo<span class="wg-l">graphie</span></a><a href="https://histoire.wagramconseil.fr/" data-wg="histoire" onclick="window.track&&track('barre-jeux-histoire')">📜 Histoire</a></nav><style>.wg-jeux{display:flex;gap:6px;justify-content:center;overflow-x:auto;scrollbar-width:none;padding:max(8px,env(safe-area-inset-top,0px)) 10px 4px;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}.wg-jeux::-webkit-scrollbar{display:none}.wg-jeux b{flex:0 0 auto;align-self:center;font-weight:600;opacity:.7;margin-right:2px}.wg-jeux a{flex:0 0 auto;padding:7px 11px;border-radius:999px;background:rgba(127,127,127,.14);color:inherit;text-decoration:none;white-space:nowrap}.wg-jeux a:hover{background:rgba(127,127,127,.24)}.wg-jeux a[aria-current]{background:rgba(127,127,127,.34)}@media (max-width:420px){.wg-jeux{justify-content:flex-start;gap:4px;padding-left:8px;padding-right:8px;font-size:13px;letter-spacing:-.1px}.wg-jeux a{padding:6px 8px}.wg-jeux b,.wg-jeux .wg-l{display:none}}@media (max-width:1000px){.wg-jeux{justify-content:flex-start}}</style>
+
+<div class="wrap">
+  <header>
+    <h1>Vous gardez des enfants le soir ? <em>Les devoirs deviennent un jeu.</em></h1>
+    <p class="lead">Baby-sitter, nounou, étudiante : mettez nos jeux de révision sur votre téléphone. L'enfant révise seul, du CP au CM2, pendant que vous préparez le dîner.</p>
+    <ul class="promise"><li>Sans pub</li><li>Sans inscription</li><li>Sur votre téléphone</li><li>Gratuit pour essayer</li></ul>
+    <div class="btns">
+      <a class="btn" href="https://jeux.wagramconseil.fr/nos-jeux.html?utm_source=baby-sitter&amp;utm_medium=page" onclick="window.track&&track('bs-ouvrir')">Ouvrir les jeux</a>
+      <button class="btn sec" type="button" id="partager">📲 Envoyer le lien</button>
+    </div>
+  </header>
+
+  <section aria-labelledby="t-install">
+    <h2 id="t-install">Sur votre téléphone en 30 secondes</h2>
+    <div class="card">
+      <ol class="steps">
+        <li><span>Ouvrez <b>jeux.wagramconseil.fr/nos-jeux.html</b> sur votre téléphone (ou touchez « Ouvrir les jeux »).</span></li>
+        <li><span>Ajoutez la page à l'écran d'accueil, pour la retrouver en un geste :
+          <span class="os"><span><b>iPhone (Safari)</b> : bouton Partager ⬆️, puis « Sur l'écran d'accueil ».</span><span><b>Android (Chrome)</b> : menu ⋮, puis « Ajouter à l'écran d'accueil ».</span></span></span></li>
+        <li><span>Tendez le téléphone à l'enfant : il touche « Je suis un enfant », choisit sa classe, et joue.</span></li>
+      </ol>
+      <p id="deja" class="ok" hidden>✓ C'est déjà fait : vous avez ouvert les jeux depuis l'écran d'accueil.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-moments">
+    <h2 id="t-moments">Quoi faire, et quand ?</h2>
+    <div class="moments">
+      <a class="moment" href="https://jeux.wagramconseil.fr/?utm_source=baby-sitter&amp;utm_medium=page" onclick="window.track&&track('bs-tables')"><b>✖️ Après le goûter</b><span>5 minutes de tables de multiplication avec le chrono. Les erreurs reviennent jusqu'à ce qu'elles soient sues.</span></a>
+      <a class="moment" href="https://dictee.wagramconseil.fr/?utm_source=baby-sitter&amp;utm_medium=page" onclick="window.track&&track('bs-dictee')"><b>✏️ Pendant que vous cuisinez</b><span>La dictée lue à voix haute : l'enfant écrit sur son cahier, sans que vous ayez à dicter.</span></a>
+      <a class="moment" href="https://maths.wagramconseil.fr/?utm_source=baby-sitter&amp;utm_medium=page" onclick="window.track&&track('bs-maths')"><b>🔢 Une leçon de maths à revoir</b><span>Nombres, monnaie, heure, fractions : un jeu court par notion, de sa classe.</span></a>
+      <a class="moment" href="https://anglais.wagramconseil.fr/?utm_source=baby-sitter&amp;utm_medium=page" onclick="window.track&&track('bs-anglais')"><b>🇬🇧 Avant le bain</b><span>L'anglais à l'oreille, avec un vrai accent britannique : écouter un mot, toucher la bonne image.</span></a>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-faq">
+    <h2 id="t-faq">Questions fréquentes</h2>
+    <details><summary>Faut-il un compte ou une application ?</summary><p>Non. Tout s'ouvre dans le navigateur du téléphone, sans compte et sans rien installer. L'ajout à l'écran d'accueil sert juste à retrouver les jeux en un geste.</p></details>
+    <details><summary>Je garde plusieurs enfants, de classes différentes.</summary><p>Chaque enfant choisit sa classe en début de partie. Bon à savoir : la liste « Mes erreurs » est gardée sur le téléphone, elle est donc commune aux enfants qui jouent dessus.</p></details>
+    <details><summary>C'est gratuit ?</summary><p>Chaque jeu se teste gratuitement : parties offertes, dictées lues gratuites, et le jeu des 13 régions est entièrement gratuit. La version complète se débloque une seule fois, à vie, sans abonnement.</p></details>
+    <details><summary>Les parents ont déjà un code.</summary><p>Avec leur accord, il marche aussi sur votre téléphone : un code fonctionne sur 3 appareils. Saisissez-le dans le jeu, à l'endroit « J'ai un code ».</p></details>
+    <details><summary>Et sans réseau ?</summary><p>Tables Express et Calcul Express marchent même sans réseau une fois ouverts une première fois, pratique dans le bus ou au parc.</p></details>
+  </section>
+
+  <footer>
+    <p><a href="https://jeux.wagramconseil.fr/nos-jeux.html">Tous nos jeux</a> · <a href="legal.html">Mentions légales, CGV, confidentialité</a> · Édité par <a href="https://wagramconseil.fr/">Wagram Conseil</a></p>
+    <p>Des jeux créés par un papa pour les devoirs de ses filles.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var url = 'https://jeux.wagramconseil.fr/nos-jeux.html?utm_source=baby-sitter&utm_medium=partage';
+  var txt = 'Des jeux pour réviser du CP au CM2, sans pub ni inscription, à ouvrir sur le téléphone : ';
+  document.getElementById('partager').addEventListener('click', function () {
+    window.track && track('bs-partager');
+    if (navigator.share) { navigator.share({ title: 'Nos jeux pour réviser', text: txt, url: url }).catch(function () {}); }
+    else { window.open('https://wa.me/?text=' + encodeURIComponent(txt + url), '_blank', 'noopener'); }
+  });
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+  if (standalone) document.getElementById('deja').hidden = false;
+})();
+</script>
+<script src="stats.js"></script>
+</body>
+</html>

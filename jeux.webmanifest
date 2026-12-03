@@ -1,0 +1,15 @@
+{
+  "name": "Nos jeux pour réviser, du CP au CM2",
+  "short_name": "Jeux révisions",
+  "description": "Tables, dictée, maths, français, anglais, sciences, géographie et histoire, du CP au CM2.",
+  "lang": "fr",
+  "start_url": "/nos-jeux.html?utm_source=ecran-accueil",
+  "scope": "/",
+  "display": "minimal-ui",
+  "background_color": "#e9efff",
+  "theme_color": "#6c4dff",
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
