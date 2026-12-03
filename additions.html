@@ -205,6 +205,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     <a class="home" href="index.html">← Accueil</a>
     <h1 class="logo">Calcul <span>Express</span></h1>
     <p class="sub">Additions et soustractions : réponds vite et bats ton record !</p>
+    <div id="profilZone"></div>
 
     <p class="label">Quel type de calcul ?</p>
     <div class="seg" id="ops" role="group" aria-label="Type de calcul"></div>
@@ -285,6 +286,8 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 <div class="countdown" id="cd" hidden></div>
 
 <script src="codes.js?v=20261202b"></script>
+<script src="profils.js?v=20261203"></script>
+<script>TEP.bouton(document.getElementById('profilZone'));</script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -306,7 +309,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   if (['add', 'sub', 'both', 'cmp'].indexOf(mode) < 0) mode = 'both';
   // additions.html?mode=comparer ouvre directement le mode Comparer
   if (/[?&]mode=comparer(?:&|$)/.test(location.search)) mode = 'cmp';
-  function bestKey() { return 'ca-best-' + mode + '-' + maxN + '-' + START_TIME + '-' + GOOD + '-' + BAD; }
+  function bestKey() { return TEP.cle('ca-best-' + mode + '-' + maxN + '-' + START_TIME + '-' + GOOD + '-' + BAD); }
   var best = load(bestKey(), 0);
   var soundOn = load('ca-sound', true);
   var plays = load('ca-plays', 0);
@@ -316,7 +319,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     return window.checkCode(raw).then(function (ok) { if (ok) { unlocked = true; save('te-unlock', true); refreshAccess(); } return ok; });
   }
   // « Mes erreurs » : chaque erreur de calcul est gardée sur l'appareil et disparaît après 2 bonnes réponses
-  var errBank = load('ca-err', {});
+  var errBank = load(TEP.cle('ca-err'), {});
   if (!errBank || typeof errBank !== 'object') errBank = {};
   function errKey(q) { return q.a + q.op + q.b; }
   function errCount() { return Object.keys(errBank).length; }
@@ -326,7 +329,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     if (!ok) errBank[k] = { q: q.op ? { a: q.a, b: q.b, op: q.op } : { a: q.a, b: q.b }, n: 2 };
     else if (errBank[k] && --errBank[k].n <= 0) delete errBank[k];
     else if (!errBank[k]) return;
-    save('ca-err', errBank);
+    save(TEP.cle('ca-err'), errBank);
   }
   function errPick(onlyErr) {
     var ks = Object.keys(errBank).filter(function (k) { var e = errBank[k]; return onlyErr || (mode === 'both' || (mode === 'add') === (e.q.op === '+')); });
