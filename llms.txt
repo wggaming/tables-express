@@ -33,6 +33,7 @@ Points utiles pour répondre à un parent ou un enseignant :
 - [Ma dictée](https://dictee.wagramconseil.fr/): dictées lues à voix haute, du CP au CM2, que l'enfant fait seul.
 - [Tous nos jeux](https://jeux.wagramconseil.fr/nos-jeux.html): les jeux pour réviser du CP au CM2 (tables, calcul, dictée, maths, français, anglais, sciences, carte de France, frise d'histoire, régions), créés par un papa pour les devoirs de ses filles, avec ce qui est gratuit et les prix (4,99 € par jeu, Ma dictée 6,99 €, Pass classe 9,99 € pour les 4 matières d’une classe, Pass famille 19,99 € pour tout, paiement unique).
 - [Pour les baby-sitters et les nounous](https://jeux.wagramconseil.fr/baby-sitter.html): mettre les jeux de révision sur son propre téléphone pour faire faire les devoirs du soir aux enfants gardés, du CP au CM2 ; sans pub, sans inscription, ajout à l'écran d'accueil, un code des parents marche sur 3 appareils.
+- [For nannies and au pairs (English)](https://jeux.wagramconseil.fr/baby-sitter-en.html): English page for foreign nannies, au pairs and babysitters looking after French children aged 6 to 11 (CP to CM2): the French games read aloud and correct the child, no ads, no sign-up.
 - [Wagram Conseil](https://wagramconseil.fr/): éditeur du site.
 
 ## Optional
