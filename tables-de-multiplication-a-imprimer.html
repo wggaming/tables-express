@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tables de multiplication à imprimer (PDF gratuit) : tableau et fiches d'exercices</title>
+<link rel="canonical" href="https://jeux.wagramconseil.fr/tables-de-multiplication-a-imprimer.html">
+<meta name="description" content="Tables de multiplication à imprimer gratuitement : le tableau de 1 à 10 et une fiche d'exercices générée au hasard avec ses corrigés, pour le CE1, le CE2 et le CM1. Sans inscription.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Jeux Express">
+<meta property="og:title" content="Tables de multiplication à imprimer : tableau et fiches d'exercices">
+<meta property="og:description" content="Tables de multiplication à imprimer gratuitement : le tableau de 1 à 10 et une fiche d'exercices générée au hasard avec ses corrigés, pour le CE1, le CE2 et le CM1. Sans inscription.">
+<meta property="og:url" content="https://jeux.wagramconseil.fr/tables-de-multiplication-a-imprimer.html">
+<meta property="og:image" content="https://jeux.wagramconseil.fr/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root {
+  --bg: #e9efff;
+  --card: #ffffff;
+  --ink: #1b2150;
+  --muted: #565e92;
+  --violet: #6c4dff;
+  --coral: #e8434a;
+  --sun: #ffc83d;
+  --mint: #12b886;
+  --line: #d5dcf5;
+  --key: #f3f5ff;
+  --display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Nunito", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12153a; --card: #1d2252; --ink: #f1f3ff; --muted: #a9b0e0;
+    --violet: #8f78ff; --coral: #ff7b7f; --cta: #d33b44; --sun: #ffd25e; --mint: #3fd5a6;
+    --line: #333a7a; --key: #272e68; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12153a; --card: #1d2252; --ink: #f1f3ff; --muted: #a9b0e0;
+  --violet: #8f78ff; --coral: #ff7b7f; --cta: #d33b44; --sun: #ffd25e; --mint: #3fd5a6;
+  --line: #333a7a; --key: #272e68; color-scheme: dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 56px;display:flex;flex-direction:column;gap:20px}
+h1,h2{font-family:var(--display);line-height:1.1;margin:0}
+h1{font-size:clamp(34px,7vw,52px);font-weight:800}
+h1 span{color:var(--violet)}
+h2{font-size:26px;font-weight:800}
+p{margin:0}
+a{color:var(--violet)}
+.top{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+.top a{color:var(--muted);text-decoration:none}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.tbl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 20px}
+.tbl li{display:flex;justify-content:space-between;font:800 24px var(--display);border-bottom:2px dashed var(--line);padding:4px 2px}
+.tbl b{color:var(--violet)}
+.btn{display:inline-flex;justify-content:center;align-items:center;font:800 20px var(--display);padding:14px 24px;border-radius:16px;background:var(--coral);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{background:var(--cta)}}
+ul.tips{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.other{display:flex;flex-wrap:wrap;gap:8px}
+.other a{font:800 18px var(--display);min-width:44px;text-align:center;padding:8px 10px;border-radius:12px;background:var(--key);border:2px solid var(--line);color:var(--ink);text-decoration:none}
+.other a[aria-current]{background:var(--violet);border-color:var(--violet);color:#fff}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{font-weight:800;cursor:pointer}
+details p{color:var(--muted);margin-top:6px}
+footer{text-align:center;font-size:13px;color:var(--muted)}
+footer a{color:inherit}
+@media (max-width:420px){.tbl{grid-template-columns:1fr}}
+</style>
+<style>
+.pyth{border-collapse:collapse;width:100%;font:800 18px var(--display);text-align:center}
+.pyth th,.pyth td{border:2px solid var(--line);padding:4px 0}
+.pyth th{background:var(--key);color:var(--violet)}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pick label{display:flex;gap:4px;align-items:center;font-weight:800;background:var(--key);border:2px solid var(--line);border-radius:12px;padding:6px 10px;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ex{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 24px;list-style:none;margin:0;padding:0;font:800 22px var(--display)}
+.ex li{border-bottom:2px dashed var(--line);padding:4px 2px}
+.btn2{font:800 17px var(--display);padding:10px 16px;border-radius:12px;border:2px solid var(--violet);background:transparent;color:var(--violet);cursor:pointer}
+@media (max-width:420px){.ex{grid-template-columns:1fr}.pyth{font-size:13px}}
+@media print{.wg-jeux,.top,.noprint,footer{display:none!important}body{background:#fff;color:#000;font-size:14px}.card{border:0;padding:0;break-inside:avoid}.wrap{padding:0;gap:10px}.pyth th,.pyth td{border-color:#999}.ex{grid-template-columns:repeat(2,1fr)}.ex li{border-color:#bbb}.solu{break-before:page}.pyth th{color:#000}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Comment imprimer les tables de multiplication ?","acceptedAnswer":{"@type":"Answer","text":"Sur cette page, cliquez sur « Imprimer » : le tableau des tables de 1 à 10 et la fiche d'exercices sortent sur une feuille A4, les corrigés sur une seconde page. Pour un PDF, choisissez « Enregistrer au format PDF » dans la fenêtre d'impression."}},
+{"@type":"Question","name":"Les fiches sont-elles gratuites ?","acceptedAnswer":{"@type":"Answer","text":"Oui, le tableau et les fiches d'exercices sont gratuits et sans inscription. Chaque clic sur « Nouvelle fiche » crée des calculs différents."}}]}
+</script>
+</head>
+<body>
+<!-- Barre commune des jeux Wagram Conseil (même code sur jeux, dictee, geographie) -->
+<nav class="wg-jeux" aria-label="Nos jeux pour réviser"><a href="https://jeux.wagramconseil.fr/nos-jeux.html" data-wg="tous" onclick="window.track&&track('barre-jeux-tous')">🏠 Tous<span class="wg-l"> nos jeux</span></a><a href="https://jeux.wagramconseil.fr/" aria-current="page" data-wg="tables" onclick="window.track&&track('barre-jeux-tables')">✖️ Tables</a><a href="https://dictee.wagramconseil.fr/" data-wg="dictee" onclick="window.track&&track('barre-jeux-dictee')">✏️ Dictée</a><a href="https://maths.wagramconseil.fr/" data-wg="maths" onclick="window.track&&track('barre-jeux-maths')">🔢 Maths</a><a href="https://francais.wagramconseil.fr/" data-wg="francais" onclick="window.track&&track('barre-jeux-francais')">📖 Français</a><a href="https://anglais.wagramconseil.fr/" data-wg="anglais" onclick="window.track&&track('barre-jeux-anglais')">🇬🇧 Anglais</a><a href="https://sciences.wagramconseil.fr/" data-wg="sciences" onclick="window.track&&track('barre-jeux-sciences')">🔬 Sciences</a><a href="https://geographie.wagramconseil.fr/" data-wg="geo" onclick="window.track&&track('barre-jeux-geo')">🗺️ Géo<span class="wg-l">graphie</span></a><a href="https://histoire.wagramconseil.fr/" data-wg="histoire" onclick="window.track&&track('barre-jeux-histoire')">📜 Histoire</a></nav><style>.wg-jeux{display:flex;gap:6px;justify-content:center;overflow-x:auto;scrollbar-width:none;padding:max(8px,env(safe-area-inset-top,0px)) 10px 4px;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}.wg-jeux::-webkit-scrollbar{display:none}.wg-jeux b{flex:0 0 auto;align-self:center;font-weight:600;opacity:.7;margin-right:2px}.wg-jeux a{flex:0 0 auto;padding:7px 11px;border-radius:999px;background:rgba(127,127,127,.14);color:inherit;text-decoration:none;white-space:nowrap}.wg-jeux a:hover{background:rgba(127,127,127,.24)}.wg-jeux a[aria-current]{background:rgba(127,127,127,.34)}@media (max-width:420px){.wg-jeux{justify-content:flex-start;gap:4px;padding-left:8px;padding-right:8px;font-size:13px;letter-spacing:-.1px}.wg-jeux a{padding:6px 8px}.wg-jeux b,.wg-jeux .wg-l{display:none}}@media (max-width:1000px){.wg-jeux{justify-content:flex-start}}</style>
+<div class="wrap">
+  <nav class="top"><a href="index.html">← Jeux Express</a><a href="jeu.html">Jouer</a></nav>
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <h1>Tables de multiplication <span>à imprimer</span></h1>
+    <p style="color:var(--muted)" class="noprint">Le tableau des tables de 1 à 10 et une fiche d'exercices toujours différente, avec ses corrigés. Gratuit, sans inscription. Pour un PDF, choisis « Enregistrer au format PDF » à l'impression.</p>
+  </header>
+  <section class="card noprint">
+    <h2>1. Choisis les tables</h2>
+    <div class="pick" id="pick"><label><input type="checkbox" value="2" checked> 2</label><label><input type="checkbox" value="3" checked> 3</label><label><input type="checkbox" value="4" checked> 4</label><label><input type="checkbox" value="5" checked> 5</label><label><input type="checkbox" value="6"> 6</label><label><input type="checkbox" value="7"> 7</label><label><input type="checkbox" value="8"> 8</label><label><input type="checkbox" value="9"> 9</label><label><input type="checkbox" value="10"> 10</label></div>
+    <div class="row"><button class="btn" type="button" id="print">Imprimer la fiche</button><button class="btn2" type="button" id="new">Nouvelle fiche</button></div>
+  </section>
+  <section class="card">
+    <h2>Le tableau des tables de 1 à 10</h2>
+    <table class="pyth"><tr><th>×</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr><tr><th>1</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><th>2</th><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td><td>18</td><td>20</td></tr><tr><th>3</th><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td><td>21</td><td>24</td><td>27</td><td>30</td></tr><tr><th>4</th><td>4</td><td>8</td><td>12</td><td>16</td><td>20</td><td>24</td><td>28</td><td>32</td><td>36</td><td>40</td></tr><tr><th>5</th><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td><td>40</td><td>45</td><td>50</td></tr><tr><th>6</th><td>6</td><td>12</td><td>18</td><td>24</td><td>30</td><td>36</td><td>42</td><td>48</td><td>54</td><td>60</td></tr><tr><th>7</th><td>7</td><td>14</td><td>21</td><td>28</td><td>35</td><td>42</td><td>49</td><td>56</td><td>63</td><td>70</td></tr><tr><th>8</th><td>8</td><td>16</td><td>24</td><td>32</td><td>40</td><td>48</td><td>56</td><td>64</td><td>72</td><td>80</td></tr><tr><th>9</th><td>9</td><td>18</td><td>27</td><td>36</td><td>45</td><td>54</td><td>63</td><td>72</td><td>81</td><td>90</td></tr><tr><th>10</th><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td><td>70</td><td>80</td><td>90</td><td>100</td></tr></table>
+  </section>
+  <section class="card">
+    <h2>Fiche d'exercices <span id="lbl" style="font-size:18px;color:var(--muted)"></span></h2>
+    <p>Prénom : ……………………… &nbsp; Temps : ……… min</p>
+    <ol class="ex" id="ex"></ol>
+  </section>
+  <section class="card solu">
+    <h2>Corrigés</h2>
+    <ol class="ex" id="sol" style="font-size:18px"></ol>
+  </section>
+  <section class="card noprint" style="align-items:flex-start">
+    <h2>Et sur la tablette, pendant les trajets ?</h2>
+    <p>La même révision en jeu chronométré : chaque bonne réponse redonne du temps, les calculs ratés reviennent à la fin. 3 parties gratuites.</p>
+    <a class="btn" href="jeu.html" id="play">Jouer à Tables Express</a>
+    <p style="font-size:15px;color:var(--muted)">Les fiches table par table : <a href="table-de-2.html">2</a> · <a href="table-de-3.html">3</a> · <a href="table-de-4.html">4</a> · <a href="table-de-5.html">5</a> · <a href="table-de-6.html">6</a> · <a href="table-de-7.html">7</a> · <a href="table-de-8.html">8</a> · <a href="table-de-9.html">9</a> · <a href="table-de-10.html">10</a></p>
+  </section>
+  <footer>© 2026 WG Conseil · <a href="index.html">Jeux Express</a> · <a href="legal.html">Mentions légales, CGV, confidentialité</a></footer>
+</div>
+<script src="stats.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  function tables(){var t=[].map.call(document.querySelectorAll('#pick input:checked'),function(i){return +i.value;});return t.length?t:[2,3,4,5];}
+  function fiche(){
+    var t=tables(),ex='',so='';
+    for(var k=0;k<20;k++){var a=t[Math.floor(Math.random()*t.length)],b=1+Math.floor(Math.random()*10);if(Math.random()<.5){var c=a;a=b;b=c;}
+      ex+='<li>'+a+' × '+b+' = ……</li>';so+='<li>'+a+' × '+b+' = <b>'+(a*b)+'</b></li>';}
+    $('ex').innerHTML=ex;$('sol').innerHTML=so;$('lbl').textContent='(tables de '+t.join(', ')+')';
+  }
+  $('new').onclick=function(){fiche();if(window.track)track('imprimer-nouvelle-fiche');};
+  document.querySelectorAll('#pick input').forEach(function(i){i.onchange=fiche;});
+  $('print').onclick=function(){if(window.track)track('imprimer-fiche');window.print();};
+  $('play').onclick=function(){if(window.track)track('imprimer-vers-jeu');};
+  fiche();
+})();
+</script>
+</body>
+</html>
