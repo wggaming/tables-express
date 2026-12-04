@@ -53,6 +53,8 @@ for (const vp of [{ width: 390, height: 844 }, { width: 768, height: 1024 }]) fo
   if (await p.isVisible('#start')) errs.push(`${page}@${vp.width} : bouton Jouer encore visible après 3 parties`);
   const href = await p.getAttribute('#pay', 'href');
   if (!href || href === '#') errs.push(`${page}@${vp.width} : lien Débloquer vide`);
+  if (!/^acheter\.html\?src=(tables|calcul)$/.test(href || '')) errs.push(`${page}@${vp.width} : lien Débloquer sans origine (${href})`);
+  if ((await p.textContent('#again')).trim() !== 'Débloquer pour rejouer') errs.push(`${page}@${vp.width} : bouton de fin non adapté au blocage`);
   await ctx.close();
 }
 await b.close();
