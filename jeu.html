@@ -356,8 +356,9 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     refreshErrBtn(locked);
     $('free').textContent = unlocked ? 'Version complète débloquée' : left + (left > 1 ? ' parties gratuites restantes' : ' partie gratuite restante');
     $('free').hidden = locked;
+    $('again').textContent = locked ? 'Débloquer pour rejouer' : 'Rejouer';
     var pay = $('pay');
-    if (PAYMENT_URL) { pay.textContent = 'Débloquer pour ' + PRICE_LABEL; pay.removeAttribute('target'); pay.href = 'acheter.html'; $('mailline').hidden = false;
+    if (PAYMENT_URL) { pay.textContent = 'Débloquer pour ' + PRICE_LABEL; pay.removeAttribute('target'); pay.href = 'acheter.html?src=tables'; $('mailline').hidden = false;
       $('mailline').textContent = 'Tu indiques ton nom et ton mail, tu paies, puis ton code t\'est envoyé par mail.'; }
     else { pay.textContent = 'Demander mon code'; pay.removeAttribute('target'); pay.href = 'mailto:matthieu@wagramconseil.fr?subject=Tables%20Express%20-%20demande%20de%20code&body=Bonjour%2C%0A%0AJe%20souhaite%20recevoir%20un%20code%20pour%20d%C3%A9bloquer%20Tables%20Express.%0A%0AMon%20pr%C3%A9nom%20%3A%20'; $('mailline').textContent = 'Écris à ' + CONTACT_EMAIL + ' et je t\'envoie un code.'; }
   }
@@ -694,7 +695,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   function startGame(onlyErr) {
     onlyErr = onlyErr === true && mode !== 'cmp' && errCount() > 0;
     if (!selected.length) return;
-    if (!unlocked && plays >= FREE_PLAYS) { show('menu'); refreshAccess(); return; }
+    if (!unlocked && plays >= FREE_PLAYS) { show('menu'); refreshAccess(); $('lock').scrollIntoView({ block: 'start' }); if (window.track) track('fin-vers-blocage-tables'); return; }
     if (!unlocked) { plays++; save('te-plays', plays); }
     track('partie-' + (mode === 'cmp' ? 'comparer' : 'tables') + (unlocked ? '-payant' : '-gratuit'));
     buildPad();

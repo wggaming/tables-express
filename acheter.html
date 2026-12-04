@@ -29,7 +29,13 @@ body {
 h1 { font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1.1; margin: 0 0 6px; text-wrap: balance; }
 .lead { color: var(--muted); margin: 0 0 20px; }
 .price { display: flex; justify-content: space-between; align-items: baseline; background: var(--key); border-radius: 14px; padding: 12px 16px; margin-bottom: 20px; }
-.price b { font-family: var(--display); font-size: 28px; }
+.price { gap: 12px; }
+.price b { font-family: var(--display); font-size: 28px; white-space: nowrap; }
+.rassure { list-style: none; margin: -6px 0 20px; padding: 0; display: grid; gap: 6px; font-size: 16px; }
+.rassure li { padding-left: 30px; position: relative; }
+.rassure li::before { content: "✓"; position: absolute; left: 4px; color: var(--mint); font-weight: 800; }
+.info { font-size: 14px; color: var(--muted); margin: -6px 0 14px; }
+.deja { display: block; text-align: center; font-weight: 800; color: var(--violet); padding: 12px; margin-top: 4px; min-height: 44px; }
 label { display: block; font-weight: 800; margin-bottom: 4px; }
 input[type="text"], input[type="email"] { width: 100%; font: inherit; font-weight: 700; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); margin-bottom: 14px; }
 input:focus-visible { outline: 3px solid var(--violet); outline-offset: 1px; }
@@ -39,7 +45,6 @@ input:focus-visible { outline: 3px solid var(--violet); outline-offset: 1px; }
 .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.2); }
 .btn:disabled { opacity: .6; }
 .msg { min-height: 24px; margin-top: 12px; font-size: 15px; color: var(--coral); }
-.steps { margin: 18px 0 0; padding: 0 0 0 20px; color: var(--muted); font-size: 15px; display: grid; gap: 4px; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -51,8 +56,14 @@ input:focus-visible { outline: 3px solid var(--violet); outline-offset: 1px; }
   <a class="back" href="index.html">← Accueil</a>
   <main class="card">
     <h1>Débloquer les deux jeux</h1>
-    <p class="lead">Dis-moi où envoyer ton code, puis tu passes au paiement.</p>
-    <div class="price"><span>Tables Express et Calcul Express, pour toujours</span><b id="price">4,99 €</b></div>
+    <p class="lead">Ton mail, le paiement, et ton code arrive dans ta boîte.</p>
+    <div class="price"><span>Tables Express et Calcul Express, en illimité</span><b id="price">4,99 €</b></div>
+    <ul class="rassure">
+      <li>Paiement unique, sans abonnement</li>
+      <li>Code envoyé tout seul par mail, en général en moins de 5 minutes</li>
+      <li>Valable sur 3 appareils de la famille</li>
+      <li>Page de paiement sécurisée</li>
+    </ul>
 
     <form id="form" novalidate>
       <label for="nom">Prénom et nom</label>
@@ -60,13 +71,10 @@ input:focus-visible { outline: 3px solid var(--violet); outline-offset: 1px; }
 
       <label for="mail">Adresse mail</label>
       <input id="mail" name="mail" type="email" autocomplete="email" inputmode="email" required placeholder="marie@exemple.fr">
+      <p class="info">Ton nom et ton mail servent uniquement à t'envoyer ton code (<a href="legal.html#confidentialite" target="_blank" rel="noopener">confidentialité</a>).</p>
 
       <input class="hp" type="text" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-      <label class="check" for="ok" style="font-weight:600">
-        <input id="ok" type="checkbox" required>
-        <span>J'accepte que mon nom et mon adresse mail servent uniquement à m'envoyer mon code de déblocage (<a href="legal.html#confidentialite" target="_blank" rel="noopener">confidentialité</a>).</span>
-      </label>
       <label class="check" for="ok2" style="font-weight:600">
         <input id="ok2" type="checkbox" required>
         <span>J'ai lu les <a href="legal.html#cgv" target="_blank" rel="noopener">conditions de vente</a>. Je demande l'accès immédiat à mon code et je renonce à mon droit de rétractation de 14 jours.</span>
@@ -76,11 +84,7 @@ input:focus-visible { outline: 3px solid var(--violet); outline-offset: 1px; }
       <div class="msg" id="msg" role="status"></div>
     </form>
 
-    <ol class="steps">
-      <li>Tu remplis ce formulaire.</li>
-      <li>Tu paies sur une page de paiement sécurisée.</li>
-      <li>Une fois le paiement reçu, ton code t'est envoyé par mail. Il fonctionne sur 3 appareils de ta famille.</li>
-    </ol>
+    <a class="deja" href="jeu.html#lock" id="deja">J'ai déjà un code</a>
   </main>
   <p style="text-align:center;font-size:13px;margin-top:16px"><a href="legal.html" style="color:inherit;opacity:.7">Mentions légales, CGV, confidentialité</a></p>
 </div>
@@ -98,6 +102,10 @@ var AUTO_URL = 'https://script.google.com/macros/s/AKfycbzhXyh__fb8u1AZ0g0B1362X
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   $('price').textContent = PRICE_LABEL;
+  /* D'où vient l'acheteur : ?src=tables / calcul (encadré de fin des parties gratuites), sinon accueil ou autre. */
+  var src = (location.search.match(/[?&]src=(tables|calcul)(?:&|$)/) || [])[1] || 'autre';
+  window.addEventListener('load', function () { if (window.track) track('acheter-depuis-' + src); });
+  $('deja').addEventListener('click', function () { if (window.track) track('acheter-deja-code'); });
   var busy = false;
 
   $('form').addEventListener('submit', function (e) {
@@ -108,7 +116,7 @@ var AUTO_URL = 'https://script.google.com/macros/s/AKfycbzhXyh__fb8u1AZ0g0B1362X
     msg.style.color = '';
     if (nom.length < 3) { msg.textContent = 'Indique ton prénom et ton nom.'; $('nom').focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { msg.textContent = 'Cette adresse mail ne semble pas valide. Vérifie-la.'; $('mail').focus(); return; }
-    if (!$('ok').checked || !$('ok2').checked) { msg.textContent = 'Coche les deux cases pour continuer.'; return; }
+    if (!$('ok2').checked) { msg.textContent = 'Coche la case des conditions de vente pour continuer.'; return; }
     if ($('botcheck').value) return;
     if (!FORM_KEY) { msg.textContent = 'Le formulaire n\'est pas encore configuré. Écris-moi à ' + CONTACT_EMAIL + '.'; return; }
 
@@ -139,7 +147,7 @@ var AUTO_URL = 'https://script.google.com/macros/s/AKfycbzhXyh__fb8u1AZ0g0B1362X
     Promise.all([notif, auto]).then(function (res) {
       var url = res[1] || (res[0] ? PAYMENT_URL : null);   // secours : ancien lien, code envoyé à la main
       if (!url) throw new Error('fail');
-      if (window.track) track('formulaire-envoye');
+      if (window.track) { track('formulaire-envoye'); track('vers-paiement-depuis-' + src); }
       $('go').textContent = 'Redirection vers le paiement…';
       window.location.href = url;
     }).catch(function () {
