@@ -65,7 +65,7 @@
   // Codes partagés entre tous les sites *.wagramconseil.fr (cookie de domaine wg_codes) : un Pass saisi sur un site vaut partout.
   window.codesDomaine = function () { try { var m = document.cookie.match(/(?:^|; )wg_codes=([^;]*)/); return m ? decodeURIComponent(m[1]).split('.').filter(Boolean) : []; } catch (e) { return []; } };
   window.partagerCode = function (raw) {
-    try { var c = pretty(norm(raw)), l = window.codesDomaine(); if (!c || l.indexOf(c) > -1) return; l.push(c);
+    try { var c = pretty(norm(raw)), l = window.codesDomaine(); if (!c) return; if (l.indexOf(c) < 0) l.push(c); // réécrit à chaque visite : Safari efface les cookies posés en JavaScript après 7 jours
       var dom = /(^|\.)wagramconseil\.fr$/.test(location.hostname) ? '; domain=.wagramconseil.fr' : '';
       document.cookie = 'wg_codes=' + encodeURIComponent(l.join('.')) + dom + '; path=/; max-age=31536000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); } catch (e) {}
   };

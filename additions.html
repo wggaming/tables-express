@@ -290,7 +290,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 
 <div class="countdown" id="cd" hidden></div>
 
-<script src="codes.js?v=20261205b"></script>
+<script src="codes.js?v=20261205c"></script>
 <script src="profils.js?v=20261203"></script>
 <script src="serie.js?v=20261205"></script>
 <script>TEP.bouton(document.getElementById('profilZone'));</script>
@@ -323,9 +323,9 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 
   function tryUnlock(raw) {
     return window.checkCode(raw).then(function (ok) {
-      if (ok) { unlocked = true; save('te-unlock', true); if (window.partagerCode) window.partagerCode(raw); refreshAccess(); return true; }
+      if (ok) { unlocked = true; save('te-unlock', true); if (window.partagerCode) { window.partagerCode(raw); save('te-code', String(raw)); } refreshAccess(); return true; }
       if (window.codeRefus === 'appareils' || !window.checkClasse || !window.estCodeClasse(raw)) return false;
-      return window.checkClasse(raw).then(function (ok2) { if (ok2) { unlocked = true; save('ca-unlock', true); if (window.partagerCode) window.partagerCode(raw); refreshAccess(); if (window.track) track('code-ok-calcul-classe'); } return ok2; });
+      return window.checkClasse(raw).then(function (ok2) { if (ok2) { unlocked = true; save('ca-unlock', true); if (window.partagerCode) { window.partagerCode(raw); save('te-code', String(raw)); } refreshAccess(); if (window.track) track('code-ok-calcul-classe'); } return ok2; });
     });
   }
   // « Mes erreurs » : chaque erreur de calcul est gardée sur l'appareil et disparaît après 2 bonnes réponses
@@ -750,6 +750,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   } catch (e) {}
   refreshAccess();
   // Code déjà saisi sur un autre de nos sites (cookie wg_codes) : on débloque sans redemander le code.
+  if (unlocked && window.partagerCode && load('te-code', '')) window.partagerCode(load('te-code', '')); // garde le cookie vivant (Safari)
   if (!unlocked && window.codesDomaine) (function essai(l) { if (!l.length || unlocked) return; tryUnlock(l[0]).then(function (ok) { if (ok) { if (window.track) track('code-auto'); } else essai(l.slice(1)); }); })(window.codesDomaine().filter(function (c) { return /^(TE|PA|CP|C1|C2|M1|M2)-/.test(c); }));
   $('start').onclick = startGame;
   $('again').onclick = startGame;
