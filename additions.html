@@ -285,7 +285,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 
 <div class="countdown" id="cd" hidden></div>
 
-<script src="codes.js?v=20261202b"></script>
+<script src="codes.js?v=20261205a"></script>
 <script src="profils.js?v=20261203"></script>
 <script>TEP.bouton(document.getElementById('profilZone'));</script>
 <script>
@@ -313,10 +313,14 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   var best = load(bestKey(), 0);
   var soundOn = load('ca-sound', true);
   var plays = load('ca-plays', 0);
-  var unlocked = load('te-unlock', false) === true;
+  var unlocked = load('te-unlock', false) === true || load('ca-unlock', false) === true; // ca-unlock = Pass classe (additions seulement)
 
   function tryUnlock(raw) {
-    return window.checkCode(raw).then(function (ok) { if (ok) { unlocked = true; save('te-unlock', true); refreshAccess(); } return ok; });
+    return window.checkCode(raw).then(function (ok) {
+      if (ok) { unlocked = true; save('te-unlock', true); refreshAccess(); return true; }
+      if (window.codeRefus === 'appareils' || !window.checkClasse || !window.estCodeClasse(raw)) return false;
+      return window.checkClasse(raw).then(function (ok2) { if (ok2) { unlocked = true; save('ca-unlock', true); refreshAccess(); if (window.track) track('code-ok-calcul-classe'); } return ok2; });
+    });
   }
   // « Mes erreurs » : chaque erreur de calcul est gardée sur l'appareil et disparaît après 2 bonnes réponses
   var errBank = load(TEP.cle('ca-err'), {});
