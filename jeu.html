@@ -293,7 +293,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 
 <div class="countdown" id="cd" hidden></div>
 
-<script src="codes.js?v=20261205a"></script>
+<script src="codes.js?v=20261205b"></script>
 <script src="profils.js?v=20261203"></script>
 <script>TEP.bouton(document.getElementById('profilZone'));</script>
 <script>
@@ -325,7 +325,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   var unlocked = load('te-unlock', false) === true;
 
   function tryUnlock(raw) {
-    return window.checkCode(raw).then(function (ok) { if (ok) { unlocked = true; save('te-unlock', true); refreshAccess(); } return ok; });
+    return window.checkCode(raw).then(function (ok) { if (ok) { unlocked = true; save('te-unlock', true); if (window.partagerCode) window.partagerCode(raw); refreshAccess(); } return ok; });
   }
   // « Mes erreurs » : chaque erreur de calcul est gardée sur l'appareil et disparaît après 2 bonnes réponses
   var errBank = load(TEP.cle('te-err'), {});
@@ -771,6 +771,8 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     if (m) { tryUnlock(decodeURIComponent(m[1])); history.replaceState(null, '', location.pathname); }
   } catch (e) {}
   refreshAccess();
+  // Code déjà saisi sur un autre de nos sites (cookie wg_codes) : on débloque sans redemander le code.
+  if (!unlocked && window.codesDomaine) (function essai(l) { if (!l.length || unlocked) return; tryUnlock(l[0]).then(function (ok) { if (ok) { if (window.track) track('code-auto'); } else essai(l.slice(1)); }); })(window.codesDomaine().filter(function (c) { return /^(TE|PA)-/.test(c); }));
   $('start').onclick = startGame;
   $('again').onclick = startGame;
   $('errBtn').onclick = function () { startGame(true); };

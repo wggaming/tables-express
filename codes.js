@@ -62,6 +62,13 @@
       })
       .catch(function () { return false; });
   };
+  // Codes partagés entre tous les sites *.wagramconseil.fr (cookie de domaine wg_codes) : un Pass saisi sur un site vaut partout.
+  window.codesDomaine = function () { try { var m = document.cookie.match(/(?:^|; )wg_codes=([^;]*)/); return m ? decodeURIComponent(m[1]).split('.').filter(Boolean) : []; } catch (e) { return []; } };
+  window.partagerCode = function (raw) {
+    try { var c = pretty(norm(raw)), l = window.codesDomaine(); if (!c || l.indexOf(c) > -1) return; l.push(c);
+      var dom = /(^|\.)wagramconseil\.fr$/.test(location.hostname) ? '; domain=.wagramconseil.fr' : '';
+      document.cookie = 'wg_codes=' + encodeURIComponent(l.join('.')) + dom + '; path=/; max-age=31536000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); } catch (e) {}
+  };
   window.codeRefus = '';
   window.checkCode = function (raw) {
     window.codeRefus = '';
