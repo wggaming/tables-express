@@ -311,6 +311,11 @@ footer a { text-underline-offset: 3px; }
  }
 ]
 </script>
+<link rel="manifest" href="/app.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tables">
+<script src="/ecran-accueil.js" defer></script>
 </head>
 <body>
 <!-- Barre commune des jeux Wagram Conseil (même code sur jeux, dictee, geographie) -->
@@ -549,6 +554,5 @@ var CONTACT_EMAIL = 'matthieu@wagramconseil.fr';  // adresse où écrire pour de
 })();
 </script>
 <script src="stats.js"></script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}</script>
 </body>
 </html>
