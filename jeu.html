@@ -288,7 +288,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 
 <div class="countdown" id="cd" hidden></div>
 
-<script src="codes.js?v=20261202b"></script>
+<script src="codes.js?v=20261205a"></script>
 <script src="profils.js?v=20261203"></script>
 <script>TEP.bouton(document.getElementById('profilZone'));</script>
 <script>
@@ -757,7 +757,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     $('codemsg').textContent = 'Vérification…';
     tryUnlock($('code').value).then(function (ok) {
       if (ok) { $('codemsg').textContent = ''; if (window.track) track('code-ok-tables'); sfx.ok(); }
-      else { $('codemsg').textContent = window.codeRefus === 'appareils' ? 'Ce code est déjà utilisé sur 3 appareils, le maximum prévu. Si c\'est une erreur, écris à matthieu@wagramconseil.fr.' : 'Ce code ne fonctionne pas. Vérifie-le et réessaie.'; sfx.ko(); }
+      else { $('codemsg').textContent = (window.estCodeClasse && window.estCodeClasse($('code').value)) ? 'Ce code Pass classe ouvre le jeu des additions (Calcul Express) et les jeux de maths, français, anglais et sciences, mais pas les tables de multiplication.' : window.codeRefus === 'appareils' ? 'Ce code est déjà utilisé sur 3 appareils, le maximum prévu. Si c\'est une erreur, écris à matthieu@wagramconseil.fr.' : 'Ce code ne fonctionne pas. Vérifie-le et réessaie.'; sfx.ko(); }
     });
   };
   $('code').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('codeOk').click(); });
