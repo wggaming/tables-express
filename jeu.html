@@ -290,6 +290,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 
 <script src="codes.js?v=20261205a"></script>
 <script src="profils.js?v=20261203"></script>
+<script src="serie.js?v=20261205"></script>
 <script>TEP.bouton(document.getElementById('profilZone'));</script>
 <script>
 (function () {
@@ -749,6 +750,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
       list.appendChild(li);
     });
     $('reviewBox').hidden = keys.length === 0;
+    if (window.WGSerie) WGSerie.fin($('newbest')); /* série de jours 🔥 (serie.js) */
     show('end');
     refreshAccess();
   }
