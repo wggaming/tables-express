@@ -159,8 +159,10 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 .combo { height: 28px; font-weight: 800; color: var(--sun); font-size: 18px; text-shadow: 0 1px 0 rgba(0,0,0,.25); }
 .q { font-size: clamp(56px, 18vw, 84px); line-height: 1.05; margin: 2px 0 6px; font-variant-numeric: tabular-nums; }
 .q .x { color: var(--coral); }
-.seg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 18px; }
-.seg button { background: var(--key); border-radius: 14px; padding: 12px 4px; font-family: var(--display); font-weight: 800; font-size: 18px; line-height: 1.15; box-shadow: 0 3px 0 var(--line); }
+.q.cache { font-size: clamp(40px, 12vw, 64px); white-space: nowrap; }
+.q .trou { display: inline-block; min-width: 1.2em; border-radius: 12px; background: var(--key); border: 3px dashed var(--coral); color: var(--coral); line-height: 1.1; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+.seg button { background: var(--key); border-radius: 14px; padding: 12px 4px; font-family: var(--display); font-weight: 800; font-size: 16px; line-height: 1.15; box-shadow: 0 3px 0 var(--line); }
 .seg button[aria-pressed="true"] { background: var(--violet); color: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
 .q.cmp { font-size: clamp(30px, 9vw, 50px); display: flex; align-items: center; justify-content: center; gap: .3em; white-space: nowrap; }
 .q.cmp .sym { display: inline-grid; place-items: center; width: 1.5em; height: 1.4em; border-radius: 14px; background: var(--key); border: 3px solid var(--line); color: var(--muted); }
@@ -317,9 +319,10 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   // jeu.html?table=7 (lien depuis les fiches table-de-N.html) : ne présélectionne que cette table
   (function () { var m = location.search.match(/[?&]table=(10|[1-9])(?:&|$)/); if (m) selected = [+m[1]]; })();
   // mode de jeu : 'calc' (trouver le résultat) ou 'cmp' (comparer avec <, =, >)
-  var mode = load('te-mode', 'calc') === 'cmp' ? 'cmp' : 'calc';
-  (function () { var m = location.search.match(/[?&]mode=(comparer|calculer)(?:&|$)/); if (m) mode = m[1] === 'comparer' ? 'cmp' : 'calc'; })();
-  function bestKey() { return TEP.cle('te-best-' + START_TIME + '-' + GOOD + '-' + BAD + (mode === 'cmp' ? '-cmp' : '')); }
+  // ou 'trou' (trouver le nombre caché : 7 × ? = 56, prépare la division)
+  var mode = load('te-mode', 'calc'); if (mode !== 'cmp' && mode !== 'trou') mode = 'calc';
+  (function () { var m = location.search.match(/[?&]mode=(comparer|calculer|cache)(?:&|$)/); if (m) mode = m[1] === 'comparer' ? 'cmp' : m[1] === 'cache' ? 'trou' : 'calc'; })();
+  function bestKey() { return TEP.cle('te-best-' + START_TIME + '-' + GOOD + '-' + BAD + (mode === 'cmp' ? '-cmp' : mode === 'trou' ? '-trou' : '')); }
   var best = load(bestKey(), 0);
   var soundOn = load('te-sound', true);
   var plays = load('te-plays', 0);
@@ -409,7 +412,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     })(n);
   }
   var modes = $('modes');
-  [['calc', 'Calculer ×'], ['cmp', 'Comparer < = >']].forEach(function (m) {
+  [['calc', 'Calculer ×'], ['trou', 'Nombre caché ?'], ['cmp', 'Comparer < = >']].forEach(function (m) {
     var b = document.createElement('button');
     b.type = 'button'; b.textContent = m[1]; b.dataset.mode = m[0];
     b.onclick = function () { mode = m[0]; best = load(bestKey(), 0); $('best').textContent = best; refreshChips(); sfx.tick(); };
@@ -516,7 +519,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     // une erreur revient après 3 à 5 questions
     if (G.retry.length && G.asked >= G.retry[0].at) {
       var r = G.retry.shift();
-      return { a: r.a, b: r.b };
+      return { a: r.a, b: r.b, h: r.h };
     }
     var ep = errPick(G.onlyErr);
     if (ep) { G.lastErr = errKey(ep); return ep; }
@@ -609,6 +612,13 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     var q = pickQuestion();
     G.cur = q; G.lastKey = q.a + 'x' + q.b;
     G.typed = ''; G.locked = false; G.qStart = performance.now();
+    if (mode === 'trou') {
+      // on cache plutôt le facteur qui n'est pas la table travaillée (7 × ? = 56 pour la table de 7)
+      if (q.h === undefined) { var ia = selected.indexOf(q.a) > -1, ib = selected.indexOf(q.b) > -1; q.h = ia && !ib ? 1 : ib && !ia ? 0 : Math.round(Math.random()); }
+      var cache = '<span class="trou">?</span>';
+      $('q').className = 'q big cache';
+      $('q').innerHTML = (q.h === 0 ? cache : q.a) + ' <span class="x">×</span> ' + (q.h === 1 ? cache : q.b) + ' = ' + q.a * q.b;
+    } else
     $('q').innerHTML = q.a + ' <span class="x">×</span> ' + q.b;
     $('ans').className = 'ans'; $('ans').textContent = '';
   }
@@ -619,7 +629,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     else if (k === 'OK') { if (G.typed) return check(); return; }
     else if (G.typed.length < 3) { G.typed += k; if (G.typed === '0' && k === '0') {} }
     $('ans').textContent = G.typed;
-    var good = String(G.cur.a * G.cur.b);
+    var good = String(attendu(G.cur));
     if (G.typed === good || G.typed.length >= good.length) check();
   }
 
@@ -630,8 +640,9 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 900);
   }
 
+  function attendu(q) { return mode === 'trou' ? (q.h === 0 ? q.a : q.b) : q.a * q.b; }
   function check() {
-    var q = G.cur, good = q.a * q.b;
+    var q = G.cur, good = attendu(q);
     var secs = (performance.now() - G.qStart) / 1000;
     G.asked++;
     G.locked = true;
@@ -642,8 +653,8 @@ a.cta { display: block; text-align: center; text-decoration: none; }
       setTimeout(function () { if (!G.over) nextQuestion(); }, 220);
     } else {
       lose();
-      G.missed[q.a + 'x' + q.b] = { line: q.a + ' × ' + q.b + ' = <em>' + good + '</em>' };
-      G.retry.push({ a: q.a, b: q.b, at: G.asked + 3 + Math.floor(Math.random() * 3) });
+      G.missed[q.a + 'x' + q.b] = { line: mode === 'trou' ? (q.h === 0 ? '<em>' + q.a + '</em>' : q.a) + ' × ' + (q.h === 1 ? '<em>' + q.b + '</em>' : q.b) + ' = ' + q.a * q.b : q.a + ' × ' + q.b + ' = <em>' + good + '</em>' };
+      G.retry.push({ a: q.a, b: q.b, h: q.h, at: G.asked + 3 + Math.floor(Math.random() * 3) });
       $('ans').className = 'ans ko';
       $('ans').textContent = good;
       setTimeout(function () { if (!G.over) nextQuestion(); }, 1000);
@@ -703,7 +714,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     if (!selected.length) return;
     if (!unlocked && plays >= FREE_PLAYS) { show('menu'); refreshAccess(); $('lock').scrollIntoView({ block: 'start' }); if (window.track) track('fin-vers-blocage-tables'); return; }
     if (!unlocked) { plays++; save('te-plays', plays); }
-    track('partie-' + (mode === 'cmp' ? 'comparer' : 'tables') + (unlocked ? '-payant' : '-gratuit'));
+    track('partie-' + (mode === 'cmp' ? 'comparer' : mode === 'trou' ? 'cache' : 'tables') + (unlocked ? '-payant' : '-gratuit'));
     buildPad();
     G = { time: START_TIME, score: 0, ok: 0, asked: 0, streak: 0, bestCombo: 0, sumTime: 0, retry: [], missed: {}, locked: true, over: false, last: performance.now(), lastKey: '', lastTick: -1, onlyErr: onlyErr, lastErr: '' };
     show('game');
@@ -792,6 +803,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   <p style="margin:10px 0 0"><b>× 9 : un de moins que × 10.</b> 9 × 6 = 60 − 6 = 54. Autre repère : les deux chiffres du résultat font 9 en tout (5 + 4 = 9), et le chiffre des dizaines est un de moins que le nombre multiplié (6 → 5).</p>
   <p style="margin:10px 0 0"><b>Les pièges les plus fréquents.</b> 6 × 7 = 42, 6 × 8 = 48, 7 × 8 = 56, 7 × 7 = 49, 8 × 8 = 64. Astuce pour 7 × 8 : on écrit 5, 6, 7, 8 dans l'ordre, et 56 = 7 × 8.</p>
   <p style="margin:10px 0 0"><b>Comparer sans tout calculer.</b> Pour 6 × 7 ? 5 × 8, on peut estimer : 6 × 7 = 42 et 5 × 8 = 40, donc 6 × 7 &gt; 5 × 8. Les nombres « au milieu » donnent un produit plus grand que les nombres écartés, pour une même somme.</p>
+  <p style="margin:10px 0 0"><b>Le nombre caché.</b> 7 × ? = 56 : on cherche combien de fois 7 il faut pour faire 56. On récite la table de 7 jusqu'à 56 : 7 × 8 = 56, le nombre caché est 8. C'est exactement ce qu'on fait pour diviser : 56 ÷ 7 = 8. S'entraîner ici prépare la division du CE2 et du CM1.</p>
   <p style="margin:10px 0 0"><b>Mes erreurs.</b> Chaque calcul raté est gardé sur l'appareil : le bouton « Réviser mes erreurs » le repose jusqu'à deux bonnes réponses. C'est la répétition espacée : revoir ce qui coince, au bon moment, fait progresser plus vite que tout recommencer.</p>
 </details>
 <!-- Texte pour les parents (lu par Google), replié pour ne pas gêner le jeu -->
@@ -799,6 +811,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   <summary style="cursor:pointer;font-weight:700;text-align:center">Pour les parents : comment marche Tables Express ?</summary>
   <p style="margin:10px 0 0">Tables Express fait réviser les tables de multiplication de 1 à 10 en parties de quelques secondes à quelques minutes. L'enfant choisit les tables à travailler, puis répond avant la fin du chrono : une bonne réponse redonne du temps, une erreur en retire.</p>
   <p style="margin:10px 0 0">Le mode Comparer fait choisir entre &lt; (plus petit que), = (égal à) et &gt; (plus grand que), par exemple 6 × 7 ? 5 × 8 ou 4 × 6 ? 3 × 8 : il entraîne à la fois les tables et la comparaison des nombres vue au CP et au CE1.</p>
+  <p style="margin:10px 0 0">Le mode Nombre caché pose la question à l'envers : 7 × ? = 56. L'enfant cherche le facteur manquant, ce qui revient à diviser (56 ÷ 7 = 8) : c'est la meilleure préparation à la division, travaillée au CE2 et au CM1.</p>
   <p style="margin:10px 0 0">À la fin de la partie, la liste des calculs ratés s'affiche avec leur résultat, pour savoir ce qu'il faut retravailler. Le record personnel donne envie de rejouer. Idéal en CE1, CE2 et pour entretenir les tables jusqu'au CM2.</p>
   <p style="margin:10px 0 0">3 parties gratuites, sans compte ni publicité. Les scores restent sur l'appareil.</p>
   <p style="margin:10px 0 0">Fiches et astuces par table : <a href="table-de-1.html" style="color:inherit">1</a> · <a href="table-de-2.html" style="color:inherit">2</a> · <a href="table-de-3.html" style="color:inherit">3</a> · <a href="table-de-4.html" style="color:inherit">4</a> · <a href="table-de-5.html" style="color:inherit">5</a> · <a href="table-de-6.html" style="color:inherit">6</a> · <a href="table-de-7.html" style="color:inherit">7</a> · <a href="table-de-8.html" style="color:inherit">8</a> · <a href="table-de-9.html" style="color:inherit">9</a> · <a href="table-de-10.html" style="color:inherit">10</a></p>
