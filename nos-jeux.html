@@ -103,6 +103,8 @@ h2 { font-size: clamp(28px, 5vw, 40px); margin-bottom: 8px; }
 
 footer { padding: 30px 0 calc(40px + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: 15px; display: grid; gap: 8px; }
 /* Portes d'entrée : enfant ou parent */
+.installer { margin-top: 16px; padding: 10px 16px; border: 1.5px solid rgba(127,127,127,.45); border-radius: 999px; background: none; color: inherit; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+.installer[hidden] { display: none; }
 .doors { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; max-width: 640px; }
 .door { font: inherit; cursor: pointer; border: 0; border-radius: 26px; padding: 22px 14px; display: grid; gap: 6px; justify-items: center; text-align: center; color: #fff; box-shadow: 0 6px 0 rgba(0,0,0,.22); }
 .door:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,.22); }
@@ -153,6 +155,7 @@ footer { padding: 30px 0 calc(40px + env(safe-area-inset-bottom, 0px)); color: v
       <button class="door kid" type="button" data-vue="enfant" aria-pressed="false"><span class="big" aria-hidden="true">🧒</span><b>Je suis un enfant</b><small>Je veux jouer</small></button>
       <button class="door par" type="button" data-vue="parent" aria-pressed="false"><span class="big" aria-hidden="true">👨‍👩‍👧</span><b>Je suis un parent</b><small>L'histoire, les jeux, les prix</small></button>
     </div>
+    <button class="installer" type="button" data-wg-installer hidden>📲 Mettre les jeux sur l'écran d'accueil</button>
   </header>
 
   <section class="view kid" id="vue-enfant" hidden aria-labelledby="t-classe">
