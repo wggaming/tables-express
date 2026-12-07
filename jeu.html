@@ -226,8 +226,9 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 
     <button class="cta" id="start" type="button">C'est parti !</button>
     <button class="btn2 errbtn" id="errBtn" type="button" hidden></button>
+    <button class="btn2 errbtn" id="noelBtn" type="button">🎄 Défi de Noël : les tables de 6 à 9</button>
     <div class="lock" id="lock" hidden>
-      <h2>Parties gratuites terminées</h2>
+      <h2 id="lockTitle">Parties gratuites terminées</h2>
       <p>Débloque les deux jeux, Tables Express et Calcul Express, pour toujours : 4,99 €, une seule fois.</p>
       <p id="mailline"></p>
       <a class="cta" id="pay" target="_blank" rel="noopener" href="#" onclick="track('clic-debloquer-jeu')">Débloquer</a>
@@ -362,6 +363,8 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     $('lock').hidden = !locked;
     if (locked && !window.__lockSeen) { window.__lockSeen = true; setTimeout(function () { if (window.track) track('blocage-tables'); }, 0); }
     $('start').hidden = locked;
+    $('noelBtn').hidden = locked;
+    if (locked) $('lockTitle').textContent = 'Parties gratuites terminées';
     refreshErrBtn(locked);
     $('free').textContent = unlocked ? 'Version complète débloquée' : left + (left > 1 ? ' parties gratuites restantes' : ' partie gratuite restante');
     $('free').hidden = locked;
@@ -607,6 +610,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   }
 
   function nextQuestion() {
+    if (G.noel) mode = Math.random() < .5 ? 'calc' : 'trou'; // défi de Noël : « Calculer » et « Nombre caché » mélangés
     if (mode === 'cmp') return nextCompare();
     $('q').className = 'q big';
     var q = pickQuestion();
@@ -709,14 +713,17 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     if (low && t !== G.lastTick) { G.lastTick = t; sfx.tick(); }
   }
 
-  function startGame(onlyErr) {
+  function startGame(onlyErr, noel) {
+    noel = noel === true && unlocked;
     onlyErr = onlyErr === true && mode !== 'cmp' && errCount() > 0;
     if (!selected.length) return;
     if (!unlocked && plays >= FREE_PLAYS) { show('menu'); refreshAccess(); $('lock').scrollIntoView({ block: 'start' }); if (window.track) track('fin-vers-blocage-tables'); return; }
     if (!unlocked) { plays++; save('te-plays', plays); }
-    track('partie-' + (mode === 'cmp' ? 'comparer' : mode === 'trou' ? 'cache' : 'tables') + (unlocked ? '-payant' : '-gratuit'));
+    var modeAvant = mode, tablesAvant = selected.slice();
+    if (noel) { mode = 'calc'; selected = [6, 7, 8, 9]; }
+    track(noel ? 'partie-noel-payant' : 'partie-' + (mode === 'cmp' ? 'comparer' : mode === 'trou' ? 'cache' : 'tables') + (unlocked ? '-payant' : '-gratuit'));
     buildPad();
-    G = { time: START_TIME, score: 0, ok: 0, asked: 0, streak: 0, bestCombo: 0, sumTime: 0, retry: [], missed: {}, locked: true, over: false, last: performance.now(), lastKey: '', lastTick: -1, onlyErr: onlyErr, lastErr: '' };
+    G = { noel: noel, modeAvant: noel ? modeAvant : null, tablesAvant: tablesAvant, time: START_TIME, score: 0, ok: 0, asked: 0, streak: 0, bestCombo: 0, sumTime: 0, retry: [], missed: {}, locked: true, over: false, last: performance.now(), lastKey: '', lastTick: -1, onlyErr: onlyErr, lastErr: '' };
     show('game');
     $('clock').textContent = START_TIME;
     updateHud();
@@ -728,7 +735,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
       if (n > 0) { cd.textContent = n; sfx.tick(); }
       else {
         clearInterval(iv);
-        cd.textContent = 'Go !'; sfx.go();
+        cd.textContent = G.noel ? '🎄 Go !' : 'Go !'; sfx.go();
         setTimeout(function () {
           cd.hidden = true;
           G.last = performance.now();
@@ -741,20 +748,27 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 
   function endGame() {
     clearInterval(timer); G.over = true; G.locked = true;
+    if (G.noel) { mode = G.modeAvant; selected = G.tablesAvant; } // le défi de Noël ne touche pas aux réglages de l'enfant
     if (window.track) track('fin-partie-tables' + (unlocked ? '-payant' : '-gratuit'));
     sfx.end();
     var s = G.score;
     var f = START_TIME / 30;
     var stars = s >= 250 * f ? 3 : s >= 130 * f ? 2 : s >= 50 * f ? 1 : 0;
     var ranks = ['On s\'entraîne !', 'Bien joué !', 'Super rapide !', 'Championne des tables !'];
-    $('rank').textContent = ranks[stars];
+    $('rank').textContent = G.noel ? ['🎄 On s\'entraîne pour Noël !', '🎁 Bien joué !', '⭐ Super rapide !', '🎄 Les tables de 6 à 9, ça brille !'][stars] : ranks[stars];
     var html = '';
     for (var i = 0; i < 3; i++) html += '<span class="' + (i < stars ? 'on' : '') + '">★</span>';
     $('stars').innerHTML = html;
     $('final').textContent = s;
+    if (G.noel) {
+      var bn = load(TEP.cle('te-best-noel'), 0), nb = s > bn && s > 0;
+      $('newbest').textContent = nb ? 'Nouveau record du défi de Noël !' : (bn ? 'Record du défi de Noël : ' + bn : '');
+      if (nb) save(TEP.cle('te-best-noel'), s);
+    } else {
     var isBest = s > best && s > 0;
     $('newbest').textContent = isBest ? 'Nouveau record !' : (best ? 'Record à battre : ' + best : '');
     if (isBest) { best = s; save(bestKey(), best); $('best').textContent = best; }
+    }
     $('sOk').textContent = G.ok;
     $('sAvg').textContent = G.ok ? (G.sumTime / G.ok).toFixed(1).replace('.', ',') : '–';
     $('sCombo').textContent = G.bestCombo;
@@ -787,8 +801,16 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   // Code déjà saisi sur un autre de nos sites (cookie wg_codes) : on débloque sans redemander le code.
   if (unlocked && window.partagerCode && load('te-code', '')) window.partagerCode(load('te-code', '')); // garde le cookie vivant (Safari)
   if (!unlocked && window.codesDomaine) (function essai(l) { if (!l.length || unlocked) return; tryUnlock(l[0]).then(function (ok) { if (ok) { if (window.track) track('code-auto'); } else essai(l.slice(1)); }); })(window.codesDomaine().filter(function (c) { return /^(TE|PA)-/.test(c); }));
-  $('start').onclick = startGame;
-  $('again').onclick = startGame;
+  $('start').onclick = function () { startGame(); };
+  $('again').onclick = function () { startGame(false, !!(G && G.noel)); };
+  // Défi de Noël (tactique de saison qui a fait la vente sciences du 05/12) : réservé à la version complète.
+  $('noelBtn').onclick = function () {
+    if (unlocked) return startGame(false, true);
+    $('lockTitle').textContent = '🎄 Le défi de Noël est dans la version complète';
+    $('lock').hidden = false;
+    $('lock').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (window.track) track('tables-verrou-noel');
+  };
   $('errBtn').onclick = function () { startGame(true); };
   $('toMenu').onclick = function () { show('menu'); };
 })();
