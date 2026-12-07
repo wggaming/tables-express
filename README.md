@@ -5,3 +5,7 @@
 
 - Une barre commune `<nav class="wg-jeux">` (Tables · Dictée · Géographie · Histoire) est collée en tête des pages des trois sites de jeux (jeux, dictee, geographie), avec son style juste après. Même code partout : si un jeu est ajouté, modifier la barre sur les trois dépôts.
 - Consigne de Matthieu : pas de prix dans les accroches, titres ou boutons des pages ; le prix n'apparaît qu'à la fin des parties gratuites (écran d'offre), avec le lien vers le Pass famille (`https://geographie.wagramconseil.fr/france.html?offre=pass` ouvre directement l'offre Pass).
+
+## Défi de Noël (07/12/2026, Romulus)
+
+- `jeu.html` : bouton « 🎄 Défi de Noël : les tables de 6 à 9 » sous « C'est parti ! ». Version gratuite : ouvre l'offre (titre « Le défi de Noël est dans la version complète »), mesure `tables-verrou-noel`. Version complète : partie mêlant Calculer et Nombre caché sur les tables 6 à 9 (`partie-noel-payant`), record séparé, réglages de l'enfant restaurés à la fin. Test : `node test/noel.mjs`. Bilan 21/12 ; à retirer après les fêtes (début janvier).
