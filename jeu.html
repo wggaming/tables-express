@@ -754,7 +754,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     var s = G.score;
     var f = START_TIME / 30;
     var stars = s >= 250 * f ? 3 : s >= 130 * f ? 2 : s >= 50 * f ? 1 : 0;
-    var ranks = ['On s\'entraîne !', 'Bien joué !', 'Super rapide !', 'Championne des tables !'];
+    var ranks = ['On s\'entraîne !', 'Bien joué !', 'Super rapide !', 'As des tables !'];
     $('rank').textContent = G.noel ? ['🎄 On s\'entraîne pour Noël !', '🎁 Bien joué !', '⭐ Super rapide !', '🎄 Les tables de 6 à 9, ça brille !'][stars] : ranks[stars];
     var html = '';
     for (var i = 0; i < 3; i++) html += '<span class="' + (i < stars ? 'on' : '') + '">★</span>';

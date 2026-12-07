@@ -9,3 +9,8 @@
 ## Défi de Noël (07/12/2026, Romulus)
 
 - `jeu.html` : bouton « 🎄 Défi de Noël : les tables de 6 à 9 » sous « C'est parti ! ». Version gratuite : ouvre l'offre (titre « Le défi de Noël est dans la version complète »), mesure `tables-verrou-noel`. Version complète : partie mêlant Calculer et Nombre caché sur les tables 6 à 9 (`partie-noel-payant`), record séparé, réglages de l'enfant restaurés à la fin. Test : `node test/noel.mjs`. Bilan 21/12 ; à retirer après les fêtes (début janvier).
+
+## Relecture « zéro faute » (07/12/2026)
+
+- `node test/textes.test.js` : typographie du texte visible et des messages des jeux (minuscule après un point, mot répété, parenthèses imbriquées, titres de fin non genrés…).
+- `node test/calculs.test.js` : chaque calcul écrit dans les pages (« 4 × 7 = 2 × 14 = 28 », « 13 − 5 = 13 − 3 − 2 = 8 ») est vérifié.

@@ -139,7 +139,7 @@ footer a{color:inherit}
     var t=tables(),ex='',so='';
     for(var k=0;k<20;k++){var a=t[Math.floor(Math.random()*t.length)],b=1+Math.floor(Math.random()*10);if(Math.random()<.5){var c=a;a=b;b=c;}
       ex+='<li>'+a+' × '+b+' = ……</li>';so+='<li>'+a+' × '+b+' = <b>'+(a*b)+'</b></li>';}
-    $('ex').innerHTML=ex;$('sol').innerHTML=so;$('lbl').textContent='(tables de '+t.join(', ')+')';
+    $('ex').innerHTML=ex;$('sol').innerHTML=so;$('lbl').textContent='('+(t.length>1?'tables':'table')+' de '+t.join(', ')+')';
   }
   $('new').onclick=function(){fiche();if(window.track)track('imprimer-nouvelle-fiche');};
   document.querySelectorAll('#pick input').forEach(function(i){i.onchange=fiche;});
