@@ -252,6 +252,12 @@ footer { padding: 30px 0 calc(40px + env(safe-area-inset-bottom, 0px)); color: v
         <p>Un puzzle à glisser sur la carte, un quiz et les chefs-lieux.</p>
         <span class="free">Entièrement gratuit</span></span>
       </a>
+      <a class="game" href="https://geographie.wagramconseil.fr/region.html" onclick="window.track&&track('nos-jeux-region-orga')">
+        <span class="ico" aria-hidden="true">🏛️</span>
+        <span><h3>Qui dirige la région ?</h3><span class="cl">CM1 et CM2</span>
+        <p>Conseil régional, préfet de région, commune et département : qui fait quoi, en quiz.</p>
+        <span class="free">La leçon et 3 parties gratuites</span></span>
+      </a>
     </div>
   </section>
 
@@ -320,6 +326,7 @@ var JEUX = [
   { m: 'sciences', id: 'sciences', n: 'Sciences', e: '🔬', d: 'Le vivant, l’eau, le ciel', c: ['cp','ce1','ce2','cm1','cm2','6e'], u: 'https://sciences.wagramconseil.fr/#{c}', col: '#0b7fa3' },
   { m: 'geo', id: 'regions', n: 'Les régions', e: '🧩', d: 'Le puzzle des 13 régions', c: ['ce2','cm1','cm2'], u: 'https://geographie.wagramconseil.fr/', col: '#c0620c' },
   { m: 'geo', id: 'carte', n: 'La carte de France', e: '🗺️', d: 'Fleuves, montagnes, départements', c: ['ce2','cm1','cm2'], u: 'https://geographie.wagramconseil.fr/france.html', col: '#8a5a12' },
+  { m: 'geo', id: 'region-orga', n: 'Qui dirige la région ?', e: '🏛️', d: 'Conseil régional, préfet de région', c: ['cm1','cm2'], u: 'https://geographie.wagramconseil.fr/region.html', col: '#6b4f9e' },
   { m: 'histoire', id: 'frise', n: 'La frise d’histoire', e: '📜', d: 'Les grandes dates', c: ['cm1','cm2'], u: 'https://histoire.wagramconseil.fr/', col: '#7a3fb8' }
 ];
 var MATIERES = [['maths','🔢','Maths'],['francais','📖','Français'],['anglais','🇬🇧','Anglais'],['sciences','🔬','Sciences'],['geo','🗺️','Géographie'],['histoire','📜','Histoire']];
