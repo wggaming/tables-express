@@ -151,6 +151,9 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 .hud .stat.r { text-align: right; }
 .clock { font-family: var(--display); font-weight: 800; font-size: 44px; line-height: 1; min-width: 3ch; text-align: center; font-variant-numeric: tabular-nums; position: relative; }
 .clock.low { color: var(--coral); animation: pulse .5s infinite alternate; }
+.clock.train { font-size: 30px; }
+.seg.deux { grid-template-columns: 1fr 1fr; margin-bottom: 6px; }
+.tempo-aide { margin: 0 0 16px; font-size: 14px; color: var(--muted); text-align: center; }
 @keyframes pulse { to { transform: scale(1.15); } }
 .float { position: absolute; left: 50%; top: -6px; transform: translateX(-50%); font-size: 20px; pointer-events: none; animation: rise .9s forwards; white-space: nowrap; }
 .float.good { color: var(--mint); } .float.bad { color: var(--coral); }
@@ -219,6 +222,10 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     <div class="chips" id="chips"></div>
     <p class="hint" id="hint"></p>
 
+    <p class="label">Avec ou sans chrono ?</p>
+    <div class="seg deux" id="tempo" role="group" aria-label="Avec ou sans chrono"></div>
+    <p class="tempo-aide" id="tempoAide"></p>
+
     <button class="cta" id="start" type="button">C'est parti !</button>
     <button class="btn2 errbtn" id="errBtn" type="button" hidden></button>
     <div class="lock" id="lock" hidden>
@@ -241,6 +248,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 
       <ul class="rules">
         <li>Réponds en moins de 4 secondes pour des <b>points bonus</b>, et enchaîne pour le <b>combo</b>.</li>
+        <li>Mode <b>Sans chrono</b> : 20 calculs pour s'entraîner à son rythme, sans compte à rebours ni record.</li>
         <li>Un calcul raté revient quelques questions plus tard.</li>
         <li>Mode <b>Comparer</b> : choisis &lt; (plus petit que), = (égal) ou &gt; (plus grand que).</li>
       </ul>
@@ -581,6 +589,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   }
 
   function nextQuestion() {
+    if (G.train && G.asked >= TRAIN_N) return endGame();
     if (mode === 'cmp') return nextCompare();
     $('q').className = 'q big';
     var q = pickQuestion();
@@ -629,18 +638,16 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   function win(secs) {
     G.ok++; G.streak++; G.bestCombo = Math.max(G.bestCombo, G.streak);
     G.sumTime += secs;
-    var bonus = secs < 2 ? 10 : secs < 4 ? 5 : 0;
+    var bonus = G.train ? 0 : secs < 2 ? 10 : secs < 4 ? 5 : 0;
     var mult = Math.min(4, 1 + Math.floor(G.streak / 5));
     G.score += (10 + bonus) * mult;
-    G.time = Math.min(MAX_TIME, G.time + GOOD);
-    floatMsg('+' + GOOD + ' s', 'good');
+    if (!G.train) { G.time = Math.min(MAX_TIME, G.time + GOOD); floatMsg('+' + GOOD + ' s', 'good'); }
     (bonus === 10 ? sfx.fast : sfx.ok)();
     updateHud();
   }
   function lose() {
     G.streak = 0;
-    G.time = Math.max(0, G.time - BAD);
-    floatMsg('−' + BAD + ' s', 'bad');
+    if (!G.train) { G.time = Math.max(0, G.time - BAD); floatMsg('−' + BAD + ' s', 'bad'); }
     sfx.ko();
     updateHud();
   }
@@ -652,14 +659,38 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     $('combo').textContent = G.streak >= 3 ? 'Série de ' + G.streak + (mult > 1 ? '  ·  ×' + mult : '') : '';
   }
 
+  /* ---------- 08/12/2026 (Matthieu) : mode entraînement sans chrono ---------- */
+  var TRAIN_N = 20, train = load('ca-train', false) === true;
+  (function () {
+    var z = $('tempo');
+    function maj() {
+      Array.prototype.forEach.call(z.children, function (b, i) { b.setAttribute('aria-pressed', String((i === 1) === train)); });
+      $('tempoAide').textContent = train ? TRAIN_N + ' calculs, à ton rythme. Pas de compte à rebours, pas de record.' : 'Course contre la montre : bats ton record !';
+    }
+    [[false, '⏱️ Avec chrono'], [true, '🐢 Sans chrono']].forEach(function (m) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = m[1];
+      b.onclick = function () { train = m[0]; save('ca-train', train); maj(); sfx.tick(); };
+      z.appendChild(b);
+    });
+    maj();
+  })();
   function frame() {
     var now = performance.now();
     var dt = (now - G.last) / 1000; G.last = now;
+    if (G.train) { render(); return; }
     if (!G.locked || true) G.time -= dt;
     if (G.time <= 0) { G.time = 0; render(); return endGame(); }
     render();
   }
   function render() {
+    if (G.train) {
+      var cl = $('clock'), tx = Math.min(G.asked + 1, TRAIN_N) + '/' + TRAIN_N, k0 = cl.firstChild;
+      if (k0 && k0.nodeType === 3) k0.nodeValue = tx; else cl.insertBefore(document.createTextNode(tx), cl.firstChild);
+      cl.classList.remove('low'); $('timebar').classList.remove('low');
+      $('timebar').style.transform = 'scaleX(' + Math.min(1, G.asked / TRAIN_N) + ')';
+      $('speedbar').style.transform = 'scaleX(0)';
+      return;
+    }
     var t = Math.ceil(G.time);
     var clock = $('clock');
     var txt = String(t);
@@ -681,9 +712,11 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     if (!unlocked) { plays++; save('ca-plays', plays); }
     track('partie-' + (mode === 'cmp' ? 'comparer' : 'calcul') + (unlocked ? '-payant' : '-gratuit'));
     buildPad();
-    G = { time: START_TIME, score: 0, ok: 0, asked: 0, streak: 0, bestCombo: 0, sumTime: 0, retry: [], missed: {}, locked: true, over: false, last: performance.now(), lastKey: '', lastTick: -1, onlyErr: onlyErr, lastErr: '' };
+    G = { train: train, time: START_TIME, score: 0, ok: 0, asked: 0, streak: 0, bestCombo: 0, sumTime: 0, retry: [], missed: {}, locked: true, over: false, last: performance.now(), lastKey: '', lastTick: -1, onlyErr: onlyErr, lastErr: '' };
     show('game');
-    $('clock').textContent = START_TIME;
+    $('clock').textContent = G.train ? '1/' + TRAIN_N : START_TIME;
+    $('clock').classList.toggle('train', G.train);
+    if (G.train && window.track) track('entrainement-calcul' + (unlocked ? '-payant' : '-gratuit'));
     updateHud();
     $('q').textContent = ''; $('q').className = 'q big'; $('ans').textContent = ''; $('ans').className = mode === 'cmp' ? 'ans cmp' : 'ans';
     var cd = $('cd'), n = 3;
@@ -717,9 +750,17 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     for (var i = 0; i < 3; i++) html += '<span class="' + (i < stars ? 'on' : '') + '">★</span>';
     $('stars').innerHTML = html;
     $('final').textContent = s;
-    var isBest = s > best && s > 0;
+    var isBest = !G.train && s > best && s > 0;
     $('newbest').textContent = isBest ? 'Nouveau record !' : (best ? 'Record à battre : ' + best : '');
     if (isBest) { best = s; save(bestKey(), best); $('best').textContent = best; }
+    if (G.train) { // entraînement : étoiles selon la réussite, pas de record
+      var pc = G.asked ? G.ok / G.asked : 0, st = pc >= .9 ? 3 : pc >= .7 ? 2 : pc >= .4 ? 1 : 0;
+      html = ''; for (i = 0; i < 3; i++) html += '<span class="' + (i < st ? 'on' : '') + '">★</span>';
+      $('stars').innerHTML = html;
+      $('rank').textContent = ['On continue à s\'entraîner !', 'Bien joué !', 'Très bien !', 'Parfait : prêt pour le chrono !'][st];
+      $('final').textContent = G.ok + ' / ' + G.asked;
+      $('newbest').textContent = 'Entraînement sans chrono : pas de record.';
+    }
     $('sOk').textContent = G.ok;
     $('sAvg').textContent = G.ok ? (G.sumTime / G.ok).toFixed(1).replace('.', ',') : '–';
     $('sCombo').textContent = G.bestCombo;
