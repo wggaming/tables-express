@@ -1,6 +1,9 @@
 /* Profils par enfant (Tables Express et Calcul Express) : sur un même téléphone (parent, baby-sitter, nounou),
    chaque enfant garde ses propres erreurs (« Mes erreurs ») et ses records. Les parties gratuites restent comptées par appareil.
-   Le premier profil garde les anciennes clés : rien n'est perdu pour ceux qui jouaient déjà. Jusqu'à 4 profils. */
+   Le premier profil garde les anciennes clés : rien n'est perdu pour ceux qui jouaient déjà. Jusqu'à 4 profils.
+   09/12/2026 (Matthieu : « quand on change de matière, il faut remettre son nom ») : les prénoms et l'enfant qui joue sont partagés avec les jeux
+   maths, français, anglais et sciences par les cookies de domaine wg_enfants (id~prénom~niveaux|…) et wg_enfant (id), mêmes identifiants (p1 = le premier enfant).
+   Le format est décrit dans js/commun.js des dépôts matières ; ici on ne touche pas aux niveaux. */
 (function () {
   var MAX = 4;
   function lire(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
@@ -9,6 +12,35 @@
   function actif() { var l = liste(), a = lire('te-profil', 'p1'); return l.filter(function (p) { return p.id === a; })[0] || l[0]; }
   function cle(k) { var id = actif().id; return id === 'p1' ? k : k + '@' + id; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  /* ---------- partage avec les autres jeux *.wagramconseil.fr ---------- */
+  function lireCookie(n) { try { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; } }
+  function poserCookie(n, v) {
+    try { var dom = /(^|\.)wagramconseil\.fr$/.test(location.hostname) ? '; domain=.wagramconseil.fr' : '';
+      document.cookie = n + '=' + encodeURIComponent(v) + dom + '; path=/; max-age=31536000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); } catch (e) {}
+  }
+  function nomPropre(n) { n = String(n || '').replace(/[~|]/g, ' ').trim().replace(/\s+/g, ' '); return n === 'Moi' ? '' : n.slice(0, 20); }
+  function lireEnfants() {
+    return lireCookie('wg_enfants').split('|').map(function (x) { var p = x.split('~'); return /^p[a-z0-9]{0,15}$/.test(p[0]) ? { id: p[0], nom: nomPropre(p[1]), h: (p[2] || '').replace(/[^0-5]/g, '').slice(-12) } : null; }).filter(Boolean);
+  }
+  function publier() { /* ce jeu vient de changer un prénom ou l'enfant qui joue : il l'emporte */
+    var c = lireEnfants();
+    liste().forEach(function (p) { var e = c.filter(function (x) { return x.id === p.id; })[0]; if (e) { if (p.nom) e.nom = nomPropre(p.nom); } else c.push({ id: p.id, nom: nomPropre(p.nom), h: '' }); });
+    poserCookie('wg_enfants', c.slice(0, MAX).map(function (e) { return e.id + '~' + e.nom + '~' + e.h; }).join('|'));
+    poserCookie('wg_enfant', actif().id);
+  }
+  (function () { /* à l'ouverture : prénoms et enfant choisis dans un autre jeu */
+    var c = lireEnfants(), l = liste(), modif = false;
+    c.forEach(function (e) {
+      var p = l.filter(function (x) { return x.id === e.id; })[0];
+      if (!p && l.length < MAX) { l.push({ id: e.id, nom: e.nom }); modif = true; }
+      else if (p && e.nom && e.nom !== p.nom) { p.nom = e.nom; modif = true; }
+    });
+    if (modif) ecrire('te-profils', l);
+    var a = lireCookie('wg_enfant');
+    if (a && l.some(function (p) { return p.id === a; })) ecrire('te-profil', a);
+    publier();
+  })();
+
   function libelle() { var p = actif(); return p.nom ? p.nom : 'Qui joue ?'; }
 
   function ouvrir() {
@@ -20,7 +52,7 @@
       (l.length === 1 && !l[0].nom ? '<p class="tep-sub">Écris le prénom de l\'enfant qui joue, puis celui des autres.</p>' : '') +
       '<button type="button" class="tep-x">Fermer</button>';
     document.body.appendChild(d);
-    function fin(id) { ecrire('te-profil', id); if (window.track) track('profil-' + (location.pathname.indexOf('additions') > -1 ? 'calcul' : 'tables')); d.close(); location.reload(); }
+    function fin(id) { ecrire('te-profil', id); publier(); if (window.track) track('profil-' + (location.pathname.indexOf('additions') > -1 ? 'calcul' : 'tables')); d.close(); location.reload(); }
     d.querySelectorAll('[data-id]').forEach(function (b) { b.addEventListener('click', function () { var id = b.getAttribute('data-id'); if (id === a) d.close(); else fin(id); }); });
     var f = d.querySelector('form');
     if (f) f.addEventListener('submit', function (e) {
