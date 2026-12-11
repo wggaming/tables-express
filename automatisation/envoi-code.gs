@@ -56,6 +56,7 @@ function doPost(e) {
   }
   try {
     var b = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    if (b.action === 'compte') { try { envoyerCompte_(b.cle); } catch (err) { console.error(err); } return json_({ ok: true }); }
     var nom = String(b.nom || '').trim().slice(0, 100);
     var mail = String(b.mail || '').trim().slice(0, 200);
     if (nom.length < 3 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) return json_({ ok: false, erreur: 'donnees' });
@@ -79,8 +80,9 @@ function doGet() { return ContentService.createTextOutput('Tables Express : serv
 /* ---------- Traitement d'un paiement ---------- */
 function traiter_(id) {
   var props = PropertiesService.getScriptProperties();
-  if (props.getProperty('envoye:' + id)) return;
+  if (props.getProperty('envoye:' + id) || props.getProperty('recu:' + id)) return;
   var pay = mollie_('get', 'payments/' + encodeURIComponent(id));
+  if (pay.status === 'paid' && pay.metadata && pay.metadata.recu) return traiterRecu_(pay);
   if (pay.status !== 'paid' || !pay.metadata || pay.metadata.app !== 'tables-express') return;
   var lock = LockService.getScriptLock();
   lock.waitLock(30000);
@@ -92,7 +94,7 @@ function traiter_(id) {
       return;
     }
     var code = codeNumero_(n);
-    envoyerCode_(pay.metadata.nom, pay.metadata.mail, code);
+    envoyerCode_(pay.metadata.nom, pay.metadata.mail, code, pay);
     props.setProperty('NEXT', String(n + 1));
     props.setProperty('envoye:' + id, JSON.stringify({ n: n, mail: pay.metadata.mail, date: new Date().toISOString() }));
   } finally {
@@ -100,30 +102,38 @@ function traiter_(id) {
   }
 }
 
-function envoyerCode_(nom, mail, code) {
+function envoyerCode_(nom, mail, code, pay) {
   var prenom = String(nom).split(/\s+/)[0];
+  var produit = pay && pay.metadata && pay.metadata.produit;
+  var autre = (produit === 'pass' || produit === 'pack') ? codeService_(pay.id) : '';
+  var texteAutre = !autre ? '' : produit === 'pass'
+    ? 'Merci pour ton achat ! Voici ton code Pass famille (tous nos jeux, toutes les classes, et les photos de Ma dictée) :\n\n    ' + autre + '\n\nSur chaque site, touche un jeu de la version complète puis « J\'ai déjà un code ». Liste des jeux : ' + SITE + '/nos-jeux.html\n\n'
+    : 'Merci pour ton achat ! Voici ton code Ma dictée (photos de leçon et correction de copie) :\n\n    ' + autre + '\n\nÀ taper sur https://dictee.wagramconseil.fr dans « J\'ai déjà un code ».\n\n';
   var texte =
     'Bonjour ' + prenom + ',\n\n' +
-    'Merci pour ton achat ! Voici ton code Tables Express :\n\n' +
+    texteAutre +
+    (texteAutre ? 'Et voici ton code Tables Express :\n\n' : 'Merci pour ton achat ! Voici ton code Tables Express :\n\n') +
     '    ' + code + '\n\n' +
     'Ce code est valable à vie : il débloque pour toujours Tables Express et Calcul Express, sans abonnement.\n\n' +
     'Pour l\'utiliser :\n' +
     '1. Ouvre le jeu : ' + SITE + '/jeu.html\n' +
     '2. Tape le code dans le champ « J\'ai déjà un code ».\n' +
-    'L\'accès illimité s\'active tout de suite. Le code marche sur 2 appareils de la famille (par exemple la tablette de ton enfant et ton téléphone).\n\n' +
+    'L\'accès illimité s\'active tout de suite. Le code marche sur 3 appareils de la famille (par exemple la tablette de ton enfant et ton téléphone).\n\n' +
     'Garde ce mail : si les données du navigateur sont effacées, il suffit de retaper le code.\n\n' +
     'Une question ? Réponds simplement à ce mail.\n\n' +
-    'Bon jeu !\nMatthieu, Tables Express';
+    'Bon jeu !\nMatthieu, Tables Express' +
+    (pay ? '\n\n' + recuTexte_(pay) : '');
   var html = texte
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-    .replace('    ' + code, '<span style="display:inline-block;font:700 26px monospace;letter-spacing:2px;background:#f2efff;padding:10px 16px;border-radius:10px">' + code + '</span>')
+    .replace('    ' + code, CODE_HTML_(code))
     .replace(/\n/g, '<br>');
+  if (autre) html = html.replace('&nbsp;&nbsp;&nbsp;&nbsp;' + autre, CODE_HTML_(autre)).replace('    ' + autre, CODE_HTML_(autre));
   MailApp.sendEmail({
     to: mail,
     bcc: CONTACT,
     replyTo: CONTACT,
     name: 'Tables Express',
-    subject: 'Ton code Tables Express (valable à vie)',
+    subject: produit === 'pass' ? 'Ton reçu et tes codes Pass famille (valables à vie)' : produit === 'pack' ? 'Ton reçu et tes codes du Pack de Noël (valables à vie)' : 'Ton code Tables Express (valable à vie)',
     body: texte,
     htmlBody: '<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5">' + html + '</div>'
   });
@@ -133,10 +143,11 @@ function envoyerCode_(nom, mail, code) {
 function verifierPaiementsRecents() {
   var d = mollie_('get', 'payments?limit=50');
   (d._embedded && d._embedded.payments || []).forEach(function (p) {
-    if (p.status === 'paid' && p.metadata && p.metadata.app === 'tables-express') {
+    if (p.status === 'paid' && p.metadata && (p.metadata.app === 'tables-express' || p.metadata.recu)) {
       try { traiter_(p.id); } catch (err) { console.error(err); }
     }
   });
+  try { alerteVentes_(d._embedded && d._embedded.payments || []); } catch (err) { console.error(err); }
 }
 
 /* ---------- À lancer une fois depuis l'éditeur ---------- */
@@ -160,4 +171,177 @@ function envoiManuel() {
     props.setProperty('NEXT', String(n + 1));
     console.log('Envoyé ' + code + ' (n° ' + n + ') à ' + mail);
   } finally { lock.releaseLock(); }
+}
+
+/* ---------- Alerte à chaque vente (tous les sites, tous les paiements Mollie du compte) ----------
+ * Ajouté le 05/12/2026. Appelé toutes les 5 minutes par verifierPaiementsRecents.
+ * Au 1er passage, les paiements déjà payés sont marqués « vus » sans alerte.
+ */
+var ALERTE_A = 'matthieu.coleaux@gmail.com';
+
+function alerteVentes_(pays) {
+  var props = PropertiesService.getScriptProperties();
+  var init = !props.getProperty('ALERTE_INIT');
+  pays.forEach(function (p) {
+    if (p.status !== 'paid' || props.getProperty('alerte:' + p.id)) return;
+    if (!init) { try { envoyerAlerte_(p, ''); } catch (err) { console.error(err); return; } }
+    props.setProperty('alerte:' + p.id, '1');
+  });
+  if (init) props.setProperty('ALERTE_INIT', new Date().toISOString());
+}
+
+function siteDe_(p) {
+  var m = p.metadata || {};
+  var s = m.app || m.site || m.matiere || '';
+  try { if (!s && p.redirectUrl) s = p.redirectUrl.split('/')[2]; } catch (e) {}
+  if (!s && (p.paymentLinkId || (p._links && p._links.paymentLink))) s = 'lien de paiement Mollie';
+  return s || '?';
+}
+
+function envoyerAlerte_(p, prefixe) {
+  var m = p.metadata || {}, det = p.details || {};
+  var nom = m.nom || m.name || det.consumerName || det.cardHolder || '';
+  var mail = m.mail || m.email || p.billingEmail || '';
+  var montant = String(p.amount.value).replace('.', ',') + ' €';
+  var site = siteDe_(p);
+  var quand = Utilities.formatDate(new Date(p.paidAt || p.createdAt), 'Europe/Paris', 'dd/MM/yyyy HH:mm');
+  var sujet = prefixe + '💰 Vente ' + montant + ' · ' + site + (nom ? ' · ' + nom : '');
+  var corps =
+    'Nouvelle vente encaissée par Mollie.\n\n' +
+    'Montant : ' + montant + '\n' +
+    'Produit : ' + (p.description || '?') + '\n' +
+    'Site : ' + site + '\n' +
+    'Acheteur : ' + (nom || 'nom non transmis par Mollie') + (mail ? ' <' + mail + '>' : '') + '\n' +
+    'Moyen : ' + (p.method || '?') + '\n' +
+    'Payé le : ' + quand + ' (Paris)\n' +
+    'Paiement : ' + p.id + '\n' +
+    (p._links && p._links.dashboard ? 'Mollie : ' + p._links.dashboard.href + '\n' : '') +
+    (Object.keys(m).length ? 'Métadonnées : ' + JSON.stringify(m) + '\n' : '');
+  MailApp.sendEmail({ to: ALERTE_A, name: 'Alerte ventes', subject: sujet, body: corps });
+}
+
+/* Test : renvoie l'alerte du dernier paiement payé, avec [TEST] dans l'objet. */
+function testAlerte() {
+  var d = mollie_('get', 'payments?limit=50');
+  var p = ((d._embedded && d._embedded.payments) || []).filter(function (x) { return x.status === 'paid'; })[0];
+  if (!p) { console.log('Aucun paiement payé'); return; }
+  envoyerAlerte_(p, '[TEST] ');
+  console.log('Alerte test envoyée pour ' + p.id + ' (' + p.description + ')');
+  alerteVentes_(d._embedded.payments);   // initialise le suivi
+  console.log('Suivi initialisé : ' + PropertiesService.getScriptProperties().getProperty('ALERTE_INIT'));
+}
+
+
+/* ---------- Reçu par mail (ajouté le 05/12/2026, décision de Matthieu : mail facultatif pour les Pass) ----------
+ * Le service de paiement (Worker dictee-ia) met metadata.recu = adresse quand l'acheteur l'a saisie (Pass classe…)
+ * et fait appeler ce script par Mollie (webhook). On récupère le code auprès du service (action retour)
+ * et on envoie un reçu avec le code. Suivi : propriété recu:<tr_id>.
+ */
+var SERVICE = 'https://dictee-ia.wagramconseil15.workers.dev';
+var VENDEUR = 'WG Conseil, SAS, 45 boulevard Gouvion-Saint-Cyr, 75017 Paris, SIRET 993 059 294 00013, TVA FR16 993 059 294';
+var CLASSES_ = { CP: 'CP', C1: 'CE1', C2: 'CE2', M1: 'CM1', M2: 'CM2' };
+
+function CODE_HTML_(c) { return '<span style="display:inline-block;font:700 24px monospace;letter-spacing:2px;background:#f2efff;padding:10px 16px;border-radius:10px">' + c + '</span>'; }
+
+function codeService_(id) {
+  try {
+    var r = UrlFetchApp.fetch(SERVICE, { method: 'post', contentType: 'application/json', muteHttpExceptions: true, payload: JSON.stringify({ action: 'retour', paiement: id }) });
+    var d = JSON.parse(r.getContentText() || '{}');
+    return d.code || '';
+  } catch (e) { console.error(e); return ''; }
+}
+
+function recuTexte_(p) {
+  var quand = Utilities.formatDate(new Date(p.paidAt || p.createdAt), 'Europe/Paris', 'dd/MM/yyyy à HH:mm');
+  return 'REÇU\n' +
+    'Produit : ' + (p.description || '') + '\n' +
+    'Montant payé : ' + String(p.amount.value).replace('.', ',') + ' € TTC\n' +
+    'Date : ' + quand + '\n' +
+    'Référence du paiement : ' + p.id + '\n' +
+    'Vendeur : ' + VENDEUR;
+}
+
+function traiterRecu_(pay) {
+  var props = PropertiesService.getScriptProperties();
+  var lock = LockService.getScriptLock(); lock.waitLock(30000);
+  try {
+    if (props.getProperty('recu:' + pay.id)) return;
+    var mail = String(pay.metadata.recu || '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) return;
+    var code = codeService_(pay.id);
+    if (!code) {
+      MailApp.sendEmail(CONTACT, 'Reçu non envoyé : code introuvable', 'Paiement ' + pay.id + ' (' + pay.description + ') pour ' + mail + ' : le service de paiement n\'a pas rendu de code. Envoie le reçu à la main.');
+      props.setProperty('recu:' + pay.id, JSON.stringify({ erreur: 'code', date: new Date().toISOString() }));
+      return;
+    }
+    envoyerRecu_(mail, code, pay);
+    props.setProperty('recu:' + pay.id, JSON.stringify({ mail: mail, date: new Date().toISOString() }));
+  } finally { lock.releaseLock(); }
+}
+
+function envoyerRecu_(mail, code, pay) {
+  var pre = code.slice(0, 2), cl = CLASSES_[pre];
+  var quoi = cl
+    ? 'Il ouvre, pour le ' + cl + ', tous les jeux de maths, français, anglais et sciences, les photos de Ma dictée et le jeu des additions (Calcul Express).\n\n' +
+      'Pour l\'utiliser sur un autre appareil : ouvre https://maths.wagramconseil.fr (ou français, anglais, sciences), touche un jeu de la version complète puis « J\'ai déjà un code ». Pour les additions : ' + SITE + '/additions.html'
+    : 'Pour l\'utiliser sur un autre appareil : ouvre le jeu, touche un jeu de la version complète puis « J\'ai déjà un code ».';
+  var texte =
+    'Bonjour,\n\n' +
+    'Merci pour ton achat ! Voici ton code, valable à vie :\n\n' +
+    '    ' + code + '\n\n' +
+    quoi + '\n\n' +
+    'Le code marche sur 3 appareils de la famille. Garde ce mail : si les données du navigateur sont effacées, il suffit de retaper le code.\n\n' +
+    'Une question ? Réponds simplement à ce mail.\n\n' +
+    'Bon jeu !\nMatthieu, Wagram Jeux\n\n' +
+    recuTexte_(pay);
+  var html = texte
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace('    ' + code, CODE_HTML_(code))
+    .replace(/\n/g, '<br>');
+  MailApp.sendEmail({
+    to: mail,
+    bcc: CONTACT,
+    replyTo: CONTACT,
+    name: 'Wagram Jeux',
+    subject: 'Ton reçu et ton code ' + (cl ? 'Pass classe ' + cl : '') + ' (valable à vie)',
+    body: texte,
+    htmlBody: '<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5">' + html + '</div>'
+  });
+}
+
+/* Test : envoie à ALERTE_A le reçu qu'aurait reçu l'acheteur du dernier Pass classe payé, sans rien marquer. */
+function testRecu() {
+  var d = mollie_('get', 'payments?limit=50');
+  var p = ((d._embedded && d._embedded.payments) || []).filter(function (x) { return x.status === 'paid' && x.metadata && /^classe_/.test(x.metadata.produit || ''); })[0];
+  if (!p) { console.log('Aucun Pass classe payé'); return; }
+  var code = codeService_(p.id);
+  console.log('Code rendu par le service : ' + (code ? code.slice(0, 3) + '…' : 'AUCUN'));
+  if (code) envoyerRecu_(ALERTE_A, code, p);
+}
+
+
+/* ---------- Code du compte des jeux (11/12/2026, Matthieu : « code + mail du parent facultatif ») ----------
+   Le Worker dictee-ia envoie { action: 'compte', cle } ; on lui redemande le mail et les prénoms (action compte_info, sans en-tête Origin) :
+   ce script n'écrit donc qu'à une adresse enregistrée par le Worker (3 envois par adresse et par jour au plus). */
+var SERVICE_JEUX = 'https://dictee-ia.wagramconseil15.workers.dev';
+function envoyerCompte_(cle) {
+  cle = String(cle || '');
+  if (!/^[A-Z2-9]{8}$/.test(cle)) return;
+  var r = UrlFetchApp.fetch(SERVICE_JEUX, { method: 'post', contentType: 'text/plain', payload: JSON.stringify({ action: 'compte_info', cle: cle }), muteHttpExceptions: true });
+  var d = JSON.parse(r.getContentText() || '{}');
+  if (!d.ok || !d.mail) return;
+  var code = cle.slice(0, 4) + '-' + cle.slice(4);
+  var noms = (d.prenoms || []).slice(0, 4).map(function (n) { return String(n).slice(0, 20); });
+  var liste = noms.length > 1 ? noms.slice(0, -1).join(', ') + ' et ' + noms[noms.length - 1] : (noms[0] || '');
+  var de = !liste ? '' : (/^[aeiouyhàâäéèêëîïôöûüAEIOUYHÀÂÉÈÊÎÔÛ]/.test(liste) ? ' d\'' : ' de ') + liste;
+  var texte =
+    'Bonjour,\n\n' +
+    'Voici le code du compte' + de + ' sur nos jeux (Tables Express, Ma dictée, maths, français, anglais, sciences, carte de France et frise d\'histoire) :\n\n' +
+    '    ' + code + '\n\n' +
+    'Avec ce code, on retrouve le profil et toute la progression sur n\'importe quel téléphone, tablette ou ordinateur : ouvrez un de nos jeux, touchez « 👤 Mon compte », puis « Se connecter » et écrivez ce code.\n' +
+    'Tous nos jeux : ' + SITE + '/nos-jeux.html\n\n' +
+    'Gardez ce mail. Ce code n\'est pas un code d\'achat : la version complète se débloque toujours avec le code de votre Pass, si vous en avez un.\n' +
+    'Pour supprimer le compte : « 👤 Mon compte », puis « Supprimer le compte ».\n\n' +
+    'Bon jeu !\nMatthieu, Wagram Jeux';
+  MailApp.sendEmail({ to: d.mail, name: 'Wagram Jeux', subject: 'Le code du compte' + de + ' sur nos jeux', body: texte });
 }
