@@ -50,6 +50,7 @@
       l.map(function (p, i) { return '<button type="button" class="tep-b' + (p.id === a ? ' on' : '') + '" data-id="' + p.id + '">' + (p.nom ? esc(p.nom) : (l.length > 1 ? 'Enfant ' + (i + 1) : 'Sans prénom')) + '</button>'; }).join('') + '</div>' +
       (l.length < MAX ? '<form class="tep-f"><input id="tep-nom" maxlength="16" placeholder="Prénom" autocomplete="off" aria-label="Prénom de l\'enfant"><button type="submit" class="tep-b">Ajouter</button></form>' : '') +
       (l.length === 1 && !l[0].nom ? '<p class="tep-sub">Écris le prénom de l\'enfant qui joue, puis celui des autres.</p>' : '') +
+      (window.WGSauve ? '<button type="button" class="tep-x" id="tep-sauve">💾 Sauvegarde et code</button>' : '') +
       '<button type="button" class="tep-x">Fermer</button>';
     document.body.appendChild(d);
     function fin(id) { ecrire('te-profil', id); publier(); if (window.track) track('profil-' + (location.pathname.indexOf('additions') > -1 ? 'calcul' : 'tables')); d.close(); location.reload(); }
@@ -61,7 +62,8 @@
       if (l2.length === 1 && !l2[0].nom) { l2[0].nom = n; ecrire('te-profils', l2); fin(l2[0].id); return; }
       var id = 'p' + Date.now().toString(36); l2.push({ id: id, nom: n }); ecrire('te-profils', l2); fin(id);
     });
-    d.querySelector('.tep-x').addEventListener('click', function () { d.close(); });
+    d.querySelector('.tep-x:not(#tep-sauve)').addEventListener('click', function () { d.close(); });
+    var bs = d.querySelector('#tep-sauve'); if (bs) bs.addEventListener('click', function () { d.close(); window.WGSauve.ouvrir(); });
     d.addEventListener('close', function () { d.remove(); });
     if (d.showModal) d.showModal(); else d.setAttribute('open', '');
   }
