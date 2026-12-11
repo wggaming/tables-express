@@ -8,7 +8,9 @@
   var MAX = 4;
   function lire(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
   function ecrire(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function liste() { var l = lire('te-profils', null); return Array.isArray(l) && l.length ? l : [{ id: 'p1', nom: '' }]; }
+  /* profils supprimés (11/12/2026) : cookie wg_enfants_x = identifiants séparés par des points (même règle que js/commun.js des matières) */
+  function supprimes() { return lireCookie('wg_enfants_x').split('.').filter(function (x) { return /^p[a-z0-9]{1,15}$/.test(x) && x !== 'p1'; }); }
+  function liste() { var x = supprimes(), l = lire('te-profils', null); l = Array.isArray(l) ? l.filter(function (p) { return x.indexOf(p.id) < 0; }) : []; return l.length ? l : [{ id: 'p1', nom: '' }]; }
   function actif() { var l = liste(), a = lire('te-profil', 'p1'); return l.filter(function (p) { return p.id === a; })[0] || l[0]; }
   function cle(k) { var id = actif().id; return id === 'p1' ? k : k + '@' + id; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -20,7 +22,8 @@
   }
   function nomPropre(n) { n = String(n || '').replace(/[~|]/g, ' ').trim().replace(/\s+/g, ' '); return n === 'Moi' ? '' : n.slice(0, 20); }
   function lireEnfants() {
-    return lireCookie('wg_enfants').split('|').map(function (x) { var p = x.split('~'); return /^p[a-z0-9]{0,15}$/.test(p[0]) ? { id: p[0], nom: nomPropre(p[1]), h: (p[2] || '').replace(/[^0-5]/g, '').slice(-12) } : null; }).filter(Boolean);
+    var x = supprimes();
+    return lireCookie('wg_enfants').split('|').map(function (x) { var p = x.split('~'); return /^p[a-z0-9]{0,15}$/.test(p[0]) ? { id: p[0], nom: nomPropre(p[1]), h: (p[2] || '').replace(/[^0-5]/g, '').slice(-12) } : null; }).filter(function (e) { return e && x.indexOf(e.id) < 0; });
   }
   function publier() { /* ce jeu vient de changer un prénom ou l'enfant qui joue : il l'emporte */
     var c = lireEnfants();
