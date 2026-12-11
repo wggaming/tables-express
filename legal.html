@@ -33,6 +33,7 @@ nav.toc { display:flex; flex-wrap:wrap; gap:8px 16px; margin-bottom:16px; font-s
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tables">
 <script src="/ecran-accueil.js" defer></script>
+<script src="/sauvegarde.js" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -85,13 +86,14 @@ nav.toc { display:flex; flex-wrap:wrap; gap:8px 16px; margin-bottom:16px; font-s
     <h3>Données collectées</h3>
     <ul>
       <li><b>À l'achat</b> : ton prénom, ton nom et ton adresse mail, saisis dans le formulaire.</li>
-      <li><b>Sur ton appareil</b> : tes scores, tes réglages et le nombre de parties gratuites jouées sont enregistrés dans le navigateur (stockage local). Ils ne sont pas envoyés à l'éditeur.</li>
+      <li><b>Sur ton appareil</b> : tes scores, tes réglages et le nombre de parties gratuites jouées sont enregistrés dans le navigateur (stockage local).</li>
+      <li id="sauvegarde"><b>Sauvegarde de la progression</b> : Dès qu'un prénom est saisi, le profil et la progression (prénoms, classe, étoiles, records, erreurs à réviser, réglages) sont aussi sauvegardés sur le service de l'éditeur (Cloudflare), sous un code de sauvegarde tiré au hasard, pour ne pas les perdre et pour les retrouver sur un autre appareil. Aucun nom de famille, aucune adresse mail ni adresse IP n'y est associé, et les codes d'achat n'en font pas partie. La sauvegarde est supprimée 400 jours après la dernière partie ; on peut la supprimer à tout moment avec le bouton « 💾 Sauvegarde », puis « Supprimer la sauvegarde ». Base légale : intérêt légitime (fournir le service demandé).</li>
       <li><b>Statistiques de visite</b> : si elles sont activées, le service GoatCounter compte les pages vues et les parties lancées. Il n'utilise aucun cookie et ne conserve pas d'identifiant permettant de te reconnaître.</li>
     </ul>
     <h3>Pourquoi</h3>
     <p>Le nom et le mail servent uniquement à t'envoyer ton code de déblocage et à répondre à tes demandes d'assistance. Base légale : exécution du contrat. Rien n'est utilisé pour de la publicité ni transmis à des tiers, hors prestataires techniques (envoi du formulaire, paiement, envoi du code).</p>
     <h3>Prestataires</h3>
-    <p>Web3Forms (acheminement du formulaire par mail), Mollie (paiement), Google (envoi automatique du code par mail), GitHub (hébergement), GoatCounter (statistiques anonymes, si activées).</p>
+    <p>Web3Forms (acheminement du formulaire par mail), Mollie (paiement), Google (envoi automatique du code par mail), GitHub (hébergement), Cloudflare (sauvegarde de la progression), GoatCounter (statistiques anonymes, si activées).</p>
     <h3>Durée de conservation</h3>
     <p>Les données de commande sont conservées le temps nécessaire à la livraison du code et à l'assistance, puis pendant la durée légale d'archivage des pièces comptables (10 ans pour les factures et justificatifs de paiement).</p>
     <h3>Tes droits</h3>
