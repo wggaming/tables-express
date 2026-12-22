@@ -1,0 +1,31 @@
+/* Encart de Noël « Pass famille » sur les pages d'accueil (22/12/2026, Matthieu : « la mettre en avant sur la page d'accueil »).
+   Un seul fichier, chargé aussi par les sites de matières. Prix habituel (aucune remise). Disparaît le 31/12/2026 à minuit (Paris),
+   ne s'affiche pas si un Pass est déjà sur l'appareil, ni pendant une partie (body.en-jeu). Mesure : noel-encart-vue-<site>, noel-encart-clic-<site>. */
+(function () {
+  if (Date.now() >= Date.parse('2027-01-01T00:00:00+01:00') || document.getElementById('noel-pass')) return;
+  try {
+    var m = document.cookie.match(/(?:^|; )wg_codes=([^;]*)/), l = m ? decodeURIComponent(m[1]).split('.') : [];
+    var lit = function (k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } };
+    l = l.concat(lit('wg-codes'), lit('wg-code'), lit('te-code'));
+    if (l.some(function (c) { return /^(PA|CP|C1|C2|M1|M2|S6|D[A-L])-/i.test(String(c)); })) return;
+  } catch (e) {}
+  var h = location.hostname.split('.')[0], matiere = /^(maths|francais|anglais|sciences)$/.test(h);
+  var site = matiere ? h : /nos-jeux/.test(location.pathname) ? 'nos-jeux' : 'tables';
+  var cible = document.querySelector(matiere ? '#niveaux' : site === 'nos-jeux' ? 'header.hero' : 'section.hero2');
+  if (!cible) return;
+  var suivi = function (nom) { try { if (window.track) { window.track(nom + '-' + site); return true; } } catch (e) {} return false; };
+  var st = document.createElement('style');
+  st.textContent = '#noel-pass{display:flex;align-items:center;gap:12px;box-sizing:border-box;max-width:640px;margin:10px auto 12px;padding:10px 14px;border-radius:18px;' +
+    'background:linear-gradient(135deg,#0d5c3d,#12784f);border:2px solid #f5b32b;color:#fff;text-align:left;text-decoration:none;font-size:14px;line-height:1.35;box-shadow:0 4px 0 rgba(0,0,0,.18)}' +
+    '#noel-pass b{display:block;font-size:16px;color:#ffe08a}#noel-pass .np-go{flex:none;margin-left:auto;background:#f5b32b;color:#1b2150;font-weight:800;border-radius:999px;padding:8px 12px;white-space:nowrap;text-align:center}' +
+    'body.en-jeu #noel-pass{display:none}';
+  var a = document.createElement('a');
+  a.id = 'noel-pass';
+  a.href = (matiere ? '' : 'https://maths.wagramconseil.fr/') + '?offre=site';
+  a.innerHTML = '<span><b>🎄 Noël : offrez le Pass famille</b>Tous nos jeux, du CP au CM2, à vie. 3 € de plus que 2 classes.</span><span class="np-go">19,99 €</span>';
+  a.addEventListener('click', function () { suivi('noel-encart-clic'); });
+  document.head.appendChild(st);
+  cible.parentNode.insertBefore(a, cible);
+  var essais = 0;
+  (function vue() { if (!suivi('noel-encart-vue') && ++essais < 20) setTimeout(vue, 500); })();
+})();
