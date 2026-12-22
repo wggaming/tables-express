@@ -227,6 +227,9 @@ a.cta { display: block; text-align: center; text-decoration: none; }
       <button class="link" id="allBtn" type="button">Toutes les tables</button>
       <button class="link" id="noneBtn" type="button">Tout effacer</button>
     </div>
+    <div class="row">
+      <button class="link" id="libreBtn" type="button">🎁 Tables de 2, 5 et 10 : gratuites, sans limite</button>
+    </div>
 
     <p class="label">Avec ou sans chrono ?</p>
     <div class="seg deux" id="tempo" role="group" aria-label="Avec ou sans chrono"></div>
@@ -294,6 +297,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
       <p class="label">À revoir</p>
       <ul class="review" id="review"></ul>
     </div>
+    <p id="toutes" hidden style="text-align:center;margin:0 0 10px"><a class="link" href="acheter.html?src=tables" onclick="track('clic-toutes-tables-libre')">Toutes les tables →</a></p>
     <div class="btns">
       <button class="cta" id="again" type="button">Rejouer</button>
       <button class="btn2" id="toMenu" type="button">Changer les tables</button>
@@ -317,6 +321,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   var CONTACT_EMAIL = 'matthieu@wagramconseil.fr';          // lien de paiement Stripe (Payment Link), à coller entre les guillemets
   var PRICE_LABEL = '4,99 €';    // prix affiché sur le bouton
   var FREE_PLAYS = 3;            // nombre de parties gratuites
+  var TABLES_LIBRES = [2, 5, 10]; // 22/12 (Matthieu) : ces tables seules sont gratuites sans limite
   var cfg = load('te-cfg', { t: 30, g: 2, b: 3 });
   var START_TIME = clamp(cfg.t, 10, 90, 30), GOOD = clamp(cfg.g, 0, 5, 2), BAD = clamp(cfg.b, 0, 10, 3), MAX_TIME = 99;
   function clamp(v, lo, hi, d) { v = Number(v); return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; }
@@ -366,18 +371,24 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     b.hidden = locked || mode === 'cmp' || n === 0;
     b.textContent = 'Réviser mes erreurs (' + n + ')';
   }
+  // Vrai si l'enfant n'a choisi que des tables libres (2, 5, 10) : la partie n'est pas décomptée.
+  function estLibre() {
+    return !unlocked && selected.length > 0 && selected.every(function (t) { return TABLES_LIBRES.indexOf(t) > -1; });
+  }
   function refreshAccess() {
+    var libre = estLibre();
     var left = Math.max(0, FREE_PLAYS - plays);
     var locked = !unlocked && left === 0;
-    $('lock').hidden = !locked;
-    if (locked && !window.__lockSeen) { window.__lockSeen = true; setTimeout(function () { if (window.track) track('blocage-tables'); }, 0); }
-    $('start').hidden = locked;
+    $('lock').hidden = !locked || libre;
+    $('libreBtn').hidden = unlocked;
+    if (locked && !libre && !window.__lockSeen) { window.__lockSeen = true; setTimeout(function () { if (window.track) track('blocage-tables'); }, 0); }
+    $('start').hidden = locked && !libre;
     $('noelBtn').hidden = locked;
     if (locked) $('lockTitle').textContent = 'Parties gratuites terminées';
     refreshErrBtn(locked);
-    $('free').textContent = unlocked ? 'Version complète débloquée' : left + (left > 1 ? ' parties gratuites restantes' : ' partie gratuite restante');
-    $('free').hidden = locked;
-    $('again').textContent = locked ? 'Débloquer pour rejouer' : 'Rejouer';
+    $('free').textContent = unlocked ? 'Version complète débloquée' : libre ? 'Gratuit, sans limite' : left + (left > 1 ? ' parties gratuites restantes' : ' partie gratuite restante');
+    $('free').hidden = locked && !libre;
+    $('again').textContent = locked && !libre ? 'Débloquer pour rejouer' : 'Rejouer';
     var pay = $('pay');
     if (PAYMENT_URL) { pay.textContent = 'Débloquer pour ' + PRICE_LABEL; pay.removeAttribute('target'); pay.href = 'acheter.html?src=tables'; $('mailline').hidden = false;
       $('mailline').textContent = 'Tu indiques ton nom et ton mail, tu paies, puis ton code t\'est envoyé par mail.'; }
@@ -439,9 +450,11 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     });
     $('start').disabled = selected.length === 0;
     save('te-tables', selected);
+    refreshAccess();
   }
   $('allBtn').onclick = function () { selected = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; refreshChips(); };
   $('noneBtn').onclick = function () { selected = []; refreshChips(); };
+  $('libreBtn').onclick = function () { selected = TABLES_LIBRES.slice(); refreshChips(); sfx.tick(); };
   $('best').textContent = best;
 
   // réglages : temps de départ, bonus et pénalité
@@ -749,17 +762,18 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     noel = noel === true && unlocked;
     onlyErr = onlyErr === true && mode !== 'cmp' && errCount() > 0;
     if (!selected.length) return;
-    if (!unlocked && plays >= FREE_PLAYS) { show('menu'); refreshAccess(); $('lock').scrollIntoView({ block: 'start' }); if (window.track) track('fin-vers-blocage-tables'); return; }
-    if (!unlocked) { plays++; save('te-plays', plays); }
+    var libre = !onlyErr && !noel && estLibre(); // « Mes erreurs » peut piocher dans toutes les tables : décompté
+    if (!unlocked && !libre && plays >= FREE_PLAYS) { show('menu'); refreshAccess(); $('lock').scrollIntoView({ block: 'start' }); if (window.track) track('fin-vers-blocage-tables'); return; }
+    if (!unlocked && !libre) { plays++; save('te-plays', plays); }
     var modeAvant = mode, tablesAvant = selected.slice();
     if (noel) { mode = 'calc'; selected = [6, 7, 8, 9]; }
-    track(noel ? 'partie-noel-payant' : 'partie-' + (mode === 'cmp' ? 'comparer' : mode === 'trou' ? 'cache' : 'tables') + (unlocked ? '-payant' : '-gratuit'));
+    track(noel ? 'partie-noel-payant' : 'partie-' + (mode === 'cmp' ? 'comparer' : mode === 'trou' ? 'cache' : 'tables') + (unlocked ? '-payant' : libre ? '-libre' : '-gratuit'));
     buildPad();
-    G = { train: train && !noel, noel: noel, modeAvant: noel ? modeAvant : null, tablesAvant: tablesAvant, time: START_TIME, score: 0, ok: 0, asked: 0, streak: 0, bestCombo: 0, sumTime: 0, retry: [], missed: {}, locked: true, over: false, last: performance.now(), lastKey: '', lastTick: -1, onlyErr: onlyErr, lastErr: '' };
+    G = { libre: libre, train: train && !noel, noel: noel, modeAvant: noel ? modeAvant : null, tablesAvant: tablesAvant, time: START_TIME, score: 0, ok: 0, asked: 0, streak: 0, bestCombo: 0, sumTime: 0, retry: [], missed: {}, locked: true, over: false, last: performance.now(), lastKey: '', lastTick: -1, onlyErr: onlyErr, lastErr: '' };
     show('game');
     $('clock').textContent = G.train ? '1/' + TRAIN_N : START_TIME;
     $('clock').classList.toggle('train', G.train);
-    if (G.train && window.track) track('entrainement-tables' + (unlocked ? '-payant' : '-gratuit'));
+    if (G.train && window.track) track('entrainement-tables' + (unlocked ? '-payant' : libre ? '-libre' : '-gratuit'));
     updateHud();
     $('q').textContent = ''; $('q').className = 'q big'; $('ans').textContent = ''; $('ans').className = mode === 'cmp' ? 'ans cmp' : 'ans';
     var cd = $('cd'), n = 3;
@@ -783,7 +797,8 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   function endGame() {
     clearInterval(timer); G.over = true; G.locked = true;
     if (G.noel) { mode = G.modeAvant; selected = G.tablesAvant; } // le défi de Noël ne touche pas aux réglages de l'enfant
-    if (window.track) track('fin-partie-tables' + (unlocked ? '-payant' : '-gratuit'));
+    if (window.track) track('fin-partie-tables' + (unlocked ? '-payant' : G.libre ? '-libre' : '-gratuit'));
+    $('toutes').hidden = unlocked || !G.libre;
     sfx.end();
     var s = G.score;
     var f = START_TIME / 30;
