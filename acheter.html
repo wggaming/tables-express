@@ -128,29 +128,29 @@ var AUTO_URL = 'https://script.google.com/macros/s/AKfycbzhXyh__fb8u1AZ0g0B1362X
 
     busy = true; $('go').disabled = true; $('go').textContent = 'Un instant…'; msg.textContent = '';
 
-    /* 1. Trace de la demande par mail (Web3Forms), comme avant. */
-    var notif = fetch('https://api.web3forms.com/submit', {
+    /* 2. Trace de la demande par mail (Web3Forms). Si le script d'envoi n'a pas répondu, l'objet dit que le code est à envoyer à la main. */
+    var notifier = function (urlAuto) { return fetch('https://api.web3forms.com/submit', {
       method: 'POST', keepalive: true,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
         access_key: FORM_KEY,
-        subject: 'Tables Express : nouvelle demande de code',
+        subject: urlAuto ? 'Tables Express : nouvelle demande de code' : 'À FAIRE : code Tables Express à envoyer à la main',
         from_name: 'Tables Express',
         name: nom,
         email: mail,
         message: 'Nouvelle demande de code Tables Express.\nNom : ' + nom + '\nMail : ' + mail + '\nConditions de vente et renonciation à la rétractation acceptées le ' + new Date().toLocaleString('fr-FR') + '.\n' +
-          (AUTO_URL ? 'Le code part automatiquement dès le paiement reçu (copie dans ta boîte).' : 'À envoyer dès réception du paiement de ' + PRICE_LABEL + '.'),
+          (urlAuto ? 'Le code part automatiquement dès le paiement reçu (copie dans ta boîte).' : 'L\'envoi automatique n\'a pas répondu : envoyer le code à la main dès réception du paiement de ' + PRICE_LABEL + '.'),
         botcheck: ''
       })
-    }).then(function (r) { return r.json(); }).then(function (d) { return !!(d && d.success); }).catch(function () { return false; });
+    }).then(function (r) { return r.json(); }).then(function (d) { return !!(d && d.success); }).catch(function () { return false; }); };
 
-    /* 2. Paiement Mollie lié à ce mail : le code partira tout seul une fois le paiement reçu. */
+    /* 1. Paiement Mollie lié à ce mail : le code partira tout seul une fois le paiement reçu. */
     var auto = !AUTO_URL ? Promise.resolve(null) : fetch(AUTO_URL, {
       method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ nom: nom, mail: mail })
     }).then(function (r) { return r.json(); }).then(function (d) { return d && d.ok && d.url ? d.url : null; }).catch(function () { return null; });
 
-    Promise.all([notif, auto]).then(function (res) {
+    auto.then(function (u) { return notifier(u).then(function (ok) { return [ok, u]; }); }).then(function (res) {
       var url = res[1] || (res[0] ? PAYMENT_URL : null);   // secours : ancien lien, code envoyé à la main
       if (!url) throw new Error('fail');
       if (window.track) { track('formulaire-envoye'); track('vers-paiement-depuis-' + src); }

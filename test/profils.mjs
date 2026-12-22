@@ -7,6 +7,7 @@ const PORT = process.env.PORT || 8090, b = await chromium.launch(), errs = [];
 for (const [page, P, w] of [['jeu.html', 'te', 390], ['additions.html', 'ca', 768]]) {
   const ctx = await b.newContext({ viewport: { width: w, height: 844 }, isMobile: w < 500, hasTouch: true }), p = await ctx.newPage();
   p.on('pageerror', e => errs.push(page + ' ' + e));
+  await ctx.addCookies([{ name: 'wg_qui', value: '1', domain: 'localhost', path: '/' }]); // fenêtre « Qui joue ? » (sauvegarde.js) déjà passée
   await p.route(u => !u.toString().startsWith('http://localhost'), r => r.abort());
   await p.goto(`http://localhost:${PORT}/${page}`);
   await p.evaluate(P => { localStorage.setItem('te-mode', '"calc"'); localStorage.setItem('ca-mode', '"add"'); localStorage.setItem(P + '-err', JSON.stringify({ k: { q: { a: 6, b: 7, op: '+' }, n: 2 } })); }, P);
@@ -21,7 +22,7 @@ for (const [page, P, w] of [['jeu.html', 'te', 390], ['additions.html', 'ca', 76
   await p.click('#profilBtn'); await Promise.all([p.waitForNavigation(), p.click('.tep-b[data-id="p1"]')]);
   assert.match(await p.textContent('#profilBtn'), /Lina/); assert.match(await p.textContent('#errBtn'), /\(1\)/);
   const sw = await p.evaluate(() => document.documentElement.scrollWidth); assert.ok(sw <= w, 'pas de défilement horizontal');
-  await p.click('#profilBtn'); await p.screenshot({ path: `/tmp/claude-0/-home-user/d0e2eb8f-788d-5a3e-9067-139f924e89c6/scratchpad/profils-${P}.png` });
+  await p.click('#profilBtn'); await p.screenshot({ path: `/tmp/profils-${P}.png` });
   await ctx.close();
 }
 assert.deepStrictEqual(errs, []);
