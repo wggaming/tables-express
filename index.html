@@ -69,39 +69,27 @@ section { padding-block: 56px; }
 .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.2); }
 .btn.alt { background: var(--card); color: var(--ink); box-shadow: 0 5px 0 var(--line); }
 
-/* Héros */
-.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding-top: 24px; }
-.hero h1 { font-size: clamp(40px, 6.4vw, 66px); }
-.hero h1 em { font-style: normal; color: var(--coral); }
-.hero .lead { font-size: 21px; color: var(--muted); margin: 18px 0 26px; max-width: 34ch; }
+/* Héros : texte, démo jouable, boutons. Sur téléphone la démo passe avant les boutons. */
+.hero2 { background: linear-gradient(160deg, #4a2ee0, #7a45f0 55%, #b03fd0); color: #fff; border-radius: 34px; padding: 34px; display: grid; grid-template-columns: 1.05fr .95fr; grid-template-areas: "t d" "s d"; gap: 18px 36px; align-items: center; }
+.hero2 h1 { grid-area: t; align-self: end; font-size: clamp(31px, 4.6vw, 54px); }
+.hero2 h1 em { font-style: normal; color: #ffd84d; }
+.hero2 .demo { grid-area: d; min-height: 350px; min-width: 0; width: 100%; }
+.hero2 .suite { grid-area: s; align-self: start; min-width: 0; }
 .cta-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
-.note { margin-top: 14px; font-size: 15px; color: var(--muted); }
-
-/* Maquette du jeu */
-.mock { background: var(--card); border-radius: 28px; padding: 20px; box-shadow: 0 8px 0 var(--line); max-width: 360px; justify-self: center; width: 100%; transform: rotate(2deg); }
-.mock .hud { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-bottom: 8px; }
-.mock .stat { font-family: var(--display); font-weight: 800; font-size: 22px; line-height: 1; }
-.mock .stat small { display: block; font-family: var(--body); font-size: 11px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
-.mock .stat.r { text-align: right; }
-.mock .clock { font-family: var(--display); font-weight: 800; font-size: 42px; line-height: 1; }
-.mock .bar { height: 12px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
-.mock .bar i { display: block; height: 100%; width: 72%; background: var(--violet); border-radius: 99px; }
-.mock .combo { text-align: center; color: #b78500; font-weight: 800; font-size: 16px; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mock .combo { color: var(--sun); } }
-:root[data-theme="dark"] .mock .combo { color: var(--sun); }
-.mock .q { text-align: center; font-family: var(--display); font-weight: 800; font-size: 72px; line-height: 1.05; }
-.mock .q b { color: var(--coral); }
-.mock .ans { margin: 8px auto 14px; width: 170px; height: 62px; line-height: 62px; text-align: center; border-radius: 16px; background: var(--mint); color: #fff; font-family: var(--display); font-weight: 800; font-size: 44px; }
-.mocks { display: grid; gap: 16px; justify-self: center; width: 100%; max-width: 360px; }
-.mock.m1 { transform: rotate(-2deg); }
-.mock.m2 { transform: rotate(2deg); margin-left: 24px; margin-right: -4px; }
-.mock .mname { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 800; color: var(--muted); margin-bottom: 8px; }
-.mock .q { font-size: 54px; }
-.mock .ans { margin: 6px auto 0; height: 52px; line-height: 52px; font-size: 36px; width: 140px; }
-.mock .ans.typing { background: var(--key); color: var(--ink); border: 3px solid var(--line); line-height: 46px; }
-.mock .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.mock .pad span { background: var(--key); border-radius: 14px; height: 40px; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 22px; box-shadow: 0 3px 0 var(--line); }
-.mock .pad span.ok { background: var(--mint); color: #fff; }
+.btn.soleil { background: #ffc83d; color: #1b2150; font-size: 25px; }
+.btn.clair { background: #fff; color: #3b22c4; font-size: 19px; }
+.puces { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; }
+.puces li { background: rgba(20,10,80,.38); border-radius: 99px; padding: 5px 13px; font-size: 15px; font-weight: 800; }
+.hero2 .lead { font-size: 19px; margin-top: 16px; max-width: 42ch; }
+.hero2 .note { margin-top: 10px; font-size: 15px; }
+/* Score */
+.score { display: grid; grid-template-columns: auto 1fr; gap: 34px; align-items: center; max-width: 860px; }
+.score h2 { margin-bottom: 10px; }
+.score p { color: var(--muted); }
+.score-carte { background: linear-gradient(160deg, #ffd84d, #ff9f3d); color: #1b2150; border-radius: 30px; padding: 22px 38px; text-align: center; transform: rotate(-3deg); box-shadow: 0 8px 0 rgba(150,80,0,.35); font-family: var(--display); font-weight: 800; }
+.score-carte .etoiles { font-size: 44px; line-height: 1; color: #fff; text-shadow: 0 3px 0 rgba(120,60,0,.45); }
+.score-carte .pts { font-size: 88px; line-height: 1; }
+.score-carte .rec { font-size: 20px; }
 
 /* Deux jeux */
 .games { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
@@ -112,6 +100,15 @@ section { padding-block: 56px; }
 .game .btn { align-self: flex-start; font-size: 20px; padding: 11px 22px; margin-top: 4px; }
 .same { margin-top: 18px; font-family: var(--display); font-weight: 800; font-size: 22px; }
 .same span { color: var(--coral); }
+
+.game.g-tables { background: linear-gradient(160deg, #5a3cf0, #8a4bf0); color: #fff; box-shadow: 0 6px 0 rgba(40,20,140,.45); }
+.game.g-calcul { background: linear-gradient(160deg, #04705a, #0a7f8f); color: #fff; box-shadow: 0 6px 0 rgba(0,60,60,.45); }
+.game.g-tables h3, .game.g-calcul h3, .game.g-tables p, .game.g-calcul p { color: #fff; }
+.game.g-tables .btn, .game.g-calcul .btn { background: #ffc83d; color: #1b2150; }
+.vig { display: flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 800; font-size: 30px; line-height: 1; }
+.vig span, .vig b { background: #fff; color: #1b2150; border-radius: 14px; padding: 11px 13px; }
+.vig b { background: #ffc83d; }
+.vig i { font-style: normal; }
 
 /* Étapes */
 h2 { font-size: clamp(30px, 4.4vw, 44px); margin-bottom: 28px; }
@@ -172,8 +169,12 @@ footer a { text-underline-offset: 3px; }
   .games { grid-template-columns: 1fr; }
   body { font-size: 17px; }
   section { padding-block: 40px; }
-  .hero { grid-template-columns: 1fr; gap: 30px; }
-  .mock, .mock.m1, .mock.m2 { transform: none; margin-left: 0; margin-right: 0; }
+  .hero2 { grid-template-columns: minmax(0, 1fr); grid-template-areas: "t" "d" "s"; padding: 18px 14px 24px; gap: 14px; border-radius: 28px; margin-inline: -8px; }
+  .hero2 h1 { text-align: center; font-size: clamp(27px, 7.6vw, 40px); }
+  .hero2 .btn { width: 100%; }
+  .hero2 .puces { justify-content: center; margin-top: 16px; }
+  .top { padding-block: 8px; }
+  .score { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 22px; }
   .steps, .feats, .price-grid { grid-template-columns: 1fr; }
   .band { padding-block: 28px; }
 }
@@ -331,41 +332,20 @@ footer a { text-underline-offset: 3px; }
   </header>
 
   <main>
-    <!-- HÉROS -->
-    <section class="hero" style="padding-top:24px">
-      <div>
-        <h1>Optimisez le trajet&nbsp;: <em>ils apprennent leurs tables.</em></h1>
-        <p class="lead">Tables Express et Calcul Express : en train ou en voiture, sur téléphone ou tablette, des parties chronométrées de tables, d'additions et de soustractions, pour que le trajet serve à quelque chose. Une fois la page ouverte, ça marche même sans réseau.</p>
+    <!-- HÉROS : démo jouable (demo.js) visible dès le premier écran -->
+    <section class="hero2">
+      <h1>Votre enfant révise ses maths en jouant, <em>même pendant les trajets.</em></h1>
+      <div class="demo" data-demo="jeu.html"></div>
+      <div class="suite">
         <div class="cta-row">
-          <a class="btn" href="jeu.html" id="play">Jouer aux tables</a>
-          <a class="btn" href="additions.html" id="play1">Jouer aux additions</a>
+          <a class="btn soleil" href="jeu.html" id="play">Essayer gratuitement</a>
+          <a class="btn clair" href="additions.html" id="play1">Additions et soustractions</a>
         </div>
-        <p class="note">Tables de 2, 5 et 10 gratuites, sans limite. Pour le reste, 3 parties par jeu pour essayer. Pas de compte à créer, pas de publicité.</p>
-      </div>
-
-      <div class="mocks" role="img" aria-label="Aperçu des deux jeux : Tables Express avec 7 fois 8 égale 56, et Calcul Express avec 45 plus 37">
-        <div class="mock m1">
-          <div class="mname">Tables Express</div>
-          <div class="hud">
-            <div class="stat"><small>Score</small>185</div>
-            <div class="clock">24</div>
-            <div class="stat r"><small>Réussies</small>11</div>
-          </div>
-          <div class="bar"><i></i></div>
-          <div class="q">7 <b>×</b> 8</div>
-          <div class="ans">56</div>
-        </div>
-        <div class="mock m2">
-          <div class="mname">Calcul Express</div>
-          <div class="hud">
-            <div class="stat"><small>Score</small>140</div>
-            <div class="clock">17</div>
-            <div class="stat r"><small>Réussies</small>9</div>
-          </div>
-          <div class="bar"><i style="width:56%"></i></div>
-          <div class="q">45 <b>+</b> 37</div>
-          <div class="ans typing">8</div>
-        </div>
+        <ul class="puces">
+          <li>Du CP au CM2</li><li>Sans compte</li><li>Sans publicité</li><li>Même sans réseau</li>
+        </ul>
+        <p class="lead">Tables de multiplication, additions, soustractions : des parties courtes et chronométrées, sur téléphone ou tablette.</p>
+        <p class="note">Tables de 2, 5 et 10 gratuites, sans limite. Pour le reste, 3 parties par jeu pour essayer.</p>
       </div>
     </section>
 
@@ -374,18 +354,29 @@ footer a { text-underline-offset: 3px; }
       <p class="eyebrow">Les jeux</p>
       <h2>Deux jeux, quelques minutes par jour.</h2>
       <div class="games">
-        <div class="game">
-          <div class="sym">× ×  ×</div>
+        <div class="game g-tables">
+          <div class="vig" aria-hidden="true"><span>7</span><i>×</i><span>8</span><i>=</i><b>56</b></div>
           <h3>Tables Express</h3>
           <p>Les tables de multiplication de 1 à 10. On choisit celles à réviser, et on répond avant la fin du chrono.</p>
-          <a class="btn" href="jeu.html">Essayer</a>
+          <a class="btn" href="jeu.html">Jouer aux tables</a>
         </div>
-        <div class="game">
-          <div class="sym">+ −  +</div>
+        <div class="game g-calcul">
+          <div class="vig" aria-hidden="true"><span>45</span><i>+</i><span>37</span><i>=</i><b>82</b></div>
           <h3>Calcul Express</h3>
           <p>Additions et soustractions jusqu'à 10, 20, 30… ou 100. On choisit le type de calcul et le niveau.</p>
-          <a class="btn" href="additions.html">Essayer</a>
+          <a class="btn" href="additions.html">Jouer aux additions</a>
         </div>
+      </div>
+    </section>
+
+    <!-- SCORE -->
+    <section class="score" aria-labelledby="t-score">
+      <div class="score-carte" role="img" aria-label="Exemple d'écran de fin : trois étoiles, 285 points, nouveau record">
+        <div class="etoiles">★★★</div><div class="pts">285</div><div class="rec">Nouveau record !</div>
+      </div>
+      <div>
+        <h2 id="t-score">« Encore une ! »</h2>
+        <p>À la fin de chaque partie : des étoiles, un score, un record à battre. Et la liste des calculs ratés, pour savoir quoi revoir.</p>
       </div>
     </section>
 
@@ -561,6 +552,7 @@ var CONTACT_EMAIL = 'matthieu@wagramconseil.fr';  // adresse où écrire pour de
 })();
 </script>
 <script src="stats.js"></script>
+<script src="/demo.js" defer></script>
 <script src="suggestion.js" defer></script>
 </body>
 </html>

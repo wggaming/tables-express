@@ -4,6 +4,7 @@
 ## Barre « Nos jeux » et prix discrets (02/12/2026)
 
 - Une barre commune `<nav class="wg-jeux">` (Tables · Dictée · Géographie · Histoire) est collée en tête des pages des trois sites de jeux (jeux, dictee, geographie), avec son style juste après. Même code partout : si un jeu est ajouté, modifier la barre sur les trois dépôts.
+- Depuis le 22/12/2026 (Matthieu) : un prix est permis dans un bouton quand c'est mieux (Pass famille de nos-jeux.html). Avant :
 - Consigne de Matthieu : pas de prix dans les accroches, titres ou boutons des pages ; le prix n'apparaît qu'à la fin des parties gratuites (écran d'offre), avec le lien vers le Pass famille (`https://geographie.wagramconseil.fr/france.html?offre=pass` ouvre directement l'offre Pass).
 
 ## Défi de Noël (07/12/2026, Romulus)
@@ -14,3 +15,10 @@
 
 - `node test/textes.test.js` : typographie du texte visible et des messages des jeux (minuscule après un point, mot répété, parenthèses imbriquées, titres de fin non genrés…).
 - `node test/calculs.test.js` : chaque calcul écrit dans les pages (« 4 × 7 = 2 × 14 = 28 », « 13 − 5 = 13 − 3 − 2 = 8 ») est vérifié.
+
+## Accueil et nos-jeux : démo jouable (22/12/2026, Vulcain)
+
+- `demo.js` : 3 calculs jouables, le train avance à chaque bonne réponse (`<div data-demo="jeu.html"></div>`). Hors des 3 parties gratuites. Mesure : `demo-commencee`, `demo-terminee`, `demo-vers-jeu`.
+- `nos-jeux.html` : la classe en un toucher, tous ses jeux aussitôt ; plus de portes enfant / parent ; voix réglable sous les jeux (maîtresse par défaut).
+- `fete.js` : étoiles et confettis de fin de partie, affichage seulement.
+- Test : `node test/accueil.mjs`.

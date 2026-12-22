@@ -102,18 +102,8 @@ h2 { font-size: clamp(28px, 5vw, 40px); margin-bottom: 8px; }
 .next { background: var(--card); border-radius: 26px; padding: 24px max(20px, 4vw); box-shadow: 0 6px 0 var(--line); max-width: 720px; display: grid; gap: 12px; }
 
 footer { padding: 30px 0 calc(40px + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: 15px; display: grid; gap: 8px; }
-/* Portes d'entrée : enfant ou parent */
 .installer { margin-top: 16px; padding: 10px 16px; border: 1.5px solid rgba(127,127,127,.45); border-radius: 999px; background: none; color: inherit; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
 .installer[hidden] { display: none; }
-.doors { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; max-width: 640px; }
-.door { font: inherit; cursor: pointer; border: 0; border-radius: 26px; padding: 22px 14px; display: grid; gap: 6px; justify-items: center; text-align: center; color: #fff; box-shadow: 0 6px 0 rgba(0,0,0,.22); }
-.door:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,.22); }
-.door .big { font-size: 46px; line-height: 1; }
-.door b { font-family: var(--display); font-size: clamp(21px, 5vw, 26px); line-height: 1.1; }
-.door small { font-size: 14px; opacity: .92; }
-.door.kid { background: var(--coral); }
-.door.par { background: var(--violet); }
-.door[aria-pressed="true"] { outline: 4px solid var(--sun); outline-offset: 3px; }
 .view { padding-top: 26px; }
 /* Interface enfant */
 .kid h2 { text-align: center; }
@@ -136,6 +126,35 @@ footer { padding: 30px 0 calc(40px + env(safe-area-inset-bottom, 0px)); color: v
 .mats button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }
 .mats button[aria-pressed="true"] { background: var(--violet); color: #fff; box-shadow: 0 4px 0 rgba(0,0,0,.25); }
 .back { font: 800 16px var(--body); background: none; border: 0; color: var(--muted); cursor: pointer; text-decoration: underline; padding: 8px 0; }
+/* Premier écran : la classe en un toucher */
+.hero { background: linear-gradient(180deg, #4a2ee0, #7a45f0 55%, #b03fd0); color: #fff; border-radius: 30px 30px 0 0; padding: 24px 20px 18px; text-align: center; margin-top: 8px; }
+.hero h1 { font-size: clamp(32px, 7vw, 54px); max-width: none; }
+.hero h1 em { color: #ffd84d; }
+.hero .lead { color: #fff; max-width: none; }
+#vue-enfant { background: linear-gradient(180deg, #b03fd0, #7a45f0); border-radius: 0 0 30px 30px; padding: 6px 14px 26px; color: #fff; text-align: center; }
+#vue-enfant .khint { color: #fff; }
+.t-classe { font-size: 26px; margin: 0; }
+.classes { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (min-width: 640px) { .classes { grid-template-columns: repeat(6, 1fr); } }
+.classes button { font-size: 30px; padding: 20px 0; background: #fff; color: #1b2150; box-shadow: 0 6px 0 rgba(30,10,90,.4); }
+.classes button[aria-pressed="true"] { background: #ffc83d; }
+.classes button:focus-visible, .mats button:focus-visible { outline: 4px solid #ffc83d; outline-offset: 2px; }
+.mats button { background: #fff; color: #1b2150; box-shadow: 0 4px 0 rgba(30,10,90,.35); }
+.mats button[aria-pressed="true"] { background: #ffc83d; color: #1b2150; }
+.mats.petit button { font-size: 16px; padding: 9px 14px; }
+#etape-voix { margin-top: 22px; }
+.essai { margin-top: 20px; }
+.essai .demo { margin-top: 12px; min-height: 350px; }
+.arg { display: grid; gap: 16px; padding-top: 10px; }
+@media (min-width: 760px) { .arg { grid-template-columns: 1fr 1fr; } }
+.arg-c { border-radius: 26px; padding: 24px 20px; display: grid; gap: 12px; align-content: start; }
+.arg-c h2 { font-size: 27px; margin: 0; }
+.c1 { background: #ffc83d; color: #1b2150; }
+.c2 { background: var(--card); box-shadow: 0 6px 0 var(--line); }
+.arg-e { font: 800 38px/1 var(--display); }
+.arg-e s { color: #a3161f; }
+.arg-e b { background: #fff; border-radius: 12px; padding: 3px 10px; }
+.btn-pass { font: 800 20px/1.2 var(--display); text-align: center; text-decoration: none; background: #6c4dff; color: #fff; border-radius: 16px; padding: 14px 18px; box-shadow: 0 5px 0 rgba(0,0,0,.25); }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Nos jeux pour réviser, du CP au CM2", "url": "https://jeux.wagramconseil.fr/nos-jeux.html", "inLanguage": "fr-FR", "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "publisher": {"@type": "Organization", "name": "Wagram Conseil", "url": "https://wagramconseil.fr/"}, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tables Express : tables de multiplication", "url": "https://jeux.wagramconseil.fr/"}, {"@type": "ListItem", "position": 2, "name": "Calcul Express : additions et soustractions", "url": "https://jeux.wagramconseil.fr/additions.html"}, {"@type": "ListItem", "position": 3, "name": "Ma dictée, du CP au CM2", "url": "https://dictee.wagramconseil.fr/"}, {"@type": "ListItem", "position": 4, "name": "Maths du CP au CM2 en jeu", "url": "https://maths.wagramconseil.fr/"}, {"@type": "ListItem", "position": 5, "name": "Français du CP au CM2 en jeu", "url": "https://francais.wagramconseil.fr/"}, {"@type": "ListItem", "position": 6, "name": "Anglais du CP au CM2 en jeu", "url": "https://anglais.wagramconseil.fr/"}, {"@type": "ListItem", "position": 7, "name": "Sciences du CP au CM2 en jeu", "url": "https://sciences.wagramconseil.fr/"}, {"@type": "ListItem", "position": 8, "name": "Le jeu des 13 régions", "url": "https://geographie.wagramconseil.fr/"}, {"@type": "ListItem", "position": 9, "name": "La carte de France", "url": "https://geographie.wagramconseil.fr/france.html"}, {"@type": "ListItem", "position": 10, "name": "La frise d'histoire CM1 CM2", "url": "https://histoire.wagramconseil.fr/"}]}}</script>
 <meta name="mobile-web-app-capable" content="yes">
@@ -150,36 +169,45 @@ footer { padding: 30px 0 calc(40px + env(safe-area-inset-bottom, 0px)); color: v
 
 <div class="wrap">
   <header class="hero">
-    <h1>Des jeux pour réviser, <em>du CP au CM2</em></h1>
-    <p class="lead">Créés par un papa pour aider ses filles dans leurs devoirs. Sans publicité, sans inscription.</p>
-    <div class="doors" role="group" aria-label="Qui es-tu ?">
-      <button class="door kid" type="button" data-vue="enfant" aria-pressed="false"><span class="big" aria-hidden="true">🧒</span><b>Je suis un enfant</b><small>Je veux jouer</small></button>
-      <button class="door par" type="button" data-vue="parent" aria-pressed="false"><span class="big" aria-hidden="true">👨‍👩‍👧</span><b>Je suis un parent</b><small>L'histoire, les jeux, les prix</small></button>
-    </div>
-    <button class="installer" type="button" data-wg-installer hidden>📲 Mettre les jeux sur l'écran d'accueil</button>
+    <h1>Les devoirs, version jeu, <em>du CP au CM2</em></h1>
+    <p class="lead">Choisissez la classe, touchez un jeu. Gratuit pour essayer, sans inscription.</p>
   </header>
 
-  <section class="view kid" id="vue-enfant" hidden aria-labelledby="t-classe">
-    <h2 id="t-classe">En quelle classe es-tu ?</h2>
-    <div class="classes" role="group" aria-label="Ma classe">
+  <section class="view kid" id="vue-enfant" aria-labelledby="t-classe">
+    <h2 id="t-classe" class="t-classe">Quelle classe ?</h2>
+    <div class="classes" role="group" aria-labelledby="t-classe">
       <button type="button" data-classe="cp">CP</button><button type="button" data-classe="ce1">CE1</button><button type="button" data-classe="ce2">CE2</button><button type="button" data-classe="cm1">CM1</button><button type="button" data-classe="cm2">CM2</button><button type="button" data-classe="6e">6e</button>
     </div>
-    <div id="etape-voix" hidden>
-      <h2 id="t-voix" class="t2">Dans ta classe, tu as…</h2>
-      <div class="mats" role="group" aria-labelledby="t-voix">
-        <button type="button" data-voix="f">👩‍🏫 Une maîtresse</button><button type="button" data-voix="h">👨‍🏫 Un maître</button>
-      </div>
-      <p class="khint">La voix des jeux sera celle d'une femme ou d'un homme, comme en classe.</p>
-    </div>
     <div id="etape-matiere" hidden>
-      <h2 id="t-matiere" class="t2">Qu'est-ce que tu veux travailler ?</h2>
+      <h2 id="t-matiere" class="t2">Choisis ton jeu !</h2>
       <div class="mats" id="mats" role="group" aria-labelledby="t-matiere"></div>
     </div>
     <div id="kgames" class="kgames" aria-live="polite"></div>
     <p class="khint" id="khint" hidden>Touche un jeu pour commencer. Tes progrès restent sur cet appareil.</p>
+    <div id="etape-voix" hidden>
+      <p class="khint" id="t-voix">La voix des jeux, comme en classe :</p>
+      <div class="mats petit" role="group" aria-labelledby="t-voix">
+        <button type="button" data-voix="f">👩‍🏫 Une maîtresse</button><button type="button" data-voix="h">👨‍🏫 Un maître</button>
+      </div>
+    </div>
+    <div class="essai" id="essai"><p class="khint">Ou essayez tout de suite, juste ici :</p><div class="demo" data-demo="jeu.html"></div></div>
+    <button class="installer" type="button" data-wg-installer hidden>📲 Mettre les jeux sur l'écran d'accueil</button>
   </section>
 
-  <div class="view" id="vue-parent" hidden>
+  <div class="view" id="vue-parent">
+    <section class="arg" aria-labelledby="t-err">
+      <div class="arg-c c1">
+        <p class="arg-e" aria-hidden="true">7 × 8 = <s>54</s> <b>56</b></p>
+        <h2 id="t-err">Il bute sur 7 × 8 ? Le jeu s'en souvient.</h2>
+        <p>C'est « Mes erreurs » : ce qui a coincé revient, jusqu'à ce que ce soit su. On ne refait pas tout, on travaille ce qui manque.</p>
+      </div>
+      <div class="arg-c c2">
+        <h2>Il y a de bons sites gratuits. Alors pourquoi celui-ci ?</h2>
+        <p>Je l'ai fait pour mes filles, en CP et en CM1. Pas de publicité, pas de compte à créer, et le jeu fait retravailler ce qui coince. Essayez : si ça ne leur plaît pas, ne payez rien.</p>
+        <p>Si ça leur plaît, le Pass famille ouvre tous les jeux, du CP au CM2. On paie une fois, c'est à vie.</p>
+        <a class="btn-pass" href="#prix" onclick="window.track&&track('nos-jeux-voir-pass')">Voir le Pass famille à 19,99 €</a>
+      </div>
+    </section>
     <div class="letter">
       <p>Je suis papa de deux filles, l'une en CP, l'autre en CM1. Comme beaucoup de parents, le soir, je cherchais comment les aider à réviser sans que ça tourne à la corvée : les tables à réciter, la dictée à préparer, la leçon de conjugaison à revoir.</p>
       <p>J'ai commencé par un petit jeu de tables de multiplication, pour les trajets en voiture. Puis une dictée lue à voix haute, pour qu'elles puissent s'entraîner seules. Et comme ça marchait, j'ai continué : les maths, le français, l'anglais, les sciences, la carte de France, la frise d'histoire.</p>
@@ -271,7 +299,7 @@ footer { padding: 30px 0 calc(40px + env(safe-area-inset-bottom, 0px)); color: v
         <p class="amount">19,99 € <small>une seule fois</small></p>
         <p>Tous les jeux en version complète, pour toutes les classes du CP au CM2 : 10 € de plus qu'un Pass classe. Pratique quand on a plusieurs enfants, et pour les années suivantes.</p>
         <p>8 jeux, soit moins de 2,50 € par jeu. 🎁 <b>À offrir pour Noël</b> : le code s'affiche juste après le paiement, il suffit de le recopier dans une carte.</p>
-        <a class="btn" href="https://geographie.wagramconseil.fr/france.html?offre=pass" onclick="window.track&&track('clic-pass-nos-jeux')">Prendre le Pass</a>
+        <a class="btn" href="https://geographie.wagramconseil.fr/france.html?offre=pass" onclick="window.track&&track('clic-pass-nos-jeux')">Prendre le Pass famille : 19,99 €</a>
       </div>
 
       <div class="noel" id="noel">
@@ -315,7 +343,7 @@ footer { padding: 30px 0 calc(40px + env(safe-area-inset-bottom, 0px)); color: v
 (function () { if (Date.now() >= Date.parse('2027-01-01T00:00:00+01:00')) { var n = document.getElementById('noel'); if (n) n.hidden = true; } })();
 </script>
 <script>
-/* Interface enfant : la classe, puis la matière (ou « Tout voir »), puis les jeux de ce niveau.
+/* Un toucher sur la classe affiche tous ses jeux ; la matière filtre, la voix (maîtresse par défaut) se règle sous les jeux.
    Quand une matière ouvre une nouvelle classe (CE1, CE2, CM2…), ajouter la classe dans « c » ci-dessous : rien d'autre à changer. */
 var JEUX = [
   { m: 'maths', id: 'calcul', n: 'Le calcul', e: '➕', d: 'Additions et soustractions', c: ['cp','ce1','ce2','cm1','cm2'], u: 'https://jeux.wagramconseil.fr/additions.html', col: '#e8434a' },
@@ -340,26 +368,21 @@ var MATIERES = [['maths','🔢','Maths'],['francais','📖','Français'],['angla
   function lit(k) { var m = document.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)')); return m ? m[1] : get(k); }
   function $(q) { return document.querySelector(q); }
   function $$(q) { return document.querySelectorAll(q); }
-  var doors = $$('.door'), vE = $('#vue-enfant'), vP = $('#vue-parent'), cls = null;
+  var cls = null;
   function presse(sel, attr, v) { $$(sel).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute(attr) === v ? 'true' : 'false'); }); }
-  function vue(v, scroll) {
-    vE.hidden = v !== 'enfant'; vP.hidden = v !== 'parent'; presse('.door', 'data-vue', v);
-    if (v) { set('wg-vue', v); if (scroll) (v === 'enfant' ? vE : vP).scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-  }
   function classe(c, scroll) {
     cls = c; presse('.classes button', 'data-classe', c);
     set('wg_classe', c); partage('wg_classe', c.toUpperCase());
     /* au collège, on parle de professeur, pas de maîtresse */
     var f = $('[data-voix="f"]'), h = $('[data-voix="h"]'); if (f && h) { f.textContent = c === '6e' ? '👩‍🏫 Une professeure' : '👩‍🏫 Une maîtresse'; h.textContent = c === '6e' ? '👨‍🏫 Un professeur' : '👨‍🏫 Un maître'; }
-    $('#etape-voix').hidden = false;
-    var v = { maitresse: 'f', maitre: 'h' }[lit('wg_maitre')] || null; presse('#etape-voix button', 'data-voix', v);
-    if (v) matieres(); else { $('#etape-matiere').hidden = true; $('#kgames').innerHTML = ''; $('#khint').hidden = true; }
-    if (scroll) { window.track && track('nos-jeux-classe-' + c); $('#etape-voix').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+    $('#etape-voix').hidden = false; $('#essai').hidden = true;
+    presse('#etape-voix button', 'data-voix', lit('wg_maitre') === 'maitre' ? 'h' : 'f');
+    matieres();
+    if (scroll) { window.track && track('nos-jeux-classe-' + c); $('#etape-matiere').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   }
   function voix(v) {
     presse('#etape-voix button', 'data-voix', v); set('wg_maitre', v === 'h' ? 'maitre' : 'maitresse'); partage('wg_maitre', v === 'h' ? 'maitre' : 'maitresse');
     window.track && track('nos-jeux-voix-' + v);
-    matieres(); $('#etape-matiere').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
   function matieres() {
     var dispo = JEUX.filter(function (j) { return j.c.indexOf(cls) >= 0; });
@@ -371,7 +394,7 @@ var MATIERES = [['maths','🔢','Maths'],['francais','📖','Français'],['angla
       box.appendChild(b);
     });
     $('#etape-matiere').hidden = false;
-    var mm = get('wg-matiere'); matiere(mm && box.querySelector('[data-m="' + mm + '"]') ? mm : null);
+    matiere('tout');
   }
   function matiere(m, scroll) {
     presse('#mats button', 'data-m', m);
@@ -384,22 +407,18 @@ var MATIERES = [['maths','🔢','Maths'],['francais','📖','Français'],['angla
       a.addEventListener('click', function () { window.track && track('nos-jeux-enfant-' + cls + '-' + j.id); });
       box.appendChild(a);
     });
-    if (scroll) { set('wg-matiere', m); window.track && track('nos-jeux-matiere-' + m); box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+    if (scroll) { window.track && track('nos-jeux-matiere-' + m); box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
   }
-  doors.forEach(function (d) { d.addEventListener('click', function () { vue(d.dataset.vue, true); window.track && track('nos-jeux-porte-' + d.dataset.vue); }); });
   $$('.classes button').forEach(function (b) { b.addEventListener('click', function () { classe(b.dataset.classe, true); }); });
   $$('#etape-voix button').forEach(function (b) { b.addEventListener('click', function () { voix(b.dataset.voix); }); });
-  /* Liens directs : #enfant, #parent, #prix, #jeux, #cm1… ; sinon on reprend le dernier choix de l'appareil. */
-  var h = location.hash.slice(1), cl = ['cp', 'ce1', 'ce2', 'cm1', 'cm2', '6e'];
-  if (cl.indexOf(h) >= 0) { vue('enfant'); classe(h); }
-  else if (h === 'enfant') vue('enfant');
-  else if (h === 'parent' || h === 'prix' || h === 'jeux') { vue('parent'); if (h !== 'parent') setTimeout(function () { var t = document.getElementById(h); t && t.scrollIntoView(); }, 0); }
-  else vue(get('wg-vue'));
-  var c0 = (lit('wg_classe') || '').toLowerCase();
-  if (!vE.hidden && !cls && cl.indexOf(c0) >= 0) classe(c0);
+  /* Liens directs : #enfant, #parent, #prix, #jeux, #cm1… ; sinon on reprend la dernière classe de l'appareil. */
+  var h = location.hash.slice(1), cl = ['cp', 'ce1', 'ce2', 'cm1', 'cm2', '6e'], c0 = (lit('wg_classe') || '').toLowerCase();
+  if (cl.indexOf(h) >= 0) classe(h); else if (cl.indexOf(c0) >= 0) classe(c0);
+  if (h === 'parent' || h === 'prix' || h === 'jeux') setTimeout(function () { var t = document.getElementById(h === 'parent' ? 'vue-parent' : h); t && t.scrollIntoView(); }, 0);
 })();
 </script>
 <script src="stats.js"></script>
+<script src="/demo.js" defer></script>
 <script src="suggestion.js" defer></script>
 </body>
 </html>
