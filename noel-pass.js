@@ -24,7 +24,7 @@
   var a = document.createElement('a');
   a.id = 'noel-pass';
   a.href = (matiere ? '' : 'https://maths.wagramconseil.fr/') + '?offre=site';
-  a.innerHTML = '<span><b>🎄 Offre de Noël : Pass famille</b>Tous nos jeux au prix d’une classe, jusqu’au 3 janvier.</span><span class="np-go"><s>19,99 €</s><br>9,99 €</span>';
+  a.innerHTML = '<span><b>🎄 Offre de Noël : Pass famille</b>Toute la fratrie au prix d’une classe, jusqu’au 3 janvier.</span><span class="np-go"><s>19,99 €</s><br>9,99 €</span>';
   a.addEventListener('click', function () { suivi('noel-encart-clic'); });
   document.head.appendChild(st);
   cible.parentNode.insertBefore(a, cible);
