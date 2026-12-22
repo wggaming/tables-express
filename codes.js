@@ -49,7 +49,7 @@
   }
   // Pass classe (CP-, C1-, C2-, M1-, M2-, 9,99 € sur les sites matières) : ouvre Calcul Express (additions), pas les tables.
   // Signature vérifiée en ligne par le service de paiement, qui applique aussi le plafond de 3 appareils.
-  window.estCodeClasse = function (raw) { return /^(CP|C1|C2|M1|M2)[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{10}$/.test(norm(raw)); };
+  window.estCodeClasse = function (raw) { return /^(CP|C1|C2|M1|M2|D[A-L])[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{10}$/.test(norm(raw)); };
   window.checkClasse = function (raw) {
     window.codeRefus = '';
     var c = norm(raw);
@@ -58,7 +58,7 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (d && d.erreur === 'appareils') { window.codeRefus = 'appareils'; try { window.track && window.track('code-plafond'); } catch (e) {} return false; }
-        return !!(d && d.ok && /^(CP|C1|C2|M1|M2)$/.test(d.produit));
+        return !!(d && d.ok && /^(CP|C1|C2|M1|M2|D[A-L])$/.test(d.produit));
       })
       .catch(function () { return false; });
   };
