@@ -22,7 +22,7 @@
   var a = document.createElement('a');
   a.id = 'noel-pass';
   a.href = (matiere ? '' : 'https://maths.wagramconseil.fr/') + '?offre=site';
-  a.innerHTML = '<span><b>🎄 Noël : offrez le Pass famille</b>Tous nos jeux, du CP au CM2, à vie. 3 € de plus que 2 classes.</span><span class="np-go">19,99 €</span>';
+  a.innerHTML = '<span><b>🎄 Noël : offrez le Pass famille</b>Tous nos jeux, à vie. Un seul achat pour toute la fratrie.</span><span class="np-go">19,99 €</span>';
   a.addEventListener('click', function () { suivi('noel-encart-clic'); });
   document.head.appendChild(st);
   cible.parentNode.insertBefore(a, cible);
