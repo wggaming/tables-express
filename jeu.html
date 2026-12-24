@@ -152,6 +152,10 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 .free { margin-bottom: 14px; }
 .chip.su::after { content: "★"; color: #ffc83d; font-size: 15px; vertical-align: super; line-height: 0; -webkit-text-stroke: 1px #7a5200; paint-order: stroke; }
 .stop { display: block; margin: 12px auto 0; font-size: 15px; }
+.opts.plus-choix { margin-top: 16px; }
+.opts.plus-choix > summary { text-align: center; color: var(--violet); font-weight: 800; font-size: 17px; min-height: 44px; padding: 10px 0; }
+.fin-liens { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 18px; margin-top: 12px; }
+.fin-liens .link { display: inline-block; min-height: 44px; padding: 10px 2px; font-size: 16px; }
 #rank:focus { outline: none; }
 .best { text-align: center; margin-top: 14px; color: var(--muted); }
 .best b { color: var(--ink); font-family: var(--display); font-size: 22px; }
@@ -216,7 +220,6 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 .review li { background: var(--key); border-radius: 12px; padding: 6px 12px; font-family: var(--display); font-weight: 800; font-size: 20px; }
 .review li em { font-style: normal; color: var(--coral); }
 .btns { display: grid; gap: 10px; }
-#share { width: 100%; margin-top: 10px; }
 .errbtn { display: block; width: 100%; margin-top: 10px; font-size: 18px; }
 .btn2 { background: var(--key); border-radius: 18px; padding: 12px; font-family: var(--display); font-weight: 800; font-size: 20px; box-shadow: 0 4px 0 var(--line); }
 .mute { position: absolute; right: 0; top: 0; background: var(--key); border-radius: 12px; padding: 6px 10px; font-size: 14px; font-weight: 800; color: var(--muted); }
@@ -270,8 +273,6 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     </div>
     <p class="free" id="free"></p>
 
-    <p class="label">Que veux-tu faire ?</p>
-    <div class="seg" id="modes" role="group" aria-label="Mode de jeu"></div>
     <p class="label">Quelles tables veux-tu réviser ?</p>
     <div class="chips" id="chips"></div>
     <div class="row">
@@ -282,16 +283,21 @@ a.cta { display: block; text-align: center; text-decoration: none; }
       <button class="link" id="libreBtn" type="button">🎁 Tables de 2, 5 et 10 : gratuites, sans limite</button>
     </div>
 
+    <button class="btn2 errbtn" id="errBtn" type="button" hidden></button>
+    <button class="btn2 errbtn" id="progBtn" type="button">📈 Ma progression</button>
+    <p class="best">Meilleur score avec ces réglages : <b id="best">0</b></p>
+    <!-- 24/12 (Matthieu : « trop bien et simple ») : l'écran montre Jouer et les tables ; tout le reste est replié ici -->
+    <details class="opts plus-choix" id="opts">
+      <summary>Sans chrono et autres choix</summary>
+    <p class="label">Que veux-tu faire ?</p>
+    <div class="seg" id="modes" role="group" aria-label="Mode de jeu"></div>
     <p class="label">Avec ou sans chrono ?</p>
     <div class="seg deux" id="tempo" role="group" aria-label="Avec ou sans chrono"></div>
     <p class="tempo-aide" id="tempoAide"></p>
 
-    <button class="btn2 errbtn" id="errBtn" type="button" hidden></button>
     <button class="btn2 errbtn" id="noelBtn" type="button">🎄 Défi de Noël : les tables de 6 à 9</button>
-    <button class="btn2 errbtn" id="progBtn" type="button">📈 Ma progression</button>
-    <p class="best">Meilleur score avec ces réglages : <b id="best">0</b></p>
-    <details class="opts" id="opts">
-      <summary class="label">Réglages et règles</summary>
+
+      <p class="label" style="margin-top:18px">Réglages du chrono</p>
       <div class="set" id="settings"></div>
 
       <ul class="rules">
@@ -341,10 +347,11 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     <div class="btns">
       <button class="cta" id="again" type="button">Rejouer</button>
       <button class="btn2" id="toMenu" type="button">Changer les tables</button>
-      <a class="btn2" href="index.html">Retour à l'accueil</a>
-      <a class="btn2" href="nos-jeux.html" onclick="track('fin-changer')">🏠 Tous les jeux</a>
     </div>
-    <button class="btn2" id="share" type="button">Partager mon score</button>
+    <div class="fin-liens">
+      <a class="link" href="nos-jeux.html" onclick="track('fin-changer')">🏠 Tous les jeux</a>
+      <button class="link" id="share" type="button">Partager mon score</button>
+    </div>
   </section>
 </div>
 
@@ -352,7 +359,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 
 <script src="codes.js?v=20261222"></script>
 <script src="profils.js?v=20261209"></script>
-<script src="progression.js?v=20261224"></script>
+<script src="progression.js?v=20261225"></script>
 <script src="achat-retour.js?v=20261224"></script>
 <script src="serie.js?v=20261205"></script>
 <script src="fete.js?v=20261222"></script>
@@ -382,6 +389,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   // ou 'trou' (trouver le nombre caché : 7 × ? = 56, prépare la division)
   var mode = load('te-mode', 'calc'); if (mode !== 'cmp' && mode !== 'trou') mode = 'calc';
   (function () { var m = location.search.match(/[?&]mode=(comparer|calculer|cache)(?:&|$)/); if (m) mode = m[1] === 'comparer' ? 'cmp' : m[1] === 'cache' ? 'trou' : 'calc'; })();
+  function montrerRecord() { $('best').textContent = best; $('best').parentNode.hidden = !best; } // pas de « 0 » tant qu'il n'y a pas de record
   function bestKey() { return TEP.cle('te-best-' + START_TIME + '-' + GOOD + '-' + BAD + (mode === 'cmp' ? '-cmp' : mode === 'trou' ? '-trou' : '')); }
   var best = load(bestKey(), 0);
   var soundOn = load('te-sound', true);
@@ -486,7 +494,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   [['calc', 'Calculer ×'], ['trou', 'Nombre caché ?'], ['cmp', 'Comparer < = >']].forEach(function (m) {
     var b = document.createElement('button');
     b.type = 'button'; b.textContent = m[1]; b.dataset.mode = m[0];
-    b.onclick = function () { mode = m[0]; best = load(bestKey(), 0); $('best').textContent = best; refreshChips(); sfx.tick(); };
+    b.onclick = function () { mode = m[0]; best = load(bestKey(), 0); montrerRecord(); refreshChips(); sfx.tick(); };
     modes.appendChild(b);
   });
   function refreshChips() {
@@ -512,11 +520,11 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     $('mission').textContent = l.length ? '🎯 Mission : ' + WGProg.mission(ctxMission()).t.replace(/^./, function (c) { return c.toLowerCase(); }) : '';
   }
   function ctxMission() { return mode === 'cmp' ? {} : { tables: selected }; }
-  $('progBtn').onclick = function () { WGProg.ouvrir('tables', function (c) { selected = [c.table]; if (mode === 'cmp') mode = 'calc'; best = load(bestKey(), 0); $('best').textContent = best; refreshChips(); window.scrollTo(0, 0); }); };
+  $('progBtn').onclick = function () { WGProg.ouvrir('tables', function (c) { selected = [c.table]; if (mode === 'cmp') mode = 'calc'; best = load(bestKey(), 0); montrerRecord(); refreshChips(); window.scrollTo(0, 0); }); };
   $('allBtn').onclick = function () { selected = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; refreshChips(); };
   $('noneBtn').onclick = function () { selected = []; refreshChips(); };
   $('libreBtn').onclick = function () { selected = TABLES_LIBRES.slice(); refreshChips(); sfx.tick(); };
-  $('best').textContent = best;
+  montrerRecord();
 
   // réglages : temps de départ, bonus et pénalité
   var defs = [
@@ -529,7 +537,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     cfg = { t: START_TIME, g: GOOD, b: BAD };
     save('te-cfg', cfg);
     best = load(bestKey(), 0);
-    $('best').textContent = best;
+    montrerRecord();
     defs.forEach(function (d) {
       var v = d.k === 't' ? START_TIME : d.k === 'g' ? GOOD : BAD;
       vals[d.k].textContent = d.fmt(v);
@@ -602,6 +610,8 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   var G = null;
   var timer = null;
 
+  // 0 pour × 1, × 2, × 5 et × 10, puis de plus en plus grand avec le résultat
+  function facile(a, b) { return [a, b].some(function (x) { return x === 1 || x === 2 || x === 5 || x === 10; }) ? 0 : a * b / 10; }
   function pickQuestion() {
     // une erreur revient après 3 à 5 questions
     if (G.retry.length && G.asked >= G.retry[0].at) {
@@ -610,15 +620,16 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     }
     var ep = errPick(G.onlyErr);
     if (ep) { G.lastErr = errKey(ep); return ep; }
-    var a, b, key, tries = 0;
-    do {
-      a = selected[Math.floor(Math.random() * selected.length)];
-      b = 1 + Math.floor(Math.random() * 10);
-      if (Math.random() < .5) { var t = a; a = b; b = t; }
-      key = a + 'x' + b;
-      tries++;
-    } while (key === G.lastKey && tries < 12);
-    return { a: a, b: b };
+    // 24/12 : le jeu s'adapte. Les 3 premiers calculs sont faciles, pour bien démarrer ; ensuite, parmi 30 calculs tirés au hasard,
+    // on pose celui qu'on a le moins vu dans la partie, puis celui que l'enfant sait le moins bien (progression.js).
+    var choix = null, note = Infinity, dernier = G.cur ? errKey(G.cur) : '';
+    for (var i = 0; i < 30; i++) {
+      var a = selected[Math.floor(Math.random() * selected.length)], b = 1 + Math.floor(Math.random() * 10), k = errKey({ a: a, b: b });
+      var n = (k === dernier ? 1000 : 0) + (G.vus[k] || 0) * 10 + (G.asked < 3 ? facile(a, b) : WGProg.sait(a, b));
+      if (n < note) { note = n; choix = Math.random() < .5 ? { a: a, b: b } : { a: b, b: a }; }
+    }
+    G.vus[errKey(choix)] = (G.vus[errKey(choix)] || 0) + 1;
+    return choix;
   }
 
   // ---------- mode Comparer ----------
@@ -834,7 +845,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     track(noel ? 'partie-noel-payant' : 'partie-' + (mode === 'cmp' ? 'comparer' : mode === 'trou' ? 'cache' : 'tables') + (unlocked ? '-payant' : libre ? '-libre' : '-gratuit'));
     buildPad();
     var but = onlyErr || noel ? null : WGProg.mission(ctxMission());
-    G = { mission: but, libre: libre, train: train && !noel, noel: noel, modeAvant: noel ? modeAvant : null, tablesAvant: tablesAvant, time: START_TIME, score: 0, ok: 0, asked: 0, streak: 0, bestCombo: 0, sumTime: 0, retry: [], missed: {}, locked: true, over: false, last: performance.now(), lastKey: '', lastTick: -1, onlyErr: onlyErr, lastErr: '' };
+    G = { vus: {}, mission: but, libre: libre, train: train && !noel, noel: noel, modeAvant: noel ? modeAvant : null, tablesAvant: tablesAvant, time: START_TIME, score: 0, ok: 0, asked: 0, streak: 0, bestCombo: 0, sumTime: 0, retry: [], missed: {}, locked: true, over: false, last: performance.now(), lastKey: '', lastTick: -1, onlyErr: onlyErr, lastErr: '' };
     show('game');
     $('clock').textContent = G.train ? '1/' + TRAIN_N : START_TIME;
     $('clock').classList.toggle('train', G.train);
@@ -882,7 +893,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     } else {
     var isBest = !G.train && s > best && s > 0;
     $('newbest').textContent = isBest ? 'Nouveau record !' : (best ? 'Record à battre : ' + best : '');
-    if (isBest) { best = s; save(bestKey(), best); $('best').textContent = best; }
+    if (isBest) { best = s; save(bestKey(), best); montrerRecord(); }
     }
     if (G.train) { // entraînement : étoiles selon la réussite, pas de record
       var pc = G.asked ? G.ok / G.asked : 0, st = pc >= .9 ? 3 : pc >= .7 ? 2 : pc >= .4 ? 1 : 0;

@@ -22,11 +22,20 @@ async function repondre(p, juste = true) {
   await p.keyboard.type(s); await p.clock.runFor(juste ? 300 : 2300);
 }
 
+/* 0. Le jeu s'adapte : les 10 calculs de la table passent avant toute répétition, les 3 premiers sont faciles, menu replié à l'ouverture */
+{
+  const p = await page(); await p.clock.install(); await p.goto(U + 'jeu.html?table=7');
+  assert.ok(!(await p.isVisible('#tempo')), 'les choix avancés sont repliés'); assert.ok(!(await p.isVisible('#best')), 'pas de record à 0');
+  await lancer(p); const vus = [];
+  for (let i = 0; i < 10; i++) { const [a, b] = (await p.textContent('#q')).split('×').map(Number); vus.push(a === 7 ? b : a); await repondre(p); }
+  assert.ok(vus.slice(0, 3).every(x => [1, 2, 5, 10].includes(x)), 'départ facile : ' + vus); assert.ok(new Set(vus).size >= 8, 'calculs variés : ' + vus);
+  await p.context().close();
+}
 /* 1. Sans chrono, table de 2 : 20 calculs justes au clavier, mission, badge, progression enregistrée et relue */
 {
   const p = await page(); await p.clock.install(); await p.goto(U + 'jeu.html');
   await p.click('#noneBtn'); assert.ok(await p.isDisabled('#start'), 'aucune table : Jouer désactivé');
-  await p.click('#chips button:text-is("2")'); await p.click('#tempo button:nth-child(2)');
+  await p.click('#chips button:text-is("2")'); await p.click('#opts summary'); await p.click('#tempo button:nth-child(2)');
   assert.match(await p.textContent('#recap'), /Table de 2 · calculer · sans chrono/); assert.match(await p.textContent('#mission'), /réussis 10 calculs/);
   for (let g = 0; g < 4; g++) {
     await lancer(p); for (let i = 0; i < 20; i++) await repondre(p);
@@ -63,7 +72,7 @@ async function repondre(p, juste = true) {
 }
 /* 3. Les parties sans chrono sont décomptées comme les autres ; la 4e est refusée, l'offre s'affiche */
 for (const [f, src] of [['jeu.html', 'tables'], ['additions.html', 'calcul']]) {
-  const p = await page(); await p.clock.install(); await p.goto(U + f); await p.click('#tempo button:nth-child(2)');
+  const p = await page(); await p.clock.install(); await p.goto(U + f); await p.click('#opts summary'); await p.click('#tempo button:nth-child(2)');
   await lancer(p); await repondre(p); await repondre(p, false); assert.strictEqual(await p.textContent('#combo'), '', '« Presque ! » effacé à la question suivante');
   await p.click('#stop'); assert.ok(await p.isVisible('#end'), 'Arrêter la partie');
   await p.click('#again'); await p.clock.runFor(2500); await p.click('#stop'); await p.click('#toMenu');
@@ -84,8 +93,9 @@ for (const [w, h] of [[320, 568], [360, 640], [390, 844], [768, 1024], [844, 390
   await p.context().close();
 }
 {
-  const p = await page(); await p.clock.install(); await p.goto(U + 'jeu.html?table=9'); await p.click('#modes [data-mode=calc]'); await lancer(p);
-  await p.focus('#pad button:text-is("4")'); await p.keyboard.press('Enter'); const un = await p.textContent('#ans'); assert.strictEqual(un, '4');
+  const p = await page(); await p.clock.install(); await p.goto(U + 'jeu.html?table=9'); await p.click('#opts summary'); await p.click('#modes [data-mode=calc]'); await lancer(p);
+  const c1 = String(ev((await p.textContent('#q')).trim()))[0];
+  await p.focus(`#pad button:text-is("${c1}")`); await p.keyboard.press('Enter'); assert.strictEqual(await p.textContent('#ans'), c1);
   await p.context().close();
 }
 /* 5. Hors connexion : la page s'ouvre, une partie se joue, la progression s'enregistre */

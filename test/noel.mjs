@@ -10,6 +10,7 @@ for (const unlocked of [false, true]) {
   await p.clock.install();
   await p.goto('http://localhost:8090/jeu.html');
   await p.evaluate(() => { window.track = e => window.__ev.push(e); });
+  await p.click('#opts summary');
   if (!(await p.isVisible('#noelBtn'))) errs.push('bouton Noël invisible');
   await p.click('#noelBtn');
   if (!unlocked) {
