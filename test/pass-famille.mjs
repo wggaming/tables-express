@@ -8,6 +8,11 @@ async function page(date, w = 375, code) {
   if (code) await c.addCookies([{ name: 'wg_codes', value: code, domain: 'localhost', path: '/' }]);
   await p.goto(U); return p;
 }
+{ // deux enfants enregistrés : « Qui joue ? » s'ouvre dans les jeux, jamais sur cette page de parents
+  const q = await page('2026-12-24T12:00:00Z'); await q.context().addCookies([{ name: 'wg_enfants', value: encodeURIComponent('p1~Alice~3|p2~Zoé~0'), domain: 'localhost', path: '/' }]);
+  await q.reload(); await q.waitForTimeout(1500); assert.strictEqual(await q.locator('.wgs-fond').count(), 0);
+  await q.goto(U.replace('pass-famille', 'nos-jeux')); await q.waitForSelector('.wgs-fond'); await q.context().close();
+}
 let p = await page('2027-01-03T22:00:00Z'); assert.strictEqual(await p.innerText('.montant'), '9,99\u00a0€'); assert(!/au lieu de/i.test(await p.innerText('body'))); assert(!(await p.$('s, del')));
 await p.click('.dx-rep button:nth-child(1)'); assert.match(await p.getAttribute('#acheter', 'href'), /^https:\/\/maths\.wagramconseil\.fr\/\?offre=pass$/);
 p = await page('2027-01-03T23:30:00Z'); assert.strictEqual(await p.innerText('.montant'), '19,99\u00a0€'); assert(!/Noël/.test(await p.innerText('#prix')));
