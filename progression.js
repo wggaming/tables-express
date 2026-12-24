@@ -68,6 +68,11 @@
   function corrigee() { modifier(function (p) { p.e++; }); }
 
   /* ---------- maîtrise ---------- */
+  /* ce que l'enfant sait d'un calcul, pour choisir le suivant : -1 dernière réponse fausse, 0 jamais vu, 1 dernière juste, 2 su */
+  function sait(p, a, b) {
+    var x = p.f[Math.min(a, b) + 'x' + Math.max(a, b)], h = objet(x) ? String(x.h || '') : '';
+    return !h ? 0 : /11$/.test(h) ? 2 : /1$/.test(h) ? 1 : -1;
+  }
   function etatTable(p, t) {
     var n = 0, bon = 0, vues = 0, sus = 0, rates = [];
     for (var i = 1; i <= 10; i++) {
@@ -198,5 +203,5 @@
     '@media (prefers-reduced-motion:no-preference){.wgp-gagne span{animation:wgpop .5s .3s both}@keyframes wgpop{0%{transform:scale(.3)}60%{transform:scale(1.25)}100%{transform:scale(1)}}}';
   document.head.appendChild(css);
 
-  window.WGProg = { table: table, calcul: calcul, mission: function (ctx) { return mission(partie(lireTout()), ctx || {}); }, corrigee: corrigee, fin: fin, resume: resume, ouvrir: ouvrir, etatTable: function (t) { return etatTable(partie(lireTout()), t); }, etatNiveau: function (k) { return etatNiveau(partie(lireTout()), k); } };
+  window.WGProg = { sait: function (a, b) { return sait(partie(lireTout()), a, b); }, table: table, calcul: calcul, mission: function (ctx) { return mission(partie(lireTout()), ctx || {}); }, corrigee: corrigee, fin: fin, resume: resume, ouvrir: ouvrir, etatTable: function (t) { return etatTable(partie(lireTout()), t); }, etatNiveau: function (k) { return etatNiveau(partie(lireTout()), k); } };
 })();

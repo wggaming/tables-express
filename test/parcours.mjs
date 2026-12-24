@@ -45,6 +45,7 @@ for (const vp of [{ width: 390, height: 844 }, { width: 768, height: 1024 }]) fo
   await p.clock.install();
   await p.goto(`http://localhost:${PORT}/${page}`);
   await partie(p, page + '@' + vp.width, 'calc');
+  if (page === 'jeu.html') await p.click('#opts summary'); // les autres jeux sont repliés
   await p.click('#menu button:has-text("Comparer")', { timeout: 5000 }).catch(async e => errs.push(page + '@' + vp.width + ' : bouton Comparer introuvable, écran visible = ' + await p.evaluate(() => [...document.querySelectorAll('.screen')].filter(s => !s.hidden).map(s => s.id).join(','))));
   await partie(p, page + '@' + vp.width, 'cmp');
   await partie(p, page + '@' + vp.width, 'cmp');

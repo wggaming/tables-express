@@ -155,6 +155,10 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 .free { margin-bottom: 14px; }
 .chip.su::after { content: "★"; color: #ffc83d; font-size: 15px; vertical-align: super; line-height: 0; -webkit-text-stroke: 1px #7a5200; paint-order: stroke; }
 .stop { display: block; margin: 12px auto 0; font-size: 15px; }
+.opts.plus-choix { margin-top: 16px; }
+.opts.plus-choix > summary { text-align: center; color: var(--violet); font-weight: 800; font-size: 17px; min-height: 44px; padding: 10px 0; }
+.fin-liens { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 18px; margin-top: 12px; }
+.fin-liens .link { display: inline-block; min-height: 44px; padding: 10px 2px; font-size: 16px; }
 #rank:focus { outline: none; }
 .best { text-align: center; margin-top: 14px; color: var(--muted); }
 .best b { color: var(--ink); font-family: var(--display); font-size: 22px; }
@@ -213,7 +217,6 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 .review li { background: var(--key); border-radius: 12px; padding: 6px 12px; font-family: var(--display); font-weight: 800; font-size: 20px; }
 .review li em { font-style: normal; color: var(--coral); }
 .btns { display: grid; gap: 10px; }
-#share { width: 100%; margin-top: 10px; }
 .errbtn { display: block; width: 100%; margin-top: 10px; font-size: 18px; }
 .btn2 { background: var(--key); border-radius: 18px; padding: 12px; font-family: var(--display); font-weight: 800; font-size: 20px; box-shadow: 0 4px 0 var(--line); }
 .mute { position: absolute; right: 0; top: 0; background: var(--key); border-radius: 12px; padding: 6px 10px; font-size: 14px; font-weight: 800; color: var(--muted); }
@@ -274,15 +277,18 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     <div class="chips" id="chips"></div>
     <p class="hint" id="hint"></p>
 
+    <button class="btn2 errbtn" id="errBtn" type="button" hidden></button>
+    <button class="btn2 errbtn" id="progBtn" type="button">📈 Ma progression</button>
+    <p class="best">Meilleur score avec ces réglages : <b id="best">0</b></p>
+    <!-- 24/12 (Matthieu : « trop bien et simple ») : l'écran montre Jouer et le niveau ; tout le reste est replié ici -->
+    <details class="opts plus-choix" id="opts">
+      <summary>Sans chrono et autres choix</summary>
     <p class="label">Avec ou sans chrono ?</p>
     <div class="seg deux" id="tempo" role="group" aria-label="Avec ou sans chrono"></div>
     <p class="tempo-aide" id="tempoAide"></p>
 
-    <button class="btn2 errbtn" id="errBtn" type="button" hidden></button>
-    <button class="btn2 errbtn" id="progBtn" type="button">📈 Ma progression</button>
-    <p class="best">Meilleur score avec ces réglages : <b id="best">0</b></p>
-    <details class="opts" id="opts">
-      <summary class="label">Réglages et règles</summary>
+
+      <p class="label" style="margin-top:18px">Réglages du chrono</p>
       <div class="set" id="settings"></div>
 
       <ul class="rules">
@@ -331,9 +337,11 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     <div class="btns">
       <button class="cta" id="again" type="button">Rejouer</button>
       <button class="btn2" id="toMenu" type="button">Changer de niveau</button>
-      <a class="btn2" href="index.html">Retour à l'accueil</a>
     </div>
-    <button class="btn2" id="share" type="button">Partager mon score</button>
+    <div class="fin-liens">
+      <a class="link" href="nos-jeux.html" onclick="track('fin-changer')">🏠 Tous les jeux</a>
+      <button class="link" id="share" type="button">Partager mon score</button>
+    </div>
   </section>
 </div>
 
@@ -341,7 +349,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 
 <script src="codes.js?v=20261222"></script>
 <script src="profils.js?v=20261209"></script>
-<script src="progression.js?v=20261224"></script>
+<script src="progression.js?v=20261225"></script>
 <script src="achat-retour.js?v=20261224"></script>
 <script src="serie.js?v=20261205"></script>
 <script src="fete.js?v=20261222"></script>
@@ -369,6 +377,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   if (['add', 'sub', 'both', 'cmp'].indexOf(mode) < 0) mode = 'both';
   // additions.html?mode=comparer ouvre directement le mode Comparer
   if (/[?&]mode=comparer(?:&|$)/.test(location.search)) mode = 'cmp';
+  function montrerRecord() { $('best').textContent = best; $('best').parentNode.hidden = !best; } // pas de « 0 » tant qu'il n'y a pas de record
   function bestKey() { return TEP.cle('ca-best-' + mode + '-' + maxN + '-' + START_TIME + '-' + GOOD + '-' + BAD); }
   var best = load(bestKey(), 0);
   var soundOn = load('ca-sound', true);
@@ -479,9 +488,9 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     save('ca-max', maxN); save('ca-mode', mode);
     recap();
     best = load(bestKey(), 0);
-    $('best').textContent = best;
+    montrerRecord();
   }
-  $('best').textContent = best;
+  montrerRecord();
   // « Partie rapide » : le bouton Jouer est en haut et rappelle les derniers réglages
   function recap() {
     $('recap').textContent = { add: 'Additions', sub: 'Soustractions', both: 'Additions et soustractions', cmp: 'Comparer' }[mode] + ' jusqu\'à ' + maxN + ' · ' + (load('ca-train', false) === true ? 'sans chrono' : 'avec chrono');
@@ -501,7 +510,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     cfg = { t: START_TIME, g: GOOD, b: BAD };
     save('ca-cfg', cfg);
     best = load(bestKey(), 0);
-    $('best').textContent = best;
+    montrerRecord();
     defs.forEach(function (d) {
       var v = d.k === 't' ? START_TIME : d.k === 'g' ? GOOD : BAD;
       vals[d.k].textContent = d.fmt(v);
@@ -583,10 +592,12 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     var ep = errPick(G.onlyErr);
     if (ep) { G.lastErr = errKey(ep); return ep; }
     var op, a, b, key, tries = 0;
+    // 24/12 : les 3 premiers calculs restent dans la première moitié du niveau, pour bien démarrer
+    var lim = G.asked < 3 && maxN > 10 ? maxN / 2 : maxN;
     do {
       op = mode === 'both' ? (Math.random() < .5 ? '+' : '−') : mode === 'add' ? '+' : '−';
-      if (op === '+') { var sum = 2 + Math.floor(Math.random() * (maxN - 1)); a = 1 + Math.floor(Math.random() * (sum - 1)); b = sum - a; }
-      else { a = 2 + Math.floor(Math.random() * (maxN - 1)); b = 1 + Math.floor(Math.random() * (a - 1)); }
+      if (op === '+') { var sum = 2 + Math.floor(Math.random() * (lim - 1)); a = 1 + Math.floor(Math.random() * (sum - 1)); b = sum - a; }
+      else { a = 2 + Math.floor(Math.random() * (lim - 1)); b = 1 + Math.floor(Math.random() * (a - 1)); }
       key = a + op + b;
       tries++;
     } while (key === G.lastKey && tries < 12);
@@ -814,7 +825,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     $('final').textContent = s;
     var isBest = !G.train && s > best && s > 0;
     $('newbest').textContent = isBest ? 'Nouveau record !' : (best ? 'Record à battre : ' + best : '');
-    if (isBest) { best = s; save(bestKey(), best); $('best').textContent = best; }
+    if (isBest) { best = s; save(bestKey(), best); montrerRecord(); }
     if (G.train) { // entraînement : étoiles selon la réussite, pas de record
       var pc = G.asked ? G.ok / G.asked : 0, st = pc >= .9 ? 3 : pc >= .7 ? 2 : pc >= .4 ? 1 : 0;
       html = ''; for (i = 0; i < 3; i++) html += '<span class="' + (i < st ? 'on' : '') + '">★</span>';
