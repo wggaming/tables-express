@@ -22,7 +22,7 @@ const jour = (n) => { const d = new Date(Date.now() - n * 864e5); return d.getFu
 const pret = (p) => p.waitForSelector('#attente', { state: 'hidden' }), large = (p) => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), shot = (p, n) => SHOT && p.screenshot({ path: SHOT + '/' + n + '.png', fullPage: true });
 const enfants = { wg_enfants: 'p1~Alice~3|p2~Zoé~0', wg_enfant: 'p1' };
 await Promise.all([
-  (async () => { // résultats datés : le jeu qui progresse d'un jour à l'autre est montré, 50 % puis 90 %
+  /hist/.test(fs.readFileSync(path.join(ICI, '../maths/js/bilan.js'), 'utf8')) && (async () => { // (le site de maths voisin doit déjà dater ses résultats) le jeu qui progresse d'un jour à l'autre est montré, 50 % puis 90 %
     const id = fs.readFileSync(path.join(ICI, '../maths/js/maths.js'), 'utf8').match(/id: '([\w-]+)', niv: 'CE1'/)[1], t = Date.now();
     const p = await page({ cookies: { wg_enfants: 'p1~Alice~1', wg_enfant: 'p1' }, maths: { 'wg-maths-p1': { best: { [id]: 3 }, erreurs: {}, notes: [], hist: [{ t: t - 3 * 864e5, a: id, s: 5, n: 10 }, { t, a: id, s: 9, n: 10 }] } } });
     await p.goto(J + 'parents.html'); await pret(p); assert.match(await p.innerText('#matieres'), /📈[^\n]*50 % → 90 %/); assert.ok(await large(p));
