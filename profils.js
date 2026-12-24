@@ -12,7 +12,7 @@
   function supprimes() { return lireCookie('wg_enfants_x').split('.').filter(function (x) { return /^p[a-z0-9]{1,15}$/.test(x) && x !== 'p1'; }); }
   function liste() { var x = supprimes(), l = lire('te-profils', null); l = Array.isArray(l) ? l.filter(function (p) { return x.indexOf(p.id) < 0; }) : []; return l.length ? l : [{ id: 'p1', nom: '' }]; }
   function actif() { var l = liste(), a = lire('te-profil', 'p1'); return l.filter(function (p) { return p.id === a; })[0] || l[0]; }
-  function cle(k) { var id = actif().id; return id === 'p1' ? k : k + '@' + id; }
+  function cle(k, id) { id = id || actif().id; return id === 'p1' ? k : k + '@' + id; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   /* ---------- partage avec les autres jeux *.wagramconseil.fr ---------- */
   function lireCookie(n) { try { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; } }
@@ -87,5 +87,5 @@
     '.tep-x{display:block;margin:0 auto;background:none;border:0;color:var(--muted,#667);text-decoration:underline;font:700 16px var(--body,system-ui);cursor:pointer;padding:8px}';
   document.head.appendChild(css);
 
-  window.TEP = { cle: cle, bouton: bouton, actif: actif };
+  window.TEP = { cle: cle, bouton: bouton, actif: actif, liste: liste };
 })();
