@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pass famille : tous nos jeux pour réviser, du CP au CM2</title>
+<meta name="description" content="Maths, français, anglais, sciences, dictée, géographie, histoire et tables : un seul paiement ouvre tous nos jeux, du CP au CM2, pour tous vos enfants. Essai gratuit.">
+<link rel="canonical" href="https://jeux.wagramconseil.fr/pass-famille.html">
+<meta property="og:title" content="Pass famille : les devoirs, version jeu, du CP au CM2">
+<meta property="og:description" content="Votre enfant révise en jouant, seul, et vous voyez ce qui est acquis et ce qui reste à revoir.">
+<meta property="og:url" content="https://jeux.wagramconseil.fr/pass-famille.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jeux.wagramconseil.fr/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/jeux.webmanifest">
+<meta name="theme-color" content="#6c4dff">
+<link rel="stylesheet" href="/polices/polices.css">
+<style>
+:root { --bg: #e9efff; --card: #fff; --ink: #1b2150; --muted: #565e92; --violet: #6c4dff; --sun: #ffc83d; --mint: #0b7a57; --line: #d5dcf5; --display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif; --body: "Nunito", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --bg: #12153a; --card: #1d2252; --ink: #f1f3ff; --muted: #a9b0e0; --violet: #8f78ff; --mint: #3fd5a6; --line: #333a7a; color-scheme: dark; } }
+* { box-sizing: border-box; touch-action: manipulation; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 600 18px/1.5 var(--body); padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+.wrap { max-width: 760px; margin: 0 auto; }
+h1, h2 { font-family: var(--display); font-weight: 800; line-height: 1.12; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(27px, 6vw, 36px); margin-bottom: 12px; }
+p { margin: 0; } a { color: inherit; } section { padding-top: 40px; }
+.hero { background: linear-gradient(180deg, #4a2ee0, #7a45f0 55%, #b03fd0); color: #fff; border-radius: 30px; padding: 26px 18px 24px; text-align: center; margin-top: 8px; }
+.hero h1 { font-size: clamp(33px, 8vw, 52px); } .hero h1 em { font-style: normal; color: #ffd84d; }
+.hero .lead { margin: 12px auto 18px; max-width: 34em; font-size: 19px; }
+.demo { min-height: 315px; margin-top: 20px; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.btn { font: 800 20px/1.2 var(--display); text-decoration: none; text-align: center; border-radius: 16px; padding: 14px 20px; min-height: 54px; background: #ffc83d; color: #1b2150; box-shadow: 0 5px 0 rgba(0,0,0,.25); flex: 1 1 240px; max-width: 340px; }
+.btn.clair { background: #fff; } .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+a:focus-visible, summary:focus-visible { outline: 4px solid #ffc83d; outline-offset: 2px; border-radius: 12px; }
+.card { background: var(--card); border-radius: 24px; padding: 20px; box-shadow: 0 6px 0 var(--line); }
+.oui { list-style: none; margin: 0; display: grid; gap: 10px; }
+.oui li { position: relative; padding-left: 30px; } .oui li::before { content: "✓"; position: absolute; left: 4px; color: var(--mint); font-weight: 800; }
+.suivi { display: grid; gap: 18px; align-items: center; } .suivi img { width: 100%; height: auto; max-width: 358px; border-radius: 20px; border: 2px solid var(--line); justify-self: center; display: block; }
+.suivi figure { margin: 0; display: grid; gap: 6px; } figcaption { font-size: 15px; color: var(--muted); text-align: center; }
+@media (min-width: 700px) { .suivi { grid-template-columns: 1fr 1fr; } }
+.prix { background: linear-gradient(180deg, #4a2ee0, #6b3fe8); color: #fff; border-radius: 26px; padding: 26px 18px; text-align: center; box-shadow: 0 6px 0 rgba(0,0,0,.25); }
+.montant { font: 800 60px/1 var(--display); color: #ffd84d; } .prix p + p { margin-top: 10px; } .prix .btn { display: inline-block; width: 100%; margin-top: 18px; }
+.petit { font-size: 15px; } .prix .petit { margin-top: 18px; }
+details { background: var(--card); border-radius: 18px; padding: 4px 18px; box-shadow: 0 4px 0 var(--line); margin-top: 12px; }
+summary { cursor: pointer; font-weight: 800; min-height: 48px; padding: 10px 0; } details p { padding-bottom: 14px; }
+.fin { text-align: center; font: 800 24px/1.25 var(--display); }
+footer { padding: 34px 0 calc(36px + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: 15px; text-align: center; }
+footer a { display: inline-block; padding: 6px 2px; }
+</style>
+
+<script src="/ecran-accueil.js" defer></script>
+<script src="/sauvegarde.js" defer></script>
+</head>
+<body>
+<!-- Barre commune des jeux Wagram Conseil (même code sur jeux, dictee, geographie, histoire, maths, francais, anglais, sciences) -->
+<nav class="wg-jeux" aria-label="Nos jeux pour réviser"><a href="https://jeux.wagramconseil.fr/nos-jeux.html" data-wg="tous" onclick="window.track&&track('barre-jeux-tous')">🏠 Tous<span class="wg-l"> nos jeux</span></a><a href="https://jeux.wagramconseil.fr/" data-wg="tables" onclick="window.track&&track('barre-jeux-tables')">✖️ Tables</a><a href="https://dictee.wagramconseil.fr/" data-wg="dictee" onclick="window.track&&track('barre-jeux-dictee')">✏️ Dictée</a><a href="https://maths.wagramconseil.fr/" data-wg="maths" onclick="window.track&&track('barre-jeux-maths')">🔢 Maths</a><a href="https://francais.wagramconseil.fr/" data-wg="francais" onclick="window.track&&track('barre-jeux-francais')">📖 Français</a><a href="https://anglais.wagramconseil.fr/" data-wg="anglais" onclick="window.track&&track('barre-jeux-anglais')">🇬🇧 Anglais</a><a href="https://sciences.wagramconseil.fr/" data-wg="sciences" onclick="window.track&&track('barre-jeux-sciences')">🔬 Sciences</a><a href="https://geographie.wagramconseil.fr/" data-wg="geo" onclick="window.track&&track('barre-jeux-geo')">🗺️ Géo<span class="wg-l">graphie</span></a><a href="https://histoire.wagramconseil.fr/" data-wg="histoire" onclick="window.track&&track('barre-jeux-histoire')">📜 Histoire</a></nav><style>.wg-jeux{display:flex;gap:6px;justify-content:center;overflow-x:auto;scrollbar-width:none;padding:max(8px,env(safe-area-inset-top,0px)) 10px 4px;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}.wg-jeux::-webkit-scrollbar{display:none}.wg-jeux b{flex:0 0 auto;align-self:center;font-weight:600;opacity:.7;margin-right:2px}.wg-jeux a{flex:0 0 auto;padding:7px 11px;border-radius:999px;background:rgba(127,127,127,.14);color:inherit;text-decoration:none;white-space:nowrap}.wg-jeux a:hover{background:rgba(127,127,127,.24)}.wg-jeux a[aria-current]{background:rgba(127,127,127,.34)}@media (max-width:420px){.wg-jeux{justify-content:flex-start;gap:4px;padding-left:8px;padding-right:8px;font-size:13px;letter-spacing:-.1px}.wg-jeux a{padding:6px 8px}.wg-jeux b,.wg-jeux .wg-l{display:none}}@media (max-width:1000px){.wg-jeux{justify-content:flex-start}}</style>
+<main class="wrap">
+  <header class="hero">
+    <h1>Les devoirs, version jeu, <em>du CP au CM2</em></h1>
+    <p class="lead">Votre enfant révise en jouant, seul, et vous voyez ce qui est acquis et ce qui reste à revoir.</p>
+    <div class="btns">
+      <a class="btn" href="nos-jeux.html" onclick="window.track&&track('pass-page-essayer')">Essayer gratuitement</a>
+      <a class="btn clair" href="#prix" onclick="window.track&&track('pass-page-decouvrir')">Découvrir le Pass famille</a>
+    </div>
+    <div class="demo" data-demo="jeu.html"></div>
+  </header>
+
+  <section aria-labelledby="t-gratuit">
+    <h2 id="t-gratuit">Ce qui est gratuit</h2>
+    <ul class="oui card">
+      <li>3 parties au choix en maths, en français, en anglais et en sciences, et des essais dans les autres jeux.</li>
+      <li>Les tables de 2, 5 et 10, sans limite.</li>
+      <li>Le défi du jour : 5 questions, tous les jours.</li>
+      <li>Le tableau de bord des parents.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="t-pass">
+    <h2 id="t-pass">Ce qu'ouvre le Pass famille</h2>
+    <div class="card">
+      <p>Maths, français, anglais, sciences, dictée, géographie, histoire et tables. Toutes les classes du CP au CM2, pour tous vos enfants.</p>
+      <ul class="oui" style="margin-top:14px;padding:0">
+        <li><b>Ma séance</b> : dix minutes préparées selon votre enfant.</li>
+        <li><b>Mes erreurs</b> : ce qui a coincé revient.</li>
+        <li><b>Le contrôle</b>, noté sur 20.</li>
+        <li><b>Une dictée à partir de la photo de la leçon.</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-suivi">
+    <h2 id="t-suivi">Vous voyez où il en est</h2>
+    <div class="suivi">
+      <div>
+        <p>Ses erreurs reviennent jusqu'à ce qu'elles soient comprises. De votre côté, une seule page montre les jeux réussis et ceux à reprendre, matière par matière.</p>
+        <p style="margin-top:12px"><a href="parents.html?src=pass">Ouvrir le tableau de bord</a></p>
+      </div>
+      <figure><img src="/suivi-exemple.jpg" width="716" height="728" loading="lazy" alt="Tableau de bord : en maths au CE1, 11 jeux réussis sur 28 ; en français, 7 sur 24."><figcaption>Exemple, avec des chiffres inventés.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="prix" aria-labelledby="t-prix">
+    <div class="prix">
+      <h2 id="t-prix">Le Pass famille</h2>
+      <p class="montant" data-noel="9,99&nbsp;€">19,99&nbsp;€</p>
+      <p data-noel="Offre de Noël jusqu'au 3 janvier. Ensuite, le Pass est à 19,99&nbsp;€.">Tous les jeux, à vie.</p>
+      <p>Un seul paiement. Pas d'abonnement, pas de publicité. Un code pour 3 appareils.</p>
+      <a class="btn" id="acheter" href="https://maths.wagramconseil.fr/?offre=pass" onclick="window.track&&track('pass-page-acheter')">Débloquer tous les jeux</a>
+      <p class="petit">Le code s'affiche juste après le paiement. <a href="legal.html#cgv">Conditions de vente</a></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-q">
+    <h2 id="t-q">Vos questions</h2>
+    <details><summary>Sur quels appareils ?</summary><p>Téléphone, tablette ou ordinateur, dans le navigateur : rien à installer. Le même code fonctionne sur 3 appareils.</p></details>
+    <details><summary>Et si je perds le code ?</summary><p>Laissez votre adresse mail au moment du paiement : vous recevez le code et le reçu. Sinon, écrivez à <a href="mailto:matthieu@wagramconseil.fr">matthieu@wagramconseil.fr</a> avec la référence du paiement, et nous vous le renvoyons.</p></details>
+    <details><summary>J'ai plusieurs enfants. Un Pass suffit ?</summary><p>Oui. Jusqu'à 4 enfants peuvent jouer sur le même appareil, chacun avec son prénom, sa classe et sa progression.</p></details>
+    <details><summary>Puis-je être remboursé ?</summary><p>Essayez d'abord : les parties gratuites sont là pour ça. Le Pass s'ouvre dès le paiement ; le droit de rétractation de 14 jours prend fin quand le code est activé. Si quelque chose ne marche pas, écrivez-nous, nous trouverons une solution.</p></details>
+  </section>
+
+  <section><p class="fin">Apprendre en jouant. Progresser en comprenant.</p></section>
+  <footer><a href="nos-jeux.html">Tous nos jeux</a> · <a href="parents.html?src=pass">Tableau de bord</a> · <a href="legal.html">Mentions légales, CGV, confidentialité</a> · Édité par <a href="https://wagramconseil.fr/">Wagram Conseil</a></footer>
+</main>
+<script>
+/* prix de Noël, même date que le service de paiement ; Pass déjà sur l'appareil : on propose de jouer */
+(function () {
+  if (Date.now() < Date.parse('2027-01-04T00:00:00+01:00')) [].forEach.call(document.querySelectorAll('[data-noel]'), function (e) { e.textContent = e.getAttribute('data-noel'); });
+  var m = document.cookie.match(/(?:^|; )wg_codes=([^;]*)/), l = [];
+  try { l = m ? decodeURIComponent(m[1]).split('.') : []; } catch (e) {}
+  if (l.some(function (c) { return /^PA-/i.test(c); })) { var a = document.getElementById('acheter'); a.href = 'nos-jeux.html'; a.textContent = 'Votre Pass est actif : jouer'; }
+})();
+</script>
+<script src="stats.js"></script>
+<script src="/demo.js" defer></script>
+</body>
+</html>
