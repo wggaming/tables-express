@@ -481,7 +481,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
       chips.appendChild(b);
     })(n);
   }
-  [['add', 'Additions +'], ['sub', 'Soustractions −'], ['both', 'Les deux'], ['trou', 'Nombre caché ?'], ['cmp', 'Comparer < = >']].forEach(function (m) {
+  [['add', 'Additions +'], ['sub', 'Soustractions −'], ['both', 'Les deux'], ['trou', 'Nombre caché'], ['cmp', 'Comparer < = >']].forEach(function (m) {
     var b = document.createElement('button');
     b.type = 'button'; b.textContent = m[1]; b.dataset.mode = m[0];
     b.onclick = function () { mode = m[0]; refreshChips(); sfx.tick(); };

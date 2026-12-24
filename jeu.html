@@ -498,7 +498,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     })(n);
   }
   var modes = $('modes');
-  [['calc', 'Calculer ×'], ['trou', 'Nombre caché ?'], ['div', 'Diviser ÷'], ['cmp', 'Comparer < = >']].forEach(function (m) {
+  [['calc', 'Calculer ×'], ['trou', 'Nombre caché'], ['div', 'Diviser ÷'], ['cmp', 'Comparer < = >']].forEach(function (m) {
     var b = document.createElement('button');
     b.type = 'button'; b.textContent = m[1]; b.dataset.mode = m[0];
     b.onclick = function () { mode = m[0]; best = load(bestKey(), 0); montrerRecord(); refreshChips(); sfx.tick(); };
