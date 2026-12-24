@@ -29,3 +29,7 @@
 - `achat-retour.js` (`window.WGAchat`) : après un paiement, le jeu demande au script Google si le paiement est réglé, puis enregistre le code tout seul. La preuve est un jeton aléatoire de 64 caractères créé avec le paiement ; seul le script connaît la clé de paiement.
 - **À faire une fois** : recoller `automatisation/envoi-code.gs` dans Apps Script et le redéployer (« Nouvelle version », même adresse). Tant que ce n'est pas fait, le code arrive par mail comme avant.
 - Test : `node test/progression.mjs` (progression, limite gratuite, 6 tailles d'écran, clavier, hors connexion, déblocage).
+
+## Fichiers communs aux 8 sites
+
+Une seule source par fichier, listée dans `outils/communs.mjs`. Modifier la source, lancer `node outils/communs.mjs copier` (dépôts côte à côte), fusionner la source en premier. Chaque PR vérifie les copies et la lecture par Safari 15 (`outils/vieux-safari.mjs`).

@@ -71,7 +71,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
     <h2>Pour aller plus loin</h2>
     <div id="offrePass" hidden>
       <p>Le Pass famille ouvre tous les jeux, dans toutes les matières, du CP au CM2. On paie une fois, c'est à vie&nbsp;: <span id="prixPass">19,99&nbsp;€</span>.</p>
-      <a class="btn doux" href="https://geographie.wagramconseil.fr/france.html?offre=pass" onclick="track('parents-pass')">Voir le Pass famille</a>
+      <a class="btn doux" href="pass-famille.html" onclick="track('parents-pass')">Voir le Pass famille</a>
     </div>
     <div id="offreTables" hidden>
       <p style="margin-top:16px">Pour les tables et le calcul seulement&nbsp;: les tables de 2, 5 et 10 restent gratuites, sans limite. Toutes les autres, les additions et les soustractions se débloquent une seule fois, pour 4,99&nbsp;€, sans abonnement.</p>
@@ -145,7 +145,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
     return '<div class="matiere"><h3>' + s[1] + ' ' + s[2] + '</h3>' + (Array.isArray(x.niv) ? x.niv : []).map(function (n) {
       var f = +n.f || 0, t = +n.t || 1, c = +n.c || 0;
       return '<p>' + (/^(CP|CE1|CE2|CM1|CM2|6E)$/.test(n.n) ? '<b>' + n.n.replace('6E', '6e') + ' :</b> ' : '') + f + ' ' + pl(f, mot[0], mot[1]) + ' sur ' + t + (c ? ', dont ' + c + ' avec trois étoiles' : '') + '</p><div class="jauge" aria-hidden="true"><i style="width:' + Math.max(3, Math.min(100, Math.round(100 * f / t))) + '%"></i></div>';
-    }).join('') + (r.length ? '<p class="petit">À reprendre :</p><div class="liens">' + r.map(function (a) { return '<a href="' + esc(a.u) + '" onclick="track(\'parents-reprendre-' + s[0] + '\')">' + esc(a.e) + ' ' + esc(a.t) + '</a>'; }).join('') + '</div>' : '') + '</div>';
+    }).join('') + (Array.isArray(x.p) ? x.p : []).slice(0, 2).map(function (a) { return '<p>📈 ' + esc(a.e) + ' ' + esc(a.t) + ' : ' + (+a.a || 0) + ' % → <b>' + (+a.b || 0) + ' %</b></p>'; }).join('') + (r.length ? '<p class="petit">À reprendre :</p><div class="liens">' + r.map(function (a) { return '<a href="' + esc(a.u) + '" onclick="track(\'parents-reprendre-' + s[0] + '\')">' + esc(a.e) + ' ' + esc(a.t) + '</a>'; }).join('') + '</div>' : '') + '</div>';
   }
 
   var enfants = TEP.liste(), id = TEP.actif().id, src = (location.search.match(/[?&]src=([a-z]{3,12})\b/) || [])[1];
@@ -167,7 +167,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
       (pret && !vide && autres.length ? '<section class="card"' + (vus.length ? ' style="margin-top:16px"' : '') + '><h2>Pas encore essayé</h2><div class="liens" style="margin:0">' + autres.map(function (a) { return '<a href="' + a[0] + '" onclick="track(\'parents-essayer\')">' + a[1] + '</a>'; }).join('') + '</div></section>' : '');
     if (tables) dessiner(b, false); else if (vide && pret) {
       dessiner(exemple(), true);
-      $('matieres').innerHTML = '<section class="card"><h2 style="margin-bottom:14px">Par matière</h2>' + matiere(SITES[0], { niv: [{ n: 'CE1', t: 28, f: 11, c: 6 }] }) + matiere(SITES[1], { niv: [{ n: 'CE1', t: 24, f: 7, c: 4 }] }) + matiere(SITES[6], { niv: [{ n: 'CE1', t: 16, f: 5, c: 2 }] }) + '</section>';
+      $('matieres').innerHTML = '<section class="card"><h2 style="margin-bottom:14px">Par matière</h2>' + matiere(SITES[0], { niv: [{ n: 'CE1', t: 28, f: 11, c: 6 }], p: [{ e: '➕', t: 'Additionner des dizaines', a: 50, b: 90 }] }) + matiere(SITES[1], { niv: [{ n: 'CE1', t: 24, f: 7, c: 4 }] }) + matiere(SITES[6], { niv: [{ n: 'CE1', t: 16, f: 5, c: 2 }] }) + '</section>';
     } else $('bord').innerHTML = '';
     [].forEach.call($('enfants').children, function (x) { x.setAttribute('aria-pressed', String(x.dataset.id === id)); });
     return vide;
