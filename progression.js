@@ -7,14 +7,16 @@
      f  = calculs de tables : { '6x7': { n: réponses, h: '1101' } }, h = les 5 dernières réponses (1 juste, 0 fausse). 6 × 7 et 7 × 6 sont le même calcul.
      c  = niveaux de Calcul Express : { '+20': { n, h } }, h = les 20 dernières réponses du niveau « additions jusqu'à 20 ».
      n  = calculs réussis, e = erreurs corrigées, j = jours d'entraînement { 20261224: 1 }, m = missions réussies,
-          b = badges { id: date }.
+          b = badges { id: date },
+     s  = suivi par jour pour le tableau de bord parents (24/12) : { t: { 20261224: { n: réponses, o: justes, d: dixièmes de seconde des réponses justes } }, c: … },
+          t = tables, c = additions et soustractions. Des nombres qui ne font que monter dans la journée : la fusion entre appareils garde le plus haut.
 
    MAÎTRISE D'UNE TABLE (10 calculs, de × 1 à × 10). Un calcul est « su » quand ses 2 dernières réponses sont justes.
      maîtrisée     : 20 réponses ou plus, 8 calculs sus ou plus, 90 % de réussite ou plus, aucun calcul raté 2 fois dans ses 5 dernières réponses
      à retravailler : 5 réponses ou plus, et moins de 70 % de réussite ou au moins 2 calculs ratés 2 fois
      en progression : 5 réponses ou plus, le reste ; à découvrir : moins de 5 réponses
    MAÎTRISE D'UN NIVEAU de Calcul Express, sur les 20 dernières réponses : maîtrisé à 90 % (20 réponses au moins), à retravailler sous 70 %.
-   Les modes Comparer et « Réviser mes erreurs » de Calcul Express ne comptent pas dans la maîtrise. Aucun temps de réponse n'est regardé.
+   Les modes Comparer et « Réviser mes erreurs » de Calcul Express ne comptent pas dans la maîtrise. Le temps de réponse ne compte pas (il est seulement montré aux parents).
 
    MISSION (24/12, idée de Matthieu) : un seul objectif concret à la fois, écrit sous le bouton Jouer. Trois sortes, à tour de rôle : réussir 10 calculs,
      5 bonnes réponses de suite, maîtriser une table (ou un niveau) parmi celles choisies. Les nombres montent à chaque tour. Une mission ratée reste, sans pénalité.
@@ -46,7 +48,7 @@
   function lireTout() { var d; try { d = JSON.parse(localStorage.getItem(cle())); } catch (e) {} if (!objet(d)) d = {}; d.g = +d.g || 0; return d; }
   function partie(d) {
     var p = objet(d['g' + d.g]) ? d['g' + d.g] : (d['g' + d.g] = {});
-    ['f', 'c', 'j', 'b'].forEach(function (k) { if (!objet(p[k])) p[k] = {}; });
+    ['f', 'c', 'j', 'b', 's'].forEach(function (k) { if (!objet(p[k])) p[k] = {}; });
     p.n = +p.n || 0; p.e = +p.e || 0; p.m = +p.m || 0;
     return p;
   }
@@ -62,9 +64,14 @@
     var x = objet(groupe[k]) ? groupe[k] : (groupe[k] = { n: 0, h: '' });
     x.n = (+x.n || 0) + 1; x.h = (String(x.h || '') + (ok ? '1' : '0')).slice(-garde);
   }
-  function table(q, ok) { modifier(function (p) { ajoute(p.f, Math.min(q.a, q.b) + 'x' + Math.max(q.a, q.b), ok, 5); if (ok) p.n++; }); }
+  /* suivi du jour : une réponse de plus ; au-delà de 20 s on compte 20 s (l'enfant a fait une pause) */
+  function noter(p, jeu, ok, secs) {
+    var g = objet(p.s[jeu]) ? p.s[jeu] : (p.s[jeu] = {}), j = jour(), x = objet(g[j]) ? g[j] : (g[j] = { n: 0, o: 0, d: 0 });
+    x.n++; if (ok) { x.o++; x.d += Math.round(Math.min(secs || 0, 20) * 10); }
+  }
+  function table(q, ok, secs) { modifier(function (p) { noter(p, 't', ok, secs); ajoute(p.f, Math.min(q.a, q.b) + 'x' + Math.max(q.a, q.b), ok, 5); if (ok) p.n++; }); }
   /* niveau = false : la réponse compte dans les calculs réussis, pas dans la maîtrise (révision d'erreurs) */
-  function calcul(q, ok, max, niveau) { modifier(function (p) { if (niveau !== false) ajoute(p.c, (q.op === '+' ? '+' : '-') + max, ok, 20); if (ok) p.n++; }); }
+  function calcul(q, ok, max, niveau, secs) { modifier(function (p) { noter(p, 'c', ok, secs); if (niveau !== false) ajoute(p.c, (q.op === '+' ? '+' : '-') + max, ok, 20); if (ok) p.n++; }); }
   function corrigee() { modifier(function (p) { p.e++; }); }
 
   /* ---------- maîtrise ---------- */
@@ -90,6 +97,32 @@
     return { e: h.length < 5 ? 'neuf' : h.length >= 20 && taux >= .9 ? 'su' : taux < .7 ? 'revoir' : 'mieux', n: +x.n || 0, bon: justes(h), vus: h.length, part: justes(h) / 20 };
   }
   function nbTables(p) { var n = 0; for (var t = 1; t <= 10; t++) if (etatTable(p, t).e === 'su') n++; return n; }
+
+  /* calculs de tables sus (2 dernières réponses justes) : pour dire ce qu'un trajet a apporté */
+  function sus(p) { return Object.keys(p.f).filter(function (k) { return objet(p.f[k]) && /11$/.test(String(p.f[k].h || '')); }).map(function (k) { return k.replace('x', ' × '); }); }
+
+  /* ---------- tableau de bord parents (parents.html) ----------
+     Au début = les premiers jours, jusqu'à 20 réponses ; en ce moment = les derniers jours, jusqu'à 20 réponses.
+     L'évolution n'est donnée que si les deux périodes ne se touchent pas : jamais de progrès supposé. */
+  function evolution(g) {
+    var js = objet(g) ? Object.keys(g).filter(function (j) { return objet(g[j]) && g[j].n > 0; }).sort() : [];
+    function cumul(l) { var c = { n: 0, o: 0, d: 0, jours: 0 }; for (var i = 0; i < l.length && c.n < 20; i++) { var x = g[l[i]]; c.n += +x.n || 0; c.o += +x.o || 0; c.d += +x.d || 0; c.jours++; } c.taux = c.n ? Math.round(100 * c.o / c.n) : 0; c.temps = c.o ? c.d / c.o / 10 : 0; return c; }
+    var a = cumul(js), z = cumul(js.slice().reverse());
+    return { n: z.n, taux: z.taux, temps: z.temps, avant: a.n >= 20 && z.n >= 20 && a.jours + z.jours <= js.length ? { taux: a.taux, temps: a.temps } : null };
+  }
+  function bilan(p) {
+    var ts = [], ns = [], jours = {};
+    for (var t = 1; t <= 10; t++) { var s = etatTable(p, t); s.t = t; ts.push(s); }
+    Object.keys(p.c).filter(function (k) { return objet(p.c[k]); }).sort(function (a, b) { return a.charAt(0) === b.charAt(0) ? a.slice(1) - b.slice(1) : a.charAt(0) === '+' ? -1 : 1; }).forEach(function (k) { var s = etatNiveau(p, k); s.k = k; s.nom = nomNiveau(k); ns.push(s); });
+    ['t', 'c'].forEach(function (g) { if (objet(p.s[g])) Object.keys(p.s[g]).forEach(function (j) { jours[j] = 1; }); });
+    /* à travailler : les tables à retravailler, sinon celles commencées et pas encore maîtrisées, les moins sues d'abord */
+    var tri = function (a, b) { return a.sus - b.sus || a.t - b.t; };
+    var rev = ts.filter(function (s) { return s.e === 'revoir'; }).sort(tri), mieux = ts.filter(function (s) { return s.e === 'mieux'; }).sort(tri), vus = {};
+    var rates = []; ts.forEach(function (s) { s.rates.forEach(function (r) { var k = r.split(' × ').sort().join(); if (!vus[k]) { vus[k] = 1; rates.push(r); } }); });
+    return { reussis: p.n, badges: Object.keys(p.b).length, jours: Object.keys(jours).length, tables: ts, niveaux: ns, maitrisees: nbTables(p), travailler: (rev.length ? rev : mieux).slice(0, 3).map(function (s) { return s.t; }).sort(function (a, b) { return a - b; }), rates: rates, suiviTables: evolution(p.s.t), suiviCalcul: evolution(p.s.c) };
+  }
+  /* id = enfant (celui qui joue par défaut) */
+  function lireEnfant(id) { var d; try { d = JSON.parse(localStorage.getItem(id === undefined || !window.TEP ? cle() : TEP.cle(CLE, id))); } catch (e) {} if (!objet(d)) d = {}; d.g = +d.g || 0; return partie(d); }
 
   function nomNiveau(k) { return (k.charAt(0) === '+' ? 'les additions' : 'les soustractions') + ' jusqu\'à ' + k.slice(1); }
 
@@ -166,7 +199,7 @@
       '<details class="wgp-p"><summary>Pour les parents</summary><p>' + (jeu === 'tables'
         ? 'Une table est « maîtrisée » après au moins 20 réponses, quand au moins 8 calculs sur 10 sont sus (justes les 2 dernières fois), avec 90 % de réussite et aucune erreur qui revient. 6 × 7 et 7 × 6 comptent pour les deux tables.'
         : 'Un niveau est « maîtrisé » quand au moins 18 des 20 dernières réponses sont justes.') +
-        ' La vitesse ne compte pas.</p><button type="button" class="wgp-r">Remettre la progression à zéro</button><p class="wgp-s">Les records et la liste des erreurs à réviser sont gardés.</p></details>';
+        ' La vitesse ne compte pas.</p><p><a href="parents.html" class="wgp-tb">📊 Tableau de bord parents (gratuit)</a></p><button type="button" class="wgp-r">Remettre la progression à zéro</button><p class="wgp-s">Les records et la liste des erreurs à réviser sont gardés.</p></details>';
     d.querySelector('.wgp-qui').textContent = (nom ? nom + ' : ' : '') + p.n + (p.n > 1 ? ' calculs réussis' : ' calcul réussi');
     function fermer() { if (d.close && d.open) d.close(); else d.remove(); }
     d.querySelector('.wgp-x').addEventListener('click', fermer);
@@ -199,9 +232,9 @@
     '.wgp-p{margin-top:16px;font-size:15px}.wgp-p summary{cursor:pointer;font-weight:800;padding:8px 0}.wgp-p p{margin:0 0 10px}.wgp .wgp-r{background:var(--key,#eef);border-radius:12px;padding:12px 14px;font-weight:800;margin-bottom:8px;text-align:left}.wgp .wgp-r.sur{background:#c4262e;color:#fff}' +
     '.wgp button:focus-visible,.wgp summary:focus-visible{outline:3px solid var(--violet,#6c4dff);outline-offset:2px}' +
     '.wgp-gagne{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;margin:12px 0 0;padding:10px 14px;border-radius:16px;background:#fff3c9;color:#1b2150;text-align:left}.wgp-gagne span{grid-row:1/3;font-size:34px;line-height:1.1}.wgp-gagne b{font:800 18px/1.2 var(--display,system-ui)}.wgp-gagne small{font-size:14px}' +
-    '.wgp-encours{margin:12px 0 0;text-align:center;font-size:15px;color:var(--muted,#565e92)}' +
+    '.wgp-tb{color:inherit;font-weight:800;display:inline-block;padding:10px 0}.wgp-encours{margin:12px 0 0;text-align:center;font-size:15px;color:var(--muted,#565e92)}' +
     '@media (prefers-reduced-motion:no-preference){.wgp-gagne span{animation:wgpop .5s .3s both}@keyframes wgpop{0%{transform:scale(.3)}60%{transform:scale(1.25)}100%{transform:scale(1)}}}';
   document.head.appendChild(css);
 
-  window.WGProg = { sait: function (a, b) { return sait(partie(lireTout()), a, b); }, table: table, calcul: calcul, mission: function (ctx) { return mission(partie(lireTout()), ctx || {}); }, corrigee: corrigee, fin: fin, resume: resume, ouvrir: ouvrir, etatTable: function (t) { return etatTable(partie(lireTout()), t); }, etatNiveau: function (k) { return etatNiveau(partie(lireTout()), k); } };
+  window.WGProg = { ETATS: ETATS, sus: function () { return sus(partie(lireTout())); }, bilan: function (id) { return bilan(lireEnfant(id)); }, bilanDe: function (g) { return bilan(partie({ g: 0, g0: g })); }, sait: function (a, b) { return sait(partie(lireTout()), a, b); }, table: table, calcul: calcul, mission: function (ctx) { return mission(partie(lireTout()), ctx || {}); }, corrigee: corrigee, fin: fin, resume: resume, ouvrir: ouvrir, etatTable: function (t) { return etatTable(partie(lireTout()), t); }, etatNiveau: function (k) { return etatNiveau(partie(lireTout()), k); } };
 })();

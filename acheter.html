@@ -109,7 +109,7 @@ var AUTO_URL = 'https://script.google.com/macros/s/AKfycbzhXyh__fb8u1AZ0g0B1362X
   var $ = function (id) { return document.getElementById(id); };
   $('price').textContent = PRICE_LABEL;
   /* D'où vient l'acheteur : ?src=tables / calcul (encadré de fin des parties gratuites), sinon accueil ou autre. */
-  var src = (location.search.match(/[?&]src=(tables|calcul)(?:&|$)/) || [])[1] || 'autre';
+  var src = (location.search.match(/[?&]src=(tables|calcul|parents)(?:&|$)/) || [])[1] || 'autre';
   window.addEventListener('load', function () { if (window.track) track('acheter-depuis-' + src); });
   $('deja').addEventListener('click', function () { if (window.track) track('acheter-deja-code'); });
   var busy = false;
