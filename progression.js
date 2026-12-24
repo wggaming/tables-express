@@ -16,7 +16,8 @@
      à retravailler : 5 réponses ou plus, et moins de 70 % de réussite ou au moins 2 calculs ratés 2 fois
      en progression : 5 réponses ou plus, le reste ; à découvrir : moins de 5 réponses
    MAÎTRISE D'UN NIVEAU de Calcul Express, sur les 20 dernières réponses : maîtrisé à 90 % (20 réponses au moins), à retravailler sous 70 %.
-   Les modes Comparer et « Réviser mes erreurs » de Calcul Express ne comptent pas dans la maîtrise. Le temps de réponse ne compte pas (il est seulement montré aux parents).
+   « Diviser » et « Nombre caché » de Tables Express font travailler les mêmes calculs que les tables : ils comptent dans leur maîtrise.
+   Les modes Comparer, « Nombre caché » et « Réviser mes erreurs » de Calcul Express ne comptent pas dans la maîtrise. Le temps de réponse ne compte pas (il est seulement montré aux parents).
 
    MISSION (24/12, idée de Matthieu) : un seul objectif concret à la fois, écrit sous le bouton Jouer. Trois sortes, à tour de rôle : réussir 10 calculs,
      5 bonnes réponses de suite, maîtriser une table (ou un niveau) parmi celles choisies. Les nombres montent à chaque tour. Une mission ratée reste, sans pénalité.
@@ -162,6 +163,20 @@
     if (el) el.innerHTML = mi + gagnes.map(function (b) { return '<p class="wgp-gagne"><span aria-hidden="true">' + b.i + '</span><b>Nouveau badge : ' + b.t + '</b><small>' + b.d + '</small></p>'; }).join('');
     return gagnes;
   }
+  /* ---------- réglage de départ selon la classe (24/12, choix de Matthieu) ----------
+     La classe vient de « Tous nos jeux » (cookie wg_classe). Rend le réglage conseillé, ou null s'il ne faut rien toucher : on ne change jamais
+     un réglage choisi par l'enfant. « Rien choisi » = rien d'enregistré, ou le réglage d'usine sans un seul calcul réussi, ou le conseil d'une classe précédente laissé tel quel. */
+  function selonClasse(k, conseils, usine) {
+    try {
+      var m = document.cookie.match(/(?:^|; )wg_classe=([^;]*)/), c = m ? m[1].toUpperCase() : '';
+      if (!Object.prototype.hasOwnProperty.call(conseils, c)) return null;
+      var actuel = localStorage.getItem(k), avant = localStorage.getItem(k + '-classe');
+      var libre = actuel === null || (avant ? actuel === JSON.stringify(conseils[avant]) : actuel === JSON.stringify(usine) && !partie(lireTout()).n);
+      if (!libre) return null;
+      localStorage.setItem(k + '-classe', c);
+      return JSON.parse(JSON.stringify(conseils[c]));
+    } catch (e) { return null; }
+  }
   function resume() { var p = partie(lireTout()); return { reussis: p.n, badges: Object.keys(p.b).length }; }
 
   /* ---------- l'écran « Ma progression » ---------- */
@@ -236,5 +251,5 @@
     '@media (prefers-reduced-motion:no-preference){.wgp-gagne span{animation:wgpop .5s .3s both}@keyframes wgpop{0%{transform:scale(.3)}60%{transform:scale(1.25)}100%{transform:scale(1)}}}';
   document.head.appendChild(css);
 
-  window.WGProg = { ETATS: ETATS, sus: function () { return sus(partie(lireTout())); }, bilan: function (id) { return bilan(lireEnfant(id)); }, bilanDe: function (g) { return bilan(partie({ g: 0, g0: g })); }, sait: function (a, b) { return sait(partie(lireTout()), a, b); }, table: table, calcul: calcul, mission: function (ctx) { return mission(partie(lireTout()), ctx || {}); }, corrigee: corrigee, fin: fin, resume: resume, ouvrir: ouvrir, etatTable: function (t) { return etatTable(partie(lireTout()), t); }, etatNiveau: function (k) { return etatNiveau(partie(lireTout()), k); } };
+  window.WGProg = { selonClasse: selonClasse, ETATS: ETATS, sus: function () { return sus(partie(lireTout())); }, bilan: function (id) { return bilan(lireEnfant(id)); }, bilanDe: function (g) { return bilan(partie({ g: 0, g0: g })); }, sait: function (a, b) { return sait(partie(lireTout()), a, b); }, table: table, calcul: calcul, mission: function (ctx) { return mission(partie(lireTout()), ctx || {}); }, corrigee: corrigee, fin: fin, resume: resume, ouvrir: ouvrir, etatTable: function (t) { return etatTable(partie(lireTout()), t); }, etatNiveau: function (k) { return etatNiveau(partie(lireTout()), k); } };
 })();

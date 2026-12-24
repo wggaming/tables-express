@@ -121,6 +121,7 @@ button:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
 .cta:disabled { opacity: .45; }
 .seg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .seg button { background: var(--key); border-radius: 14px; padding: 12px 4px; font-family: var(--display); font-weight: 800; font-size: 18px; line-height: 1.15; box-shadow: 0 3px 0 var(--line); }
+#ops button:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .seg button[aria-pressed="true"] { background: var(--violet); color: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
 .hint { margin: 10px 0 16px; color: var(--muted); font-size: 15px; min-height: 22px; }
 .home { display: inline-block; color: var(--muted); font-weight: 800; font-size: 15px; text-decoration: none; padding: 6px 0 10px; }
@@ -171,6 +172,8 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 .clock { font-family: var(--display); font-weight: 800; font-size: 44px; line-height: 1; min-width: 3ch; text-align: center; font-variant-numeric: tabular-nums; position: relative; }
 .clock.low { color: var(--coral); animation: pulse .5s infinite alternate; }
 .clock.train { font-size: 30px; }
+.q.cache { font-size: clamp(36px, 11vw, 60px); white-space: nowrap; }
+.q .trou { display: inline-block; min-width: 1.2em; border-radius: 12px; background: var(--key); border: 3px dashed var(--coral); color: var(--coral); line-height: 1.1; }
 .seg.deux { grid-template-columns: 1fr 1fr; margin-bottom: 6px; }
 .tempo-aide { margin: 0 0 16px; font-size: 14px; color: var(--muted); text-align: center; }
 @keyframes pulse { to { transform: scale(1.15); } }
@@ -297,6 +300,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
         <li>Réponds en moins de 4 secondes pour des <b>points bonus</b>, et enchaîne pour le <b>combo</b>.</li>
         <li>Mode <b>Sans chrono</b> : 20 calculs pour s'entraîner à son rythme, sans compte à rebours ni record.</li>
         <li>Un calcul raté revient quelques questions plus tard.</li>
+        <li>Mode <b>Nombre caché</b> : trouve le nombre qui manque, comme 7 + ? = 10.</li>
         <li>Mode <b>Comparer</b> : choisis &lt; (plus petit que), = (égal) ou &gt; (plus grand que).</li>
       </ul>
     </details>
@@ -351,7 +355,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 
 <script src="codes.js?v=20261222"></script>
 <script src="profils.js?v=20261226"></script>
-<script src="progression.js?v=20261227"></script>
+<script src="progression.js?v=20261228"></script>
 <script src="trajet.js?v=20261225"></script>
 <script src="achat-retour.js?v=20261224"></script>
 <script src="serie.js?v=20261205"></script>
@@ -374,12 +378,16 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   function load(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
-  var maxN = clamp(load('ca-max', 20), 10, 100, 20);
+  // 24/12 : première visite avec une classe déjà choisie sur « Tous nos jeux » → niveau de départ de la classe (progression.js, selonClasse)
+  var conseil = /[?&]max=/.test(location.search) ? null : WGProg.selonClasse('ca-max', { CP: 20, CE1: 50, CE2: 100, CM1: 100, CM2: 100, '6E': 100 }, 20);
+  var maxN = clamp(conseil || load('ca-max', 20), 10, 100, 20);
   (function () { var m = location.search.match(/[?&]max=(100|[1-9]0)(?:&|$)/); if (m) maxN = +m[1]; })(); // additions.html?max=50 (liens des fiches calcul mental)
   var mode = load('ca-mode', 'both');
-  if (['add', 'sub', 'both', 'cmp'].indexOf(mode) < 0) mode = 'both';
+  // 'trou' = nombre caché : 7 + ? = 10, 35 + ? = 52, 52 − ? = 35
+  if (['add', 'sub', 'both', 'trou', 'cmp'].indexOf(mode) < 0) mode = 'both';
   // additions.html?mode=comparer ouvre directement le mode Comparer
   if (/[?&]mode=comparer(?:&|$)/.test(location.search)) mode = 'cmp';
+  if (/[?&]mode=cache(?:&|$)/.test(location.search)) mode = 'trou'; // et ?mode=cache le mode Nombre caché
   function montrerRecord() { $('best').textContent = best; $('best').parentNode.hidden = !best; } // pas de « 0 » tant qu'il n'y a pas de record
   function bestKey() { return TEP.cle('ca-best-' + mode + '-' + maxN + '-' + START_TIME + '-' + GOOD + '-' + BAD); }
   var best = load(bestKey(), 0);
@@ -408,7 +416,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     save(TEP.cle('ca-err'), errBank);
   }
   function errPick(onlyErr) {
-    var ks = Object.keys(errBank).filter(function (k) { var e = errBank[k]; return onlyErr || (mode === 'both' || (mode === 'add') === (e.q.op === '+')); });
+    var ks = Object.keys(errBank).filter(function (k) { var e = errBank[k]; return onlyErr || (mode === 'both' || mode === 'trou' || (mode === 'add') === (e.q.op === '+')); });
     ks = ks.filter(function (k) { var e = errBank[k]; return errKey(e.q) !== G.lastErr || ks.length === 1; });
     if (!ks.length || (!onlyErr && Math.random() > .25)) return null;
     var e = errBank[ks[Math.floor(Math.random() * ks.length)]];
@@ -473,7 +481,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
       chips.appendChild(b);
     })(n);
   }
-  [['add', 'Additions +'], ['sub', 'Soustractions −'], ['both', 'Les deux'], ['cmp', 'Comparer < = >']].forEach(function (m) {
+  [['add', 'Additions +'], ['sub', 'Soustractions −'], ['both', 'Les deux'], ['trou', 'Nombre caché'], ['cmp', 'Comparer < = >']].forEach(function (m) {
     var b = document.createElement('button');
     b.type = 'button'; b.textContent = m[1]; b.dataset.mode = m[0];
     b.onclick = function () { mode = m[0]; refreshChips(); sfx.tick(); };
@@ -485,6 +493,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     Array.prototype.forEach.call(ops.children, function (b) { b.setAttribute('aria-pressed', b.dataset.mode === mode); });
     var what = mode === 'add' ? 'Additions dont la somme ne dépasse pas ' + maxN
       : mode === 'sub' ? 'Soustractions dont le premier nombre ne dépasse pas ' + maxN
+      : mode === 'trou' ? 'Trouve le nombre qui manque, jusqu\'à ' + maxN + ' : 7 + ? = 10'
       : mode === 'cmp' ? 'Compare deux nombres jusqu\'à ' + maxN + ' : plus petit, égal ou plus grand ?'
       : 'Additions (somme jusqu\'à ' + maxN + ') et soustractions (jusqu\'à ' + maxN + ')';
     $('hint').textContent = what + (mode === 'cmp' ? '' : '.');
@@ -496,10 +505,10 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   montrerRecord();
   // « Partie rapide » : le bouton Jouer est en haut et rappelle les derniers réglages
   function recap() {
-    $('recap').textContent = { add: 'Additions', sub: 'Soustractions', both: 'Additions et soustractions', cmp: 'Comparer' }[mode] + ' jusqu\'à ' + maxN + ' · ' + (load('ca-train', false) === true ? 'sans chrono' : 'avec chrono');
+    $('recap').textContent = { add: 'Additions', sub: 'Soustractions', both: 'Additions et soustractions', trou: 'Nombre caché', cmp: 'Comparer' }[mode] + ' jusqu\'à ' + maxN + ' · ' + (load('ca-train', false) === true ? 'sans chrono' : 'avec chrono');
     $('mission').textContent = '🎯 Mission : ' + WGProg.mission(ctxMission()).t.replace(/^./, function (c) { return c.toLowerCase(); });
   }
-  function ctxMission() { return mode === 'cmp' ? {} : { niveaux: (mode === 'sub' ? [] : ['+' + maxN]).concat(mode === 'add' ? [] : ['-' + maxN]) }; }
+  function ctxMission() { return mode === 'cmp' || mode === 'trou' ? {} : { niveaux: (mode === 'sub' ? [] : ['+' + maxN]).concat(mode === 'add' ? [] : ['-' + maxN]) }; }
   $('progBtn').onclick = function () { WGProg.ouvrir('calcul', function (c) { mode = c.op; maxN = c.max; refreshChips(); window.scrollTo(0, 0); }); };
 
   // réglages : temps de départ, bonus et pénalité
@@ -586,27 +595,54 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   var G = null;
   var timer = null;
 
+  function hasard(n) { return Math.floor(Math.random() * n); }
+  /* 24/12 : tirage dosé d'après le programme de calcul mental. Jusqu'à 20 : au hasard, comme avant. Au-delà : tables d'addition,
+     ± 9, 19 et 29 (+ 10 puis − 1), dizaines entières, petit nombre à un chiffre, et un peu de hasard. Les 63 − 48 (calcul posé) deviennent rares. */
+  function tirage(op, lim) {
+    var r = Math.random(), a, b, n;
+    if (lim > 20) {
+      if (r < .25) { a = 1 + hasard(10); b = 1 + hasard(10); return op === '+' ? { a: a, b: b } : { a: a + b, b: b }; }
+      if (r < .5) { n = [9, 19, 29].filter(function (x) { return x + 5 <= lim; }); n = n[hasard(n.length)]; return op === '+' ? { a: 2 + hasard(lim - n - 1), b: n } : { a: n + 1 + hasard(lim - n), b: n }; }
+      if (r < .7) { b = 10 * (1 + hasard(Math.floor((lim - 1) / 10))); a = 1 + hasard(lim - b); return { a: op === '+' ? a : a + b, b: b }; }
+      if (r < (op === '+' ? .85 : .95)) { b = 2 + hasard(8); a = 11 + hasard(lim - (op === '+' ? b : 0) - 10); return { a: a, b: b }; }
+    }
+    if (op === '+') { var sum = 2 + hasard(lim - 1); a = 1 + hasard(sum - 1); return { a: a, b: sum - a }; }
+    a = 2 + hasard(lim - 1); return { a: a, b: 1 + hasard(a - 1) };
+  }
+  /* Nombre caché : une fois sur trois un complément à la dizaine (7 + ? = 10, 34 + ? = 40) ou à 100 ; sinon une addition ou une soustraction du niveau.
+     h = le nombre caché : 0 le premier, 1 le second (toujours le second dans une soustraction). */
+  function tirageCache(lim) {
+    var q;
+    if (Math.random() < 1 / 3) {
+      if (lim >= 100 && Math.random() < .5) { q = { b: 1 + hasard(60) }; q.a = 100 - q.b; }
+      else { q = { b: 1 + hasard(9) }; q.a = 10 * (1 + hasard(Math.floor(lim / 10))) - q.b; }
+      q.op = '+'; q.h = Math.random() < .7 ? 1 : 0;
+      if (q.h === 0) { var t = q.a; q.a = q.b; q.b = t; }
+      return q;
+    }
+    var op = Math.random() < .65 ? '+' : '−'; q = tirage(op, lim); q.op = op; return q;
+  }
   function pickQuestion() {
     // une erreur revient après 3 à 5 questions
     if (G.retry.length && G.asked >= G.retry[0].at) {
       var r = G.retry.shift();
-      return { a: r.a, b: r.b, op: r.op };
+      return { a: r.a, b: r.b, op: r.op, h: r.h };
     }
     var ep = errPick(G.onlyErr);
     if (ep) { G.lastErr = errKey(ep); return ep; }
-    var op, a, b, key, tries = 0;
+    var op, q, key, tries = 0;
     // 24/12 : les 3 premiers calculs restent dans la première moitié du niveau, pour bien démarrer
     var lim = G.asked < 3 && maxN > 10 ? maxN / 2 : maxN;
     do {
-      op = mode === 'both' ? (Math.random() < .5 ? '+' : '−') : mode === 'add' ? '+' : '−';
-      if (op === '+') { var sum = 2 + Math.floor(Math.random() * (lim - 1)); a = 1 + Math.floor(Math.random() * (sum - 1)); b = sum - a; }
-      else { a = 2 + Math.floor(Math.random() * (lim - 1)); b = 1 + Math.floor(Math.random() * (a - 1)); }
-      key = a + op + b;
+      if (mode === 'trou') q = tirageCache(lim);
+      else { op = mode === 'both' ? (Math.random() < .5 ? '+' : '−') : mode === 'add' ? '+' : '−'; q = tirage(op, lim); q.op = op; }
+      key = errKey(q);
       tries++;
     } while (key === G.lastKey && tries < 12);
-    return { a: a, b: b, op: op };
+    return q;
   }
   function answer(q) { return q.op === '+' ? q.a + q.b : q.a - q.b; }
+  function attendu(q) { return mode === 'trou' ? (q.h === 0 ? q.a : q.b) : answer(q); }
 
   // ---------- mode Comparer ----------
   // côté = { a, b } (addition a + b) ou { n } (nombre seul) ; le niveau « jusqu'à N » borne les totaux
@@ -672,6 +708,12 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     var q = pickQuestion();
     G.cur = q; G.lastKey = q.a + q.op + q.b;
     G.typed = ''; G.locked = false; G.qStart = performance.now();
+    if (mode === 'trou') {
+      if (q.h === undefined) q.h = q.op === '−' ? 1 : hasard(2);
+      var cache = '<span class="trou">?</span>';
+      $('q').className = 'q big cache';
+      $('q').innerHTML = (q.h === 0 ? cache : q.a) + ' <span class="x">' + q.op + '</span> ' + (q.h === 1 ? cache : q.b) + ' = ' + answer(q);
+    } else
     $('q').innerHTML = q.a + ' <span class="x">' + q.op + '</span> ' + q.b;
     $('ans').className = 'ans'; $('ans').textContent = '';
   }
@@ -682,7 +724,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     else if (k === 'OK') { if (G.typed) return check(); return; }
     else if (G.typed.length < 3) { G.typed += k; if (G.typed === '0' && k === '0') {} }
     $('ans').textContent = G.typed;
-    var good = String(answer(G.cur));
+    var good = String(attendu(G.cur));
     if (G.typed === good || G.typed.length >= good.length) check();
   }
 
@@ -694,19 +736,19 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   }
 
   function check() {
-    var q = G.cur, good = answer(q);
+    var q = G.cur, good = attendu(q), res = answer(q), niveau = mode !== 'trou' && !G.onlyErr && Math.max(q.a, res) <= maxN;
     var secs = (performance.now() - G.qStart) / 1000;
     G.asked++;
     G.locked = true;
     errNote(q, parseInt(G.typed, 10) === good);
     if (parseInt(G.typed, 10) === good) {
       $('ans').className = 'ans ok';
-      WGProg.calcul(q, true, maxN, !G.onlyErr && Math.max(q.a, good) <= maxN, secs); win(secs);
+      WGProg.calcul(q, true, maxN, niveau, secs); win(secs);
       setTimeout(function () { if (!G.over) nextQuestion(); }, 220);
     } else {
-      WGProg.calcul(q, false, maxN, !G.onlyErr && Math.max(q.a, good) <= maxN); lose('Presque ! ' + q.a + ' ' + q.op + ' ' + q.b + ' = ' + good);
-      G.missed[q.a + q.op + q.b] = { line: q.a + ' ' + q.op + ' ' + q.b + ' = <em>' + good + '</em>' };
-      G.retry.push({ a: q.a, b: q.b, op: q.op, at: G.asked + 3 + Math.floor(Math.random() * 3) });
+      WGProg.calcul(q, false, maxN, niveau); lose('Presque ! ' + q.a + ' ' + q.op + ' ' + q.b + ' = ' + res);
+      G.missed[q.a + q.op + q.b] = { line: mode === 'trou' ? (q.h === 0 ? '<em>' + q.a + '</em>' : q.a) + ' ' + q.op + ' ' + (q.h === 1 ? '<em>' + q.b + '</em>' : q.b) + ' = ' + res : q.a + ' ' + q.op + ' ' + q.b + ' = <em>' + good + '</em>' };
+      G.retry.push({ a: q.a, b: q.b, op: q.op, h: q.h, at: G.asked + 3 + Math.floor(Math.random() * 3) });
       $('ans').className = 'ans ko';
       $('ans').textContent = good;
       setTimeout(function () { if (!G.over) nextQuestion(); }, G.train ? 2200 : 1000); // sans chrono : le temps de lire la bonne réponse
@@ -792,8 +834,8 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     if (!unlocked && plays >= FREE_PLAYS) { show('menu'); refreshAccess(); $('lock').scrollIntoView({ block: 'start' }); if (window.track) track('fin-vers-blocage-calcul'); return; }
     if (!unlocked) { plays++; save('ca-plays', plays); }
     if (trajet) track('trajet-' + trajet + '-calcul' + (unlocked ? '-payant' : '-gratuit'));
-    track('partie-' + (mode === 'cmp' ? 'comparer' : 'calcul') + (unlocked ? '-payant' : '-gratuit'));
-    var modeAvant = mode, etapes = mode === 'add' || mode === 'sub' ? [mode] : ['add', 'sub', 'both'];
+    track('partie-' + (mode === 'cmp' ? 'comparer' : mode === 'trou' ? 'calcul-cache' : 'calcul') + (unlocked ? '-payant' : '-gratuit'));
+    var modeAvant = mode, etapes = mode === 'add' || mode === 'sub' || mode === 'trou' ? [mode] : ['add', 'sub', 'both'];
     if (trajet) mode = etapes[0];
     buildPad();
     var but = onlyErr || trajet ? null : WGProg.mission(ctxMission());
@@ -917,8 +959,9 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 <details class="parents" style="max-width:640px;margin:24px auto 0;padding:0 16px;font-size:15px;line-height:1.55;opacity:.85">
   <summary style="cursor:pointer;font-weight:700;text-align:center">Pour les parents : comment marche Calcul Express ?</summary>
   <p style="margin:10px 0 0">Calcul Express fait réviser les additions et les soustractions en calcul mental, jusqu'à 10, 20, 30… ou 100. L'enfant choisit le type de calcul et le niveau, puis répond avant la fin du chrono : une bonne réponse redonne du temps, une erreur en retire.</p>
+  <p style="margin:10px 0 0">Le mode Nombre caché fait chercher le nombre qui manque : 7 + ? = 10, 35 + ? = 52 ou 52 − ? = 35. L'enfant travaille les compléments à 10, à la dizaine et à 100, et comprend que l'addition et la soustraction vont ensemble.</p>
   <p style="margin:10px 0 0">Le mode Comparer fait choisir entre &lt; (plus petit que), = (égal à) et &gt; (plus grand que), par exemple 14 ? 9 ou 12 ? 21 : l'enfant compare deux nombres, jusqu'au maximum choisi, comme au CP.</p>
-  <p style="margin:10px 0 0">À la fin de la partie, la liste des calculs ratés s'affiche avec leur résultat. Du CP (jusqu'à 10 ou 20) au CM2 (jusqu'à 100), chacun révise à son niveau ce qui a été vu en classe.</p>
+  <p style="margin:10px 0 0">À la fin de la partie, la liste des calculs ratés s'affiche avec leur résultat. Le jeu suit surtout le calcul mental du CP (jusqu'à 10, 20, puis 100) et du CE1. Du CE2 au CM2, il entretient les bases ; les plus grands nombres et les nombres à virgule se travaillent dans nos <a href="https://maths.wagramconseil.fr/" style="color:inherit">jeux de maths</a>.</p>
   <p style="margin:10px 0 0">3 parties gratuites, sans compte ni publicité. Les scores restent sur l'appareil.</p>
   <p style="margin:10px 0 0">Astuces et exercices corrigés : <a href="calcul-mental-ce1.html" style="color:inherit">calcul mental CE1</a> · <a href="calcul-mental-ce2.html" style="color:inherit">calcul mental CE2</a></p>
   <p style="margin:10px 0 0"><a href="index.html" style="color:inherit">Les deux jeux et les questions des parents</a></p>
