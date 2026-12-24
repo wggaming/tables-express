@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tableau de bord parents : les progrès en calcul de votre enfant</title>
-<meta name="description" content="Gratuit et sans compte : les tables de multiplication maîtrisées par votre enfant, son taux de réussite, son temps de réponse et les calculs à retravailler.">
+<title>Tableau de bord parents : les progrès de votre enfant dans tous nos jeux</title>
+<meta name="description" content="Gratuit et sans compte : tables, maths, français, anglais, sciences, géographie, histoire et dictée. Ce que votre enfant réussit et ce qu'il faut reprendre, du CP au CM2.">
 <link rel="canonical" href="https://jeux.wagramconseil.fr/parents.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/app.webmanifest">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Tableau de bord parents : les progrès en calcul de votre enfant">
-<meta property="og:description" content="Tables maîtrisées, taux de réussite, temps de réponse et calculs à retravailler. Gratuit et sans compte.">
+<meta property="og:title" content="Tableau de bord parents : les progrès de votre enfant dans tous nos jeux">
+<meta property="og:description" content="Tables, maths, français, anglais, sciences, géographie, histoire et dictée : ce qui est réussi, ce qu'il faut reprendre. Gratuit et sans compte.">
 <meta property="og:url" content="https://jeux.wagramconseil.fr/parents.html">
 <meta property="og:image" content="https://jeux.wagramconseil.fr/og.png">
 <script src="/sauvegarde.js" defer></script>
@@ -17,7 +17,7 @@
 :root { --bg: #e9efff; --card: #fff; --ink: #1b2150; --muted: #565e92; --violet: #6c4dff; --cta: #e0393f; --sun: #ffc83d; --mint: #12b886; --line: #d5dcf5; --key: #f3f5ff; --display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif; --body: "Nunito", system-ui, sans-serif; }
 @media (prefers-color-scheme: dark) { :root { --bg: #12153a; --card: #1d2252; --ink: #f1f3ff; --muted: #a2a9dc; --violet: #8f78ff; --cta: #d33b44; --sun: #ffd25e; --mint: #3fd5a6; --line: #333a7a; --key: #272e68; color-scheme: dark; } }
 * { box-sizing: border-box; }
-[hidden] { display: none !important; }
+[hidden] { display: none !important; } #semaine:empty, #matieres:empty, #bord:empty { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 600 17px/1.5 var(--body); padding: 16px max(16px, env(safe-area-inset-left, 0px)) 48px; }
 main { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
 h1, h2 { font-family: var(--display); font-weight: 800; line-height: 1.1; margin: 0; text-wrap: balance; }
@@ -40,6 +40,11 @@ p { margin: 0; } a { color: inherit; } .petit { font-size: 15px; color: var(--mu
 .niveaux { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; } .niveaux li { background: var(--key); border-radius: 14px; padding: 10px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; } .niveaux span { color: var(--muted); }
 .btn { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; background: var(--cta); color: #fff; font: 800 21px/1.2 var(--display); padding: 10px 16px; min-height: 54px; border-radius: 18px; box-shadow: 0 5px 0 rgba(0,0,0,.22); margin-top: 14px; }
 .btn.doux { background: var(--key); color: var(--ink); box-shadow: 0 4px 0 var(--line); }
+.semaine { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; list-style: none; margin: 0 0 10px; padding: 0; text-align: center; font-size: 14px; color: var(--muted); }
+.semaine b { display: grid; place-items: center; width: 100%; max-width: 44px; aspect-ratio: 1; margin: 0 auto 2px; border-radius: 50%; background: var(--key); font-size: 18px; } .semaine .oui b { background: #0b7a57; color: #fff; }
+.matiere { padding: 14px 0; border-top: 2px solid var(--line); } .matiere:first-of-type { border: 0; padding-top: 0; } .matiere:last-child { padding-bottom: 0; }
+h3 { font: 800 20px/1.2 var(--display); margin: 0 0 6px; } .jauge { height: 10px; border-radius: 9px; background: var(--key); overflow: hidden; margin: 4px 0 8px; } .jauge i { display: block; height: 100%; background: var(--mint); border-radius: 9px; }
+.liens { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .liens a { background: var(--key); border-radius: 999px; min-height: 44px; padding: 9px 16px; text-decoration: none; font-weight: 800; font-size: 16px; line-height: 26px; }
 .exemple { background: var(--sun); color: #1b2150; border-radius: 14px; padding: 10px 14px; font-weight: 800; }
 summary { cursor: pointer; font-weight: 800; min-height: 44px; padding: 10px 0; } details p { margin: 0 0 10px; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
@@ -49,30 +54,40 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   <div>
     <a class="home" href="index.html">← Accueil</a>
     <h1 id="titre">Les progrès de votre enfant</h1>
-    <p class="petit">Tableau de bord gratuit, sans compte. Il se remplit tout seul quand votre enfant joue.</p>
+    <p class="petit">Tous nos jeux sur une page. Gratuit, sans compte&nbsp;: elle se remplit quand votre enfant joue.</p>
   </div>
   <div class="enfants" id="enfants" role="group" aria-label="Choisir l'enfant" hidden></div>
   <section class="card" id="vide" hidden>
     <h2 id="videTitre">Rien à montrer pour l'instant</h2>
-    <p>Aucune partie n'est encore enregistrée sur cet appareil. Une partie de tables suffit pour voir les premiers résultats.</p>
+    <p>Aucune partie n'est encore enregistrée sur cet appareil. Une seule partie suffit pour voir les premiers résultats.</p>
     <a class="btn" href="jeu.html" onclick="track('parents-jouer')">Jouer gratuitement</a>
   </section>
   <p class="exemple" id="exemple" hidden>Exemple : voici ce que vous verrez après quelques jours de jeu. Ces chiffres sont inventés.</p>
+  <p class="petit" id="attente" role="status" hidden>Je rassemble les résultats…</p>
+  <div id="semaine"></div>
+  <div id="matieres"></div>
   <div id="bord" style="display:grid;gap:16px"></div>
   <section class="card" id="offre" hidden>
     <h2>Pour aller plus loin</h2>
-    <p>Les tables de 2, 5 et 10 restent gratuites, sans limite. Toutes les autres tables, les additions et les soustractions se débloquent une seule fois, pour 4,99&nbsp;€, sans abonnement.</p>
-    <a class="btn doux" href="acheter.html?src=parents" onclick="track('clic-debloquer-parents')">Débloquer les 2 jeux</a>
+    <div id="offrePass" hidden>
+      <p>Le Pass famille ouvre tous les jeux, dans toutes les matières, du CP au CM2. On paie une fois, c'est à vie&nbsp;: <span id="prixPass">19,99&nbsp;€</span>.</p>
+      <a class="btn doux" href="https://geographie.wagramconseil.fr/france.html?offre=pass" onclick="track('parents-pass')">Voir le Pass famille</a>
+    </div>
+    <div id="offreTables" hidden>
+      <p style="margin-top:16px">Pour les tables et le calcul seulement&nbsp;: les tables de 2, 5 et 10 restent gratuites, sans limite. Toutes les autres, les additions et les soustractions se débloquent une seule fois, pour 4,99&nbsp;€, sans abonnement.</p>
+      <a class="btn doux" href="acheter.html?src=parents" onclick="track('clic-debloquer-parents')">Débloquer les 2 jeux</a>
+    </div>
   </section>
   <details class="card">
     <summary>Comment ces chiffres sont-ils calculés ?</summary>
+    <p><b>Jeu réussi :</b> au moins une étoile. Trois étoiles : au moins 90 % de réussite, ou une dictée sans faute. Les jeux à reprendre sont ceux qui n'ont pas encore leurs trois étoiles.</p>
     <p><b>Table maîtrisée :</b> au moins 20 réponses, 8 calculs sus sur 10, 90 % de réussite et aucune erreur qui revient. Un calcul est su quand les deux dernières réponses sont justes.</p>
-    <p><b>Réussite et temps de réponse :</b> la moyenne des derniers jours de jeu. L'évolution compare les premiers jours aux derniers, avec au moins 20 réponses de chaque côté. Ce suivi a commencé le 24 décembre 2026 : les parties plus anciennes n'y sont pas.</p>
-    <p><b>Les données :</b> ces chiffres sont lus dans ce navigateur. Si le prénom de l'enfant est écrit dans « Qui joue ? », sa progression est aussi sauvegardée en ligne pour être retrouvée sur un autre appareil.</p>
+    <p><b>Réussite et temps de réponse :</b> la moyenne des derniers jours de jeu. L'évolution compare les premiers jours aux derniers, avec au moins 20 réponses de chaque côté. Le suivi jour par jour a commencé le 24 décembre 2026 : les jours plus anciens n'y sont pas.</p>
+    <p><b>Les données :</b> ces chiffres sont lus dans ce navigateur. Si le prénom de l'enfant est écrit dans « Qui joue ? », sa progression est aussi sauvegardée en ligne pour être retrouvée sur un autre appareil. Il faut alors ouvrir chaque jeu une fois ici, avec le même compte, pour que ses résultats arrivent sur cette page.</p>
   </details>
 </main>
 <script src="profils.js?v=20261226"></script>
-<script src="progression.js?v=20261226"></script>
+<script src="progression.js?v=20261227"></script>
 <script>
 (function () {
   'use strict';
@@ -92,14 +107,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
       '<p class="petit" style="margin-top:10px">' + (a ? 'À gauche, les premiers jours. À droite, les derniers.' : 'L\'évolution s\'affichera quand votre enfant aura joué sur plusieurs jours.') + '</p></section>';
   }
   function dessiner(b, ex) {
-    var h = '<section class="card"><h2>En bref</h2><div class="chiffres bref">' + chiffre(b.maitrisees + ' <i>sur 10</i>', '✅ ' + pl(b.maitrisees, 'table maîtrisée', 'tables maîtrisées')) +
+    var h = '<section class="card"><h2>✖️ Tables de multiplication</h2><div class="chiffres bref">' + chiffre(b.maitrisees + ' <i>sur 10</i>', '✅ ' + pl(b.maitrisees, 'table maîtrisée', 'tables maîtrisées')) +
       chiffre(b.reussis, '🎯 ' + pl(b.reussis, 'calcul réussi', 'calculs réussis')) + (b.jours ? chiffre(b.jours, '📅 ' + pl(b.jours, 'jour de jeu', 'jours de jeu')) : '') + '</div></section>';
     if (b.tables.some(function (t) { return t.n; })) {
-      h += '<section class="card"><h2>À travailler</h2>' + (b.travailler.length
+      h += '<section class="card"><h2>Tables à travailler</h2>' + (b.travailler.length
         ? '<p>' + (b.travailler.length > 1 ? 'Les tables de ' : 'La table de ') + liste(b.travailler) + '.' + (b.rates.length ? ' ' + pl(b.rates.length, 'Un calcul résiste', 'Des calculs résistent') + ' : ' + liste(b.rates.slice(0, 5).map(function (r) { return r.replace(/ /g, '\u00a0'); })) + '.' : '') + '</p>' + (ex || id !== TEP.actif().id ? '' : '<a class="btn" href="jeu.html?table=' + b.travailler[0] + '" onclick="track(\'parents-reviser\')">Réviser la table de ' + b.travailler[0] + '</a>')
         : '<p>' + (b.maitrisees === 10 ? 'Bravo, toutes les tables sont maîtrisées. Une partie de temps en temps suffit pour les garder.' : 'Rien ne bloque. La suite : découvrir une nouvelle table.') + '</p>') + '</section>';
       h += '<section class="card"><h2>Table par table</h2><ul class="tables">' + b.tables.map(function (t) { return '<li class="' + t.e + '"><b>' + t.t + '</b><small>' + MOT[t.e] + '</small></li>'; }).join('') + '</ul></section>';
-      h += suivi('Les tables', b.suiviTables);
+      h += suivi('Les tables, jour après jour', b.suiviTables);
     }
     if (b.niveaux.length) h += '<section class="card"><h2>Additions et soustractions</h2><ul class="niveaux">' + b.niveaux.map(function (n) { return '<li><b>' + n.nom.replace(/^les (.)/, function (m, c) { return c.toUpperCase(); }) + '</b><span>' + { su: 'maîtrisé', mieux: 'en progrès', revoir: 'à revoir', neuf: 'à découvrir' }[n.e] + '</span></li>'; }).join('') + '</ul></section>' + suivi('Le calcul mental', b.suiviCalcul);
     $('bord').innerHTML = h;
@@ -111,23 +126,80 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
     f['7x8'].h = f['6x9'].h = f['7x7'].h = f['8x8'].h = '10010';
     return WGProg.bilanDe({ n: 214, f: f, b: { cent: 1, table1: 1 }, s: { t: { 1: { n: 40, o: 29, d: 1798 }, 2: { n: 50, o: 41, d: 2050 }, 3: { n: 60, o: 55, d: 2090 } } } });
   }
-  var enfants = TEP.liste(), id = TEP.actif().id;
+  /* ---------- les autres jeux : chaque site garde ses progrès, sa page bilan.html (invisible ici) nous les envoie ---------- */
+  var SITES = [['maths', '➕', 'Maths'], ['francais', '📖', 'Français'], ['anglais', '🇬🇧', 'Anglais'], ['sciences', '🔬', 'Sciences'], ['geographie', '🗺️', 'Géographie'], ['histoire', '🏰', 'Histoire'], ['dictee', '✏️', 'Dictée']];
+  var MOTS = { dictee: ['dictée réussie', 'dictées réussies'], histoire: ['période réussie', 'périodes réussies'] }, recu = {}, attente = SITES.length, esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  function objet(x) { return x !== null && typeof x === 'object' && !Array.isArray(x) ? x : {}; }
+  function duJeu(s, id) { return objet(objet(recu[s])[id]); }
+  function jourDe(d) { return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+  function semaine(dates) {
+    var l = [], n = 0, m = new Date(); m.setHours(12, 0, 0, 0);
+    for (var i = 6; i >= 0; i--) {
+      var d = new Date(m); d.setDate(m.getDate() - i); var oui = !!dates[jourDe(d)], nom = d.toLocaleDateString('fr-FR', { weekday: 'long' }); if (oui) n++;
+      l.push('<li' + (oui ? ' class="oui"' : '') + ' aria-label="' + nom + ' : ' + (oui ? 'a joué' : 'pas de partie') + '"><b aria-hidden="true">' + (oui ? '✓' : '') + '</b><span aria-hidden="true">' + nom.slice(0, 3) + '.</span></li>');
+    }
+    return '<section class="card"><h2>Ces 7 derniers jours</h2><ul class="semaine">' + l.join('') + '</ul><p>' + (n ? n + pl(n, ' jour de jeu', ' jours de jeu') + (n >= 3 ? '. Quel bon rythme !' : '. Dix minutes de temps en temps suffisent.') : 'Pas de partie cette semaine.') + '</p></section>';
+  }
+  function matiere(s, x) {
+    var mot = MOTS[s[0]] || ['jeu réussi', 'jeux réussis'], r = (Array.isArray(x.r) ? x.r : []).filter(function (a) { return a && String(a.u).indexOf('https://' + s[0] + '.wagramconseil.fr/') === 0; });
+    return '<div class="matiere"><h3>' + s[1] + ' ' + s[2] + '</h3>' + (Array.isArray(x.niv) ? x.niv : []).map(function (n) {
+      var f = +n.f || 0, t = +n.t || 1, c = +n.c || 0;
+      return '<p>' + (/^(CP|CE1|CE2|CM1|CM2|6E)$/.test(n.n) ? '<b>' + n.n.replace('6E', '6e') + ' :</b> ' : '') + f + ' ' + pl(f, mot[0], mot[1]) + ' sur ' + t + (c ? ', dont ' + c + ' avec trois étoiles' : '') + '</p><div class="jauge" aria-hidden="true"><i style="width:' + Math.max(3, Math.min(100, Math.round(100 * f / t))) + '%"></i></div>';
+    }).join('') + (r.length ? '<p class="petit">À reprendre :</p><div class="liens">' + r.map(function (a) { return '<a href="' + esc(a.u) + '" onclick="track(\'parents-reprendre-' + s[0] + '\')">' + esc(a.e) + ' ' + esc(a.t) + '</a>'; }).join('') + '</div>' : '') + '</div>';
+  }
+
+  var enfants = TEP.liste(), id = TEP.actif().id, src = (location.search.match(/[?&]src=([a-z]{3,12})\b/) || [])[1];
   function montrer() {
-    var b = WGProg.bilan(id), vide = !b.reussis && !b.jours && !b.tables.some(function (t) { return t.n; }), e = enfants.filter(function (x) { return x.id === id; })[0] || {};
+    var b = WGProg.bilan(id), e = enfants.filter(function (x) { return x.id === id; })[0] || {}, dates = {};
+    var tables = !!(b.reussis || b.jours || b.tables.some(function (t) { return t.n; }));
+    var vus = SITES.filter(function (s) { var x = duJeu(s[0], id); return (x.niv || []).length || (x.r || []).length; }), vide = !tables && !vus.length, pret = attente <= 0;
+    b.dates.forEach(function (j) { dates[j] = 1; }); SITES.forEach(function (s) { Object.keys(objet(duJeu(s[0], id).j)).forEach(function (j) { dates[j] = 1; }); });
     $('titre').textContent = 'Les progrès de ' + (e.nom || 'votre enfant');
     $('titre').textContent = $('titre').textContent.replace(/ de ([aeiouàâéèêëîïôûAEIOUÀÂÉÈÊËÎÏÔÛ])/, ' d\'$1');
-    $('vide').hidden = $('exemple').hidden = !vide;
-    $('offre').hidden = lire('te-unlock') === true;
-    dessiner(vide ? exemple() : b, vide);
+    $('attente').hidden = pret;
+    $('vide').hidden = $('exemple').hidden = !(vide && pret);
+    var pass = codes().some(function (c) { return /^PA-/i.test(c); }), te = lire('te-unlock') === true;
+    $('offrePass').hidden = pass; $('offreTables').hidden = pass || te; $('offre').hidden = pass || !pret;
+    $('semaine').innerHTML = Object.keys(dates).length ? semaine(dates) : '';
+    var autres = SITES.filter(function (s) { return vus.indexOf(s) < 0; }).map(function (s) { return ['https://' + s[0] + '.wagramconseil.fr/', s[1] + ' ' + s[2]]; });
+    if (!tables) autres.unshift(['jeu.html', '✖️ Tables']);
+    $('matieres').innerHTML = !pret && !vus.length ? '' : (vus.length ? '<section class="card"><h2 style="margin-bottom:14px">Par matière</h2>' + vus.map(function (s) { return matiere(s, duJeu(s[0], id)); }).join('') + '</section>' : '') +
+      (pret && !vide && autres.length ? '<section class="card"' + (vus.length ? ' style="margin-top:16px"' : '') + '><h2>Pas encore essayé</h2><div class="liens" style="margin:0">' + autres.map(function (a) { return '<a href="' + a[0] + '" onclick="track(\'parents-essayer\')">' + a[1] + '</a>'; }).join('') + '</div></section>' : '');
+    if (tables) dessiner(b, false); else if (vide && pret) {
+      dessiner(exemple(), true);
+      $('matieres').innerHTML = '<section class="card"><h2 style="margin-bottom:14px">Par matière</h2>' + matiere(SITES[0], { niv: [{ n: 'CE1', t: 28, f: 11, c: 6 }] }) + matiere(SITES[1], { niv: [{ n: 'CE1', t: 24, f: 7, c: 4 }] }) + matiere(SITES[6], { niv: [{ n: 'CE1', t: 16, f: 5, c: 2 }] }) + '</section>';
+    } else $('bord').innerHTML = '';
     [].forEach.call($('enfants').children, function (x) { x.setAttribute('aria-pressed', String(x.dataset.id === id)); });
     return vide;
   }
+  function codes() {
+    var m = document.cookie.match(/(?:^|; )wg_codes=([^;]*)/), l = [];
+    try { l = m ? decodeURIComponent(m[1]).split('.') : []; } catch (e) {}
+    return l.concat(lire('te-code') || []).map(String);
+  }
+  if (Date.now() < Date.parse('2027-01-04T00:00:00+01:00')) $('prixPass').innerHTML = '9,99&nbsp;€ jusqu\'au 3 janvier, au lieu de 19,99&nbsp;€';
   if (enfants.length > 1) {
     $('enfants').hidden = false;
     enfants.forEach(function (e, i) { var x = document.createElement('button'); x.type = 'button'; x.dataset.id = e.id; x.textContent = e.nom || 'Enfant ' + (i + 1); x.onclick = function () { id = e.id; montrer(); }; $('enfants').appendChild(x); });
   }
-  var vide = montrer();
-  window.addEventListener('load', function () { track(vide ? 'parents-vue-exemple' : 'parents-vue'); });
+  function fini() {
+    var vide = montrer();
+    var envoyer = function () { track(vide ? 'parents-vue-exemple' : 'parents-vue'); if (src) track('parents-depuis-' + src); };
+    if (document.readyState === 'complete') envoyer(); else window.addEventListener('load', envoyer);
+  }
+  var cadres = {};
+  /* on n'écoute que nos propres sites, chacun pour lui-même */
+  window.addEventListener('message', function (ev) {
+    var s = SITES.filter(function (x) { return ev.origin === 'https://' + x[0] + '.wagramconseil.fr'; })[0], d = ev.data;
+    if (!s || !d || d.bilan !== 1 || !cadres[s[0]] || ev.source !== cadres[s[0]].contentWindow || recu[s[0]]) return;
+    recu[s[0]] = objet(d.enfants);
+    if (attente > 0) { if (--attente) montrer(); else fini(); } else montrer();
+  });
+  montrer();
+  SITES.forEach(function (s) {
+    var f = document.createElement('iframe'); f.hidden = true; f.title = 'Résultats : ' + s[2]; f.src = 'https://' + s[0] + '.wagramconseil.fr/bilan.html'; cadres[s[0]] = f; document.body.appendChild(f);
+  });
+  setTimeout(function () { if (attente > 0) { attente = 0; fini(); } }, 6000); /* un site ne répond pas : on montre le reste */
 })();
 </script>
 <script src="stats.js"></script>
