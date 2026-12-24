@@ -169,6 +169,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 .clock.low { color: var(--coral); animation: pulse .5s infinite alternate; }
 .clock.train { font-size: 30px; }
 .seg.deux { grid-template-columns: 1fr 1fr; margin-bottom: 6px; }
+#modes { margin-bottom: 18px; }
 .tempo-aide { margin: 0 0 16px; font-size: 14px; color: var(--muted); text-align: center; }
 @keyframes pulse { to { transform: scale(1.15); } }
 .float { position: absolute; left: 50%; top: -6px; transform: translateX(-50%); font-size: 20px; pointer-events: none; animation: rise .9s forwards; white-space: nowrap; }
@@ -183,7 +184,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 .q .x { color: var(--coral); }
 .q.cache { font-size: clamp(40px, 12vw, 64px); white-space: nowrap; }
 .q .trou { display: inline-block; min-width: 1.2em; border-radius: 12px; background: var(--key); border: 3px dashed var(--coral); color: var(--coral); line-height: 1.1; }
-.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+.seg { display: grid; gap: 8px; }
 .seg button { background: var(--key); border-radius: 14px; padding: 12px 4px; font-family: var(--display); font-weight: 800; font-size: 16px; line-height: 1.15; box-shadow: 0 3px 0 var(--line); }
 .seg button[aria-pressed="true"] { background: var(--violet); color: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
 .q.cmp { font-size: clamp(30px, 9vw, 50px); display: flex; align-items: center; justify-content: center; gap: .3em; white-space: nowrap; }
@@ -292,7 +293,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     <details class="opts plus-choix" id="opts">
       <summary>Sans chrono et autres choix</summary>
     <p class="label">Que veux-tu faire ?</p>
-    <div class="seg" id="modes" role="group" aria-label="Mode de jeu"></div>
+    <div class="seg deux" id="modes" role="group" aria-label="Mode de jeu"></div>
     <p class="label">Avec ou sans chrono ?</p>
     <div class="seg deux" id="tempo" role="group" aria-label="Avec ou sans chrono"></div>
     <p class="tempo-aide" id="tempoAide"></p>
@@ -306,6 +307,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
         <li>Réponds en moins de 4 secondes pour des <b>points bonus</b>, et enchaîne pour le <b>combo</b>.</li>
         <li>Mode <b>Sans chrono</b> : 20 calculs pour s'entraîner à son rythme, sans compte à rebours ni record.</li>
         <li>Un calcul raté revient quelques questions plus tard.</li>
+        <li>Mode <b>Diviser</b> : 56 ÷ 7, c'est chercher combien de fois 7 il y a dans 56.</li>
         <li>Mode <b>Comparer</b> : choisis &lt; (plus petit que), = (égal) ou &gt; (plus grand que).</li>
       </ul>
     </details>
@@ -361,7 +363,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 
 <script src="codes.js?v=20261222"></script>
 <script src="profils.js?v=20261226"></script>
-<script src="progression.js?v=20261227"></script>
+<script src="progression.js?v=20261228"></script>
 <script src="trajet.js?v=20261225"></script>
 <script src="achat-retour.js?v=20261224"></script>
 <script src="serie.js?v=20261205"></script>
@@ -385,15 +387,17 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   function load(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
-  var selected = load('te-tables', [2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  var USINE = [2, 3, 4, 5, 6, 7, 8, 9, 10], selected = load('te-tables', USINE.slice());
+  // 24/12 : première visite avec une classe déjà choisie sur « Tous nos jeux » → on commence par les tables d'appui (progression.js, selonClasse)
+  if (!/[?&]table=/.test(location.search)) selected = WGProg.selonClasse('te-tables', { CP: [2, 5, 10], CE1: [2, 3, 4, 5, 10], CE2: USINE, CM1: USINE, CM2: USINE, '6E': USINE }, USINE) || selected;
   // jeu.html?table=7 (lien depuis les fiches table-de-N.html) : ne présélectionne que cette table
   (function () { var m = location.search.match(/[?&]table=(10|[1-9])(?:&|$)/); if (m) selected = [+m[1]]; })();
   // mode de jeu : 'calc' (trouver le résultat) ou 'cmp' (comparer avec <, =, >)
-  // ou 'trou' (trouver le nombre caché : 7 × ? = 56, prépare la division)
-  var mode = load('te-mode', 'calc'); if (mode !== 'cmp' && mode !== 'trou') mode = 'calc';
-  (function () { var m = location.search.match(/[?&]mode=(comparer|calculer|cache)(?:&|$)/); if (m) mode = m[1] === 'comparer' ? 'cmp' : m[1] === 'cache' ? 'trou' : 'calc'; })();
+  // ou 'trou' (trouver le nombre caché : 7 × ? = 56, prépare la division), ou 'div' (56 ÷ 7, toujours exact : la table à l'envers)
+  var mode = load('te-mode', 'calc'); if (mode !== 'cmp' && mode !== 'trou' && mode !== 'div') mode = 'calc';
+  (function () { var m = location.search.match(/[?&]mode=(comparer|calculer|cache|diviser)(?:&|$)/); if (m) mode = { comparer: 'cmp', cache: 'trou', diviser: 'div', calculer: 'calc' }[m[1]]; })();
   function montrerRecord() { $('best').textContent = best; $('best').parentNode.hidden = !best; } // pas de « 0 » tant qu'il n'y a pas de record
-  function bestKey() { return TEP.cle('te-best-' + START_TIME + '-' + GOOD + '-' + BAD + (mode === 'cmp' ? '-cmp' : mode === 'trou' ? '-trou' : '')); }
+  function bestKey() { return TEP.cle('te-best-' + START_TIME + '-' + GOOD + '-' + BAD + (mode === 'calc' ? '' : '-' + mode)); }
   var best = load(bestKey(), 0);
   var soundOn = load('te-sound', true);
   var plays = load('te-plays', 0);
@@ -494,7 +498,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     })(n);
   }
   var modes = $('modes');
-  [['calc', 'Calculer ×'], ['trou', 'Nombre caché ?'], ['cmp', 'Comparer < = >']].forEach(function (m) {
+  [['calc', 'Calculer ×'], ['trou', 'Nombre caché ?'], ['div', 'Diviser ÷'], ['cmp', 'Comparer < = >']].forEach(function (m) {
     var b = document.createElement('button');
     b.type = 'button'; b.textContent = m[1]; b.dataset.mode = m[0];
     b.onclick = function () { mode = m[0]; best = load(bestKey(), 0); montrerRecord(); refreshChips(); sfx.tick(); };
@@ -519,7 +523,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     var l = selected.slice().sort(function (a, b) { return a - b; });
     $('recap').textContent = !l.length ? 'Choisis au moins une table ci-dessous.'
       : (l.length === 10 ? 'Toutes les tables' : l.length > 6 ? l.length + ' tables' : l.length === 1 ? 'Table de ' + l[0] : 'Tables de ' + l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1]) +
-        ' · ' + (mode === 'cmp' ? 'comparer' : mode === 'trou' ? 'nombre caché' : 'calculer') + ' · ' + (load('te-train', false) === true ? 'sans chrono' : 'avec chrono');
+        ' · ' + (mode === 'cmp' ? 'comparer' : mode === 'trou' ? 'nombre caché' : mode === 'div' ? 'diviser' : 'calculer') + ' · ' + (load('te-train', false) === true ? 'sans chrono' : 'avec chrono');
     $('mission').textContent = l.length ? '🎯 Mission : ' + WGProg.mission(ctxMission()).t.replace(/^./, function (c) { return c.toLowerCase(); }) : '';
   }
   function ctxMission() { return mode === 'cmp' ? {} : { tables: selected }; }
@@ -623,6 +627,11 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     }
     var ep = errPick(G.onlyErr);
     if (ep) { G.lastErr = errKey(ep); return ep; }
+    // 24/12 : « × 0 », au programme du CE1, une ou deux fois par partie et seulement en « Calculer » (0 × ? = 0 aurait plusieurs réponses)
+    if (mode === 'calc' && !G.noel && !G.onlyErr && G.asked >= 3 && G.zeros < 2 && Math.random() < .08) {
+      var z = selected[Math.floor(Math.random() * selected.length)], kz = errKey({ a: z, b: 0 });
+      if (!G.vus[kz]) { G.zeros++; G.vus[kz] = 1; return Math.random() < .5 ? { a: z, b: 0 } : { a: 0, b: z }; }
+    }
     // 24/12 : le jeu s'adapte. Les 3 premiers calculs sont faciles, pour bien démarrer ; ensuite, parmi 30 calculs tirés au hasard,
     // on pose celui qu'on a le moins vu dans la partie, puis celui que l'enfant sait le moins bien (progression.js).
     var choix = null, note = Infinity, dernier = G.cur ? errKey(G.cur) : '';
@@ -720,12 +729,16 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     var q = pickQuestion();
     G.cur = q; G.lastKey = q.a + 'x' + q.b;
     G.typed = ''; G.locked = false; G.qStart = performance.now();
-    if (mode === 'trou') {
+    var sorte = sorteDe(q);
+    if (sorte !== 'calc') {
       // on cache plutôt le facteur qui n'est pas la table travaillée (7 × ? = 56 pour la table de 7)
       if (q.h === undefined) { var ia = selected.indexOf(q.a) > -1, ib = selected.indexOf(q.b) > -1; q.h = ia && !ib ? 1 : ib && !ia ? 0 : Math.round(Math.random()); }
+      if (sorte === 'div') $('q').innerHTML = q.a * q.b + ' <span class="x">÷</span> ' + (q.h === 0 ? q.b : q.a);
+      else {
       var cache = '<span class="trou">?</span>';
       $('q').className = 'q big cache';
       $('q').innerHTML = (q.h === 0 ? cache : q.a) + ' <span class="x">×</span> ' + (q.h === 1 ? cache : q.b) + ' = ' + q.a * q.b;
+      }
     } else
     $('q').innerHTML = q.a + ' <span class="x">×</span> ' + q.b;
     $('ans').className = 'ans'; $('ans').textContent = '';
@@ -748,7 +761,10 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 900);
   }
 
-  function attendu(q) { return mode === 'trou' ? (q.h === 0 ? q.a : q.b) : q.a * q.b; }
+  // un calcul avec 0 (erreur revue) se pose toujours en multiplication : jamais de division par 0 ni de « 0 × ? = 0 »
+  function sorteDe(q) { return q.a * q.b === 0 ? 'calc' : mode; }
+  function attendu(q) { return sorteDe(q) !== 'calc' ? (q.h === 0 ? q.a : q.b) : q.a * q.b; }
+  function division(q) { return q.a * q.b + ' ÷ ' + (q.h === 0 ? q.b : q.a) + ' = '; }
   function check() {
     var q = G.cur, good = attendu(q);
     var secs = (performance.now() - G.qStart) / 1000;
@@ -760,8 +776,8 @@ a.cta { display: block; text-align: center; text-decoration: none; }
       WGProg.table(q, true, secs); win(secs);
       setTimeout(function () { if (!G.over) nextQuestion(); }, 220);
     } else {
-      WGProg.table(q, false); lose('Presque ! ' + q.a + ' × ' + q.b + ' = ' + q.a * q.b);
-      G.missed[q.a + 'x' + q.b] = { line: mode === 'trou' ? (q.h === 0 ? '<em>' + q.a + '</em>' : q.a) + ' × ' + (q.h === 1 ? '<em>' + q.b + '</em>' : q.b) + ' = ' + q.a * q.b : q.a + ' × ' + q.b + ' = <em>' + good + '</em>' };
+      WGProg.table(q, false); var sorte = sorteDe(q); lose('Presque ! ' + (sorte === 'div' ? division(q) + good : q.a + ' × ' + q.b + ' = ' + q.a * q.b));
+      G.missed[q.a + 'x' + q.b] = { line: sorte === 'div' ? division(q) + '<em>' + good + '</em>' : sorte === 'trou' ? (q.h === 0 ? '<em>' + q.a + '</em>' : q.a) + ' × ' + (q.h === 1 ? '<em>' + q.b + '</em>' : q.b) + ' = ' + q.a * q.b : q.a + ' × ' + q.b + ' = <em>' + good + '</em>' };
       G.retry.push({ a: q.a, b: q.b, h: q.h, at: G.asked + 3 + Math.floor(Math.random() * 3) });
       $('ans').className = 'ans ko';
       $('ans').textContent = good;
@@ -852,11 +868,11 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     var modeAvant = mode, tablesAvant = selected.slice();
     if (noel) { mode = 'calc'; selected = [6, 7, 8, 9]; }
     if (trajet) track('trajet-' + trajet + '-tables' + (unlocked ? '-payant' : libre ? '-libre' : '-gratuit'));
-    track(noel ? 'partie-noel-payant' : 'partie-' + (mode === 'cmp' ? 'comparer' : mode === 'trou' ? 'cache' : 'tables') + (unlocked ? '-payant' : libre ? '-libre' : '-gratuit'));
+    track(noel ? 'partie-noel-payant' : 'partie-' + (mode === 'cmp' ? 'comparer' : mode === 'trou' ? 'cache' : mode === 'div' ? 'diviser' : 'tables') + (unlocked ? '-payant' : libre ? '-libre' : '-gratuit'));
     if (trajet) mode = 'calc';
     buildPad();
     var but = onlyErr || noel || trajet ? null : WGProg.mission(ctxMission());
-    G = { vus: {}, mission: but, libre: libre, trajet: trajet || 0, etapes: ['calc', 'trou'], sus: trajet ? WGProg.sus() : [], train: !!trajet || train && !noel, noel: noel, modeAvant: noel || trajet ? modeAvant : null, tablesAvant: tablesAvant, time: trajet ? trajet * 60 : START_TIME, score: 0, ok: 0, asked: 0, streak: 0, bestCombo: 0, sumTime: 0, retry: [], missed: {}, locked: true, over: false, last: performance.now(), lastKey: '', lastTick: -1, onlyErr: onlyErr, lastErr: '' };
+    G = { vus: {}, zeros: 0, mission: but, libre: libre, trajet: trajet || 0, etapes: ['calc', 'trou'], sus: trajet ? WGProg.sus() : [], train: !!trajet || train && !noel, noel: noel, modeAvant: noel || trajet ? modeAvant : null, tablesAvant: tablesAvant, time: trajet ? trajet * 60 : START_TIME, score: 0, ok: 0, asked: 0, streak: 0, bestCombo: 0, sumTime: 0, retry: [], missed: {}, locked: true, over: false, last: performance.now(), lastKey: '', lastTick: -1, onlyErr: onlyErr, lastErr: '' };
     show('game');
     WGTrajet.ranger($('timebar')); $('timebar').parentNode.classList.toggle('route', !!G.trajet);
     $('clock').textContent = G.trajet ? G.trajet + ' min' : G.train ? '1/' + TRAIN_N : START_TIME;
@@ -982,11 +998,12 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   <summary style="cursor:pointer;font-weight:700;text-align:center">Aller plus loin : les astuces pour retenir les tables</summary>
   <p style="margin:10px 0 0"><b>L'ordre ne compte pas.</b> 7 × 8 = 8 × 7. Quand on connaît 3 × 7, on connaît aussi 7 × 3 : il reste bien moins de calculs à apprendre qu'on ne le croit.</p>
   <p style="margin:10px 0 0"><b>× 2, × 4, × 8 : on double.</b> × 2, c'est le double. × 4, c'est le double du double (4 × 7 = 14 + 14 = 28). × 8, c'est encore le double (8 × 7 = 28 + 28 = 56).</p>
+  <p style="margin:10px 0 0"><b>× 0 : toujours 0.</b> 7 × 0, c'est zéro paquet de 7 : il n'y a rien. Le résultat est 0, quel que soit le nombre.</p>
   <p style="margin:10px 0 0"><b>× 5, c'est la moitié de × 10.</b> 5 × 8 = la moitié de 80 = 40. Les résultats de la table de 5 finissent toujours par 0 ou 5.</p>
   <p style="margin:10px 0 0"><b>× 9 : un de moins que × 10.</b> 9 × 6 = 60 − 6 = 54. Autre repère : les deux chiffres du résultat font 9 en tout (5 + 4 = 9), et le chiffre des dizaines est un de moins que le nombre multiplié (6 → 5).</p>
   <p style="margin:10px 0 0"><b>Les pièges les plus fréquents.</b> 6 × 7 = 42, 6 × 8 = 48, 7 × 8 = 56, 7 × 7 = 49, 8 × 8 = 64. Astuce pour 7 × 8 : on écrit 5, 6, 7, 8 dans l'ordre, et 56 = 7 × 8.</p>
   <p style="margin:10px 0 0"><b>Comparer sans tout calculer.</b> Pour 6 × 7 ? 5 × 8, on peut estimer : 6 × 7 = 42 et 5 × 8 = 40, donc 6 × 7 &gt; 5 × 8. Les nombres « au milieu » donnent un produit plus grand que les nombres écartés, pour une même somme.</p>
-  <p style="margin:10px 0 0"><b>Le nombre caché.</b> 7 × ? = 56 : on cherche combien de fois 7 il faut pour faire 56. On récite la table de 7 jusqu'à 56 : 7 × 8 = 56, le nombre caché est 8. C'est exactement ce qu'on fait pour diviser : 56 ÷ 7 = 8. S'entraîner ici prépare la division du CE2 et du CM1.</p>
+  <p style="margin:10px 0 0"><b>Le nombre caché.</b> 7 × ? = 56 : on cherche combien de fois 7 il faut pour faire 56. On récite la table de 7 jusqu'à 56 : 7 × 8 = 56, le nombre caché est 8. C'est exactement ce qu'on fait pour diviser : 56 ÷ 7 = 8. S'entraîner ici prépare la division du CE2 et du CM1. Le mode « Diviser » pose ensuite directement 56 ÷ 7.</p>
   <p style="margin:10px 0 0"><b>Mes erreurs.</b> Chaque calcul raté est gardé sur l'appareil : le bouton « Réviser mes erreurs » le repose jusqu'à deux bonnes réponses. C'est la répétition espacée : revoir ce qui coince, au bon moment, fait progresser plus vite que tout recommencer.</p>
 </details>
 <!-- Texte pour les parents (lu par Google), replié pour ne pas gêner le jeu -->
@@ -995,6 +1012,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   <p style="margin:10px 0 0">Tables Express fait réviser les tables de multiplication de 1 à 10 en parties de quelques secondes à quelques minutes. L'enfant choisit les tables à travailler, puis répond avant la fin du chrono : une bonne réponse redonne du temps, une erreur en retire.</p>
   <p style="margin:10px 0 0">Le mode Comparer fait choisir entre &lt; (plus petit que), = (égal à) et &gt; (plus grand que), par exemple 6 × 7 ? 5 × 8 ou 4 × 6 ? 3 × 8 : il entraîne à la fois les tables et la comparaison des nombres vue au CP et au CE1.</p>
   <p style="margin:10px 0 0">Le mode Nombre caché pose la question à l'envers : 7 × ? = 56. L'enfant cherche le facteur manquant, ce qui revient à diviser (56 ÷ 7 = 8) : c'est la meilleure préparation à la division, travaillée au CE2 et au CM1.</p>
+  <p style="margin:10px 0 0">Le mode Diviser pose 56 ÷ 7 : les tables à l'envers, avec des résultats toujours exacts, sans reste. À proposer à partir du CE2.</p>
   <p style="margin:10px 0 0">À la fin de la partie, la liste des calculs ratés s'affiche avec leur résultat, pour savoir ce qu'il faut retravailler. Le record personnel donne envie de rejouer. Idéal en CE1, CE2 et pour entretenir les tables jusqu'au CM2.</p>
   <p style="margin:10px 0 0">3 parties gratuites, sans compte ni publicité. Les scores restent sur l'appareil.</p>
   <p style="margin:10px 0 0">Fiches et astuces par table : <a href="table-de-1.html" style="color:inherit">1</a> · <a href="table-de-2.html" style="color:inherit">2</a> · <a href="table-de-3.html" style="color:inherit">3</a> · <a href="table-de-4.html" style="color:inherit">4</a> · <a href="table-de-5.html" style="color:inherit">5</a> · <a href="table-de-6.html" style="color:inherit">6</a> · <a href="table-de-7.html" style="color:inherit">7</a> · <a href="table-de-8.html" style="color:inherit">8</a> · <a href="table-de-9.html" style="color:inherit">9</a> · <a href="table-de-10.html" style="color:inherit">10</a></p>
