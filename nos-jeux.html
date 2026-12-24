@@ -227,61 +227,61 @@ footer { padding: 30px 0 calc(40px + env(safe-area-inset-bottom, 0px)); color: v
     <h2 id="t-jeux">Tous nos jeux</h2>
     <p class="sub">Chaque jeu se teste gratuitement. Touchez un jeu pour l'ouvrir.</p>
     <div class="games">
-      <a class="game" href="https://jeux.wagramconseil.fr/" onclick="window.track&&track('nos-jeux-tables')">
+      <a class="game" data-j="tables calcul" href="https://jeux.wagramconseil.fr/" onclick="window.track&&track('nos-jeux-tables')">
         <span class="ico" aria-hidden="true">✖️</span>
-        <span><h3>Tables Express et Calcul Express</h3><span class="cl">Du CP au CM2</span>
-        <p>Les tables de multiplication, les additions et les soustractions, avec un chrono. Même sans réseau, en train ou en voiture.</p>
-        <span class="free">Tables de 2, 5 et 10 gratuites</span></span>
+        <span><h3>Calcul Express<span data-pour="autres"> et Tables Express</span></h3><span class="cl">Du CP au CM2</span>
+        <p>Les additions et les soustractions<span data-pour="autres">, et les tables de multiplication</span>, avec un chrono. Même sans réseau, en train ou en voiture.</p>
+        <span class="free" data-pour="autres">Tables de 2, 5 et 10 gratuites</span><span class="free" data-pour="cp" hidden>3 parties gratuites</span></span>
       </a>
-      <a class="game" href="https://dictee.wagramconseil.fr/" onclick="window.track&&track('nos-jeux-dictee')">
+      <a class="game" data-j="dictee" href="https://dictee.wagramconseil.fr/" onclick="window.track&&track('nos-jeux-dictee')">
         <span class="ico" aria-hidden="true">✏️</span>
         <span><h3>Ma dictée</h3><span class="cl">Du CP au CM2</span>
         <p>La dictée lue à voix haute, avec un gros bouton pause. En version complète : une dictée créée à partir de la photo de la leçon, et la copie corrigée en photo.</p>
         <span class="free">Les dictées lues sont gratuites</span></span>
       </a>
-      <a class="game" href="https://maths.wagramconseil.fr/" onclick="window.track&&track('nos-jeux-maths')">
+      <a class="game" data-j="maths" href="https://maths.wagramconseil.fr/" onclick="window.track&&track('nos-jeux-maths')">
         <span class="ico" aria-hidden="true">🔢</span>
         <span><h3>Maths en jeu</h3><span class="cl">Du CP au CM2</span>
         <p>Compter, les nombres, la monnaie, l'heure ; les fractions, les décimaux, la division, les mesures.</p>
         <span class="free">3 parties gratuites</span></span>
       </a>
-      <a class="game" href="https://francais.wagramconseil.fr/" onclick="window.track&&track('nos-jeux-francais')">
+      <a class="game" data-j="francais" href="https://francais.wagramconseil.fr/" onclick="window.track&&track('nos-jeux-francais')">
         <span class="ico" aria-hidden="true">📖</span>
         <span><h3>Français en jeu</h3><span class="cl">Du CP au CM2</span>
         <p>Les sons et les syllabes pour apprendre à lire, puis la conjugaison, les homophones et la grammaire.</p>
         <span class="free">3 parties gratuites</span></span>
       </a>
-      <a class="game" href="https://anglais.wagramconseil.fr/" onclick="window.track&&track('nos-jeux-anglais')">
+      <a class="game" data-j="anglais" href="https://anglais.wagramconseil.fr/" onclick="window.track&&track('nos-jeux-anglais')">
         <span class="ico" aria-hidden="true">🇬🇧</span>
         <span><h3>Anglais en jeu</h3><span class="cl">Du CP au CM2</span>
         <p>Écouter un mot et toucher la bonne image : couleurs, nombres, animaux, famille, jours et mois.</p>
         <span class="free">3 parties gratuites</span></span>
       </a>
-      <a class="game" href="https://sciences.wagramconseil.fr/" onclick="window.track&&track('nos-jeux-sciences')">
+      <a class="game" data-j="sciences" href="https://sciences.wagramconseil.fr/" onclick="window.track&&track('nos-jeux-sciences')">
         <span class="ico" aria-hidden="true">🔬</span>
         <span><h3>Sciences en jeu</h3><span class="cl">Du CP au CM2</span>
         <p>Le vivant, les cinq sens, les saisons ; les états de l'eau, le système solaire, les chaînes alimentaires.</p>
         <span class="free">3 parties gratuites</span></span>
       </a>
-      <a class="game" href="https://geographie.wagramconseil.fr/france.html" onclick="window.track&&track('nos-jeux-carte')">
+      <a class="game" data-j="carte" href="https://geographie.wagramconseil.fr/france.html" onclick="window.track&&track('nos-jeux-carte')">
         <span class="ico" aria-hidden="true">🗺️</span>
         <span><h3>La carte de France</h3><span class="cl">CE2, CM1, CM2</span>
         <p>La carte muette en jeu : fleuves, montagnes, régions et capitales, départements et préfectures.</p>
         <span class="free">Fleuves et montagnes gratuits</span></span>
       </a>
-      <a class="game" href="https://histoire.wagramconseil.fr/" onclick="window.track&&track('nos-jeux-histoire')">
+      <a class="game" data-j="frise" href="https://histoire.wagramconseil.fr/" onclick="window.track&&track('nos-jeux-histoire')">
         <span class="ico" aria-hidden="true">📜</span>
         <span><h3>La frise d'histoire</h3><span class="cl">CM1 et CM2</span>
         <p>Placer les grandes dates sur la frise, de Clovis à l'euro, et les remettre dans l'ordre.</p>
         <span class="free">Le Moyen Âge est gratuit</span></span>
       </a>
-      <a class="game" href="https://geographie.wagramconseil.fr/" onclick="window.track&&track('nos-jeux-regions')">
+      <a class="game" data-j="regions" href="https://geographie.wagramconseil.fr/" onclick="window.track&&track('nos-jeux-regions')">
         <span class="ico" aria-hidden="true">🧩</span>
         <span><h3>Les 13 régions de France</h3><span class="cl">Du CE2 au CM2</span>
         <p>Un puzzle à glisser sur la carte, un quiz et les chefs-lieux.</p>
         <span class="free">Entièrement gratuit</span></span>
       </a>
-      <a class="game" href="https://geographie.wagramconseil.fr/region.html" onclick="window.track&&track('nos-jeux-region-orga')">
+      <a class="game" data-j="region-orga" href="https://geographie.wagramconseil.fr/region.html" onclick="window.track&&track('nos-jeux-region-orga')">
         <span class="ico" aria-hidden="true">🏛️</span>
         <span><h3>Qui dirige la région ?</h3><span class="cl">CM1 et CM2</span>
         <p>Conseil régional, préfet de région, commune et département : qui fait quoi, en quiz.</p>
@@ -328,7 +328,7 @@ footer { padding: 30px 0 calc(40px + env(safe-area-inset-bottom, 0px)); color: v
   </div>
 
   <footer>
-    <p class="par-classe">Par classe : <a href="jeux-educatifs-cp.html">Jeux éducatifs CP</a> · <a href="jeux-educatifs-ce1.html">Jeux éducatifs CE1</a> · <a href="jeux-educatifs-ce2.html">Jeux éducatifs CE2</a> · <a href="jeux-educatifs-cm1.html">Jeux éducatifs CM1</a> · <a href="jeux-educatifs-cm2.html">Jeux éducatifs CM2</a></p>
+    <p class="par-classe" data-toutes>Par classe : <a href="jeux-educatifs-cp.html">Jeux éducatifs CP</a> · <a href="jeux-educatifs-ce1.html">Jeux éducatifs CE1</a> · <a href="jeux-educatifs-ce2.html">Jeux éducatifs CE2</a> · <a href="jeux-educatifs-cm1.html">Jeux éducatifs CM1</a> · <a href="jeux-educatifs-cm2.html">Jeux éducatifs CM2</a></p><p class="par-classe" data-cl="cp" hidden><a href="jeux-educatifs-cp.html">Tous les jeux éducatifs du CP</a></p><p class="par-classe" data-cl="ce1" hidden><a href="jeux-educatifs-ce1.html">Tous les jeux éducatifs du CE1</a></p><p class="par-classe" data-cl="ce2" hidden><a href="jeux-educatifs-ce2.html">Tous les jeux éducatifs du CE2</a></p><p class="par-classe" data-cl="cm1" hidden><a href="jeux-educatifs-cm1.html">Tous les jeux éducatifs du CM1</a></p><p class="par-classe" data-cl="cm2" hidden><a href="jeux-educatifs-cm2.html">Tous les jeux éducatifs du CM2</a></p>
     <p>Nos jeux pour réviser : <a href="https://jeux.wagramconseil.fr/">Tables Express</a> · <a href="https://dictee.wagramconseil.fr/">Ma dictée</a> · <a href="https://maths.wagramconseil.fr/">Maths</a> · <a href="https://francais.wagramconseil.fr/">Français</a> · <a href="https://anglais.wagramconseil.fr/">Anglais</a> · <a href="https://sciences.wagramconseil.fr/">Sciences</a> · <a href="https://geographie.wagramconseil.fr/">Les régions de France</a> · <a href="https://geographie.wagramconseil.fr/france.html">La carte de France</a> · <a href="https://histoire.wagramconseil.fr/">La frise d'histoire</a></p>
     <p><a href="baby-sitter.html">Baby-sitters et nounous</a> · <a href="legal.html">Mentions légales, CGV, confidentialité</a> · Édité par <a href="https://wagramconseil.fr/">Wagram Conseil</a></p>
   </footer>
@@ -343,10 +343,10 @@ var JEUX = [
   { m: 'maths', id: 'calcul', n: 'Le calcul', e: '➕', d: 'Additions et soustractions', c: ['cp','ce1','ce2','cm1','cm2'], u: 'https://jeux.wagramconseil.fr/additions.html', col: '#e8434a' },
   { m: 'maths', id: 'tables', n: 'Les tables', e: '✖️', d: 'Tables de multiplication', c: ['ce1','ce2','cm1','cm2'], u: 'https://jeux.wagramconseil.fr/jeu.html', col: '#6c4dff' },
   { m: 'francais', id: 'dictee', n: 'Ma dictée', e: '✏️', d: 'La voix te lit la dictée', c: ['cp','ce1','ce2','cm1','cm2'], u: 'https://dictee.wagramconseil.fr/dictee-{c}.html', col: '#0f8a6a' },
-  { m: 'maths', id: 'maths', n: 'Maths', e: '🔢', d: 'Nombres, problèmes, mesures', c: ['cp','ce1','ce2','cm1','cm2','6e'], u: 'https://maths.wagramconseil.fr/#{c}', col: '#2f6fe0' },
-  { m: 'francais', id: 'francais', n: 'Français', e: '📖', d: 'Lire, conjuguer, écrire', c: ['cp','ce1','ce2','cm1','cm2','6e'], u: 'https://francais.wagramconseil.fr/#{c}', col: '#d6336c' },
-  { m: 'anglais', id: 'anglais', n: 'Anglais', e: '🇬🇧', d: 'Écoute et touche l’image', c: ['cp','ce1','ce2','cm1','cm2','6e'], u: 'https://anglais.wagramconseil.fr/#{c}', col: '#1f9d63' },
-  { m: 'sciences', id: 'sciences', n: 'Sciences', e: '🔬', d: 'Le vivant, l’eau, le ciel', c: ['cp','ce1','ce2','cm1','cm2','6e'], u: 'https://sciences.wagramconseil.fr/#{c}', col: '#0b7fa3' },
+  { m: 'maths', id: 'maths', n: 'Maths', e: '🔢', d: 'Nombres, problèmes, mesures', k: {"cp": "Compter, la monnaie, l’heure", "ce1": "Nombres jusqu’à 1 000, problèmes", "ce2": "Nombres jusqu’à 10 000, symétrie", "cm1": "Fractions, décimaux, division", "cm2": "Proportionnalité, pourcentages, aires", "6e": "Décimaux, probabilités, volumes"}, c: ['cp','ce1','ce2','cm1','cm2','6e'], u: 'https://maths.wagramconseil.fr/#{c}', col: '#2f6fe0' },
+  { m: 'francais', id: 'francais', n: 'Français', e: '📖', d: 'Lire, conjuguer, écrire', k: {"cp": "Lettres, sons et syllabes", "ce1": "Sons, masculin et féminin, présent", "ce2": "Imparfait, futur, accords", "cm1": "Conjugaison et homophones", "cm2": "Passé simple, participe passé", "6e": "Classes de mots, récits et mythes"}, c: ['cp','ce1','ce2','cm1','cm2','6e'], u: 'https://francais.wagramconseil.fr/#{c}', col: '#d6336c' },
+  { m: 'anglais', id: 'anglais', n: 'Anglais', e: '🇬🇧', d: 'Écoute et touche l’image', k: {"cp": "Couleurs, nombres, animaux", "ce1": "Formes, jouets, maison", "ce2": "Sports, métiers, premiers mots à lire", "cm1": "Jours, mois, phrases utiles", "cm2": "To be, have got, l’heure", "6e": "Présent simple, prétérit"}, c: ['cp','ce1','ce2','cm1','cm2','6e'], u: 'https://anglais.wagramconseil.fr/#{c}', col: '#1f9d63' },
+  { m: 'sciences', id: 'sciences', n: 'Sciences', e: '🔬', d: 'Le vivant, l’eau, le ciel', k: {"cp": "Vivant ou non, les 5 sens", "ce1": "Naître, grandir, solide ou liquide", "ce2": "Os, muscles, météo", "cm1": "L’eau, le système solaire", "cm2": "Énergies, volcans, climat", "6e": "La cellule, les mélanges"}, c: ['cp','ce1','ce2','cm1','cm2','6e'], u: 'https://sciences.wagramconseil.fr/#{c}', col: '#0b7fa3' },
   { m: 'geo', id: 'regions', n: 'Les régions', e: '🧩', d: 'Le puzzle des 13 régions', c: ['ce2','cm1','cm2'], u: 'https://geographie.wagramconseil.fr/', col: '#c0620c' },
   { m: 'geo', id: 'carte', n: 'La carte de France', e: '🗺️', d: 'Fleuves, montagnes, départements', c: ['ce2','cm1','cm2'], u: 'https://geographie.wagramconseil.fr/france.html', col: '#8a5a12' },
   { m: 'geo', id: 'region-orga', n: 'Qui dirige la région ?', e: '🏛️', d: 'Conseil régional, préfet de région', c: ['cm1','cm2'], u: 'https://geographie.wagramconseil.fr/region.html', col: '#6b4f9e' },
@@ -371,8 +371,24 @@ var MATIERES = [['maths','🔢','Maths'],['francais','📖','Français'],['angla
     var f = $('[data-voix="f"]'), h = $('[data-voix="h"]'); if (f && h) { f.textContent = c === '6e' ? '👩‍🏫 Une professeure' : '👩‍🏫 Une maîtresse'; h.textContent = c === '6e' ? '👨‍🏫 Un professeur' : '👨‍🏫 Un maître'; }
     $('#etape-voix').hidden = false; $('#essai').hidden = true;
     presse('#etape-voix button', 'data-voix', lit('wg_maitre') === 'maitre' ? 'h' : 'f');
-    matieres();
+    matieres(); textes();
     if (scroll) { window.track && track('nos-jeux-classe-' + c); $('#etape-matiere').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }
+  /* 24/12 (Matthieu : « affiche les informations propres à chaque classe sélectionnée et pas les infos sur toutes les classes ») :
+     la liste des jeux et le lien du bas de page ne parlent plus que de la classe choisie. */
+  function textes() {
+    var nom = cls === '6e' ? '6e' : cls.toUpperCase();
+    $('#t-jeux').textContent = 'Nos jeux ' + (cls === '6e' ? 'de 6e' : 'du ' + nom);
+    $$('#jeux [data-j]').forEach(function (g) {
+      var ids = g.getAttribute('data-j').split(' '), l = JEUX.filter(function (j) { return ids.indexOf(j.id) >= 0 && j.c.indexOf(cls) >= 0; });
+      g.hidden = !l.length; if (!l.length) return;
+      g.querySelector('.cl').textContent = nom;
+      if (l[0].k) g.querySelector('p').textContent = l[0].k[cls] + '.';
+    });
+    /* au CP : les additions et les soustractions, sans les tables */
+    $$('[data-pour]').forEach(function (e) { e.hidden = (e.getAttribute('data-pour') === 'cp') !== (cls === 'cp'); });
+    $$('[data-cl]').forEach(function (e) { e.hidden = e.getAttribute('data-cl') !== cls; });
+    $$('[data-toutes]').forEach(function (e) { e.hidden = true; });
   }
   function voix(v) {
     presse('#etape-voix button', 'data-voix', v); set('wg_maitre', v === 'h' ? 'maitre' : 'maitresse'); partage('wg_maitre', v === 'h' ? 'maitre' : 'maitresse');
@@ -397,7 +413,7 @@ var MATIERES = [['maths','🔢','Maths'],['francais','📖','Français'],['angla
     JEUX.filter(function (j) { return j.c.indexOf(cls) >= 0 && (m === 'tout' || j.m === m); }).forEach(function (j, i) {
       var a = document.createElement('a'); a.className = 'kg'; a.href = j.u.replace('{c}', cls); a.style.background = j.col;
       a.innerHTML = '<span class="e" aria-hidden="true">' + j.e + '</span><b></b><small></small>';
-      a.querySelector('b').textContent = j.n; a.querySelector('small').textContent = j.d;
+      a.querySelector('b').textContent = j.n; a.querySelector('small').textContent = j.k && j.k[cls] || j.d;
       a.addEventListener('click', function () { window.track && track('nos-jeux-enfant-' + cls + '-' + j.id); });
       box.appendChild(a);
     });
