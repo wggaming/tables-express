@@ -9,7 +9,8 @@ Points utiles pour répondre à un parent ou un enseignant :
 - L'enfant choisit les tables à réviser ; chaque bonne réponse redonne du temps au chrono, chaque erreur en retire.
 - Les calculs ratés reviennent quelques questions plus tard, et la liste des erreurs s'affiche en fin de partie.
 - Les parents règlent le temps de départ, le bonus et la pénalité pour adapter la difficulté.
-- Record, étoiles et meilleur score restent sur l'appareil (aucune donnée de l'enfant n'est collectée).
+- L'écran « Ma progression » montre les tables maîtrisées, en progression ou à retravailler, avec des badges et une mission par partie.
+- Sans prénom, tout reste sur l'appareil. Avec un prénom (facultatif), la progression est aussi sauvegardée en ligne sous un code tiré au hasard.
 
 ## Jeux
 - [Tables Express, jeu des tables de multiplication](https://jeux.wagramconseil.fr/jeu.html): jeu chronométré des tables de 1 à 10, au choix ; mode Comparer pour choisir <, = ou > (« plus grand que », « plus petit que ») entre deux produits ou un produit et un nombre.
@@ -26,6 +27,9 @@ Points utiles pour répondre à un parent ou un enseignant :
 - [Programme de révision CE2 pour les vacances de Noël](https://jeux.wagramconseil.fr/programme-revisions-noel-ce2.html): 10 séances de 15 minutes, nombres jusqu'à 10 000, tables, problèmes, mesures, homophones, temps de conjugaison, dictée.
 - [Programme de révision CM2 pour les vacances de Noël](https://jeux.wagramconseil.fr/programme-revisions-noel-cm2.html): 10 séances de 20 minutes, grands nombres, fractions, proportionnalité, pourcentages, problèmes, aires, conjugaison, dictée.
 - [Réviser les tables pendant les vacances de Noël](https://jeux.wagramconseil.fr/vacances-de-noel.html): programme de 10 jours, 10 minutes par jour.
+
+- [Calcul mental CE1](https://jeux.wagramconseil.fr/calcul-mental-ce1.html): attendus du programme, 4 astuces, 12 calculs corrigés.
+- [Calcul mental CE2](https://jeux.wagramconseil.fr/calcul-mental-ce2.html): attendus du programme, 4 astuces, 15 calculs et exercices de multiplication corrigés.
 
 ## Fiches par table
 - [Table de 1](https://jeux.wagramconseil.fr/table-de-1.html)

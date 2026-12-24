@@ -275,7 +275,7 @@ footer a { text-underline-offset: 3px; }
     "name": "Comment obtenir mon code ?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "L'accès illimité se débloque une seule fois, sans abonnement, après les parties gratuites. Clique sur « Débloquer les deux jeux », indique ton nom et ton adresse mail, puis fais ton paiement. Une fois le paiement reçu, ton code t'est envoyé par mail. Tu le tapes dans le champ « J'ai déjà un code » du jeu et l'accès illimité s'active. Un souci ? Écris-moi à l'adresse de contact."
+     "text": "L'accès illimité se débloque une seule fois, sans abonnement, après les parties gratuites. Clique sur « Débloquer les 2 jeux », indique ton nom et ton adresse mail, puis fais ton paiement. Une fois le paiement reçu, ton code t'est envoyé par mail, en général en moins de 5 minutes. Tu le tapes dans le champ « J'ai déjà un code » du jeu et l'accès illimité s'active. Un souci ? Écris-moi à l'adresse de contact."
     }
    },
    {
@@ -283,7 +283,15 @@ footer a { text-underline-offset: 3px; }
     "name": "Faut-il créer un compte ?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Non. Il n'y a ni compte, ni mot de passe, ni inscription. L'enfant ouvre la page et joue."
+     "text": "Non. L'enfant ouvre la page et joue, sans inscription ni mot de passe. Écrire un prénom est facultatif : cela crée un simple code pour retrouver sa progression."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Comment suivre les progrès de mon enfant ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Dans chaque jeu, le bouton « Ma progression » montre l'état de chaque table (maîtrisée, en progression, à retravailler) ou de chaque niveau d'additions et de soustractions. Une table est dite maîtrisée après au moins 20 réponses, avec 90 % de réussite et aucune erreur qui revient."
     }
    },
    {
@@ -291,7 +299,7 @@ footer a { text-underline-offset: 3px; }
     "name": "Que deviennent les données de mon enfant ?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Le jeu ne demande aucune information sur l'enfant. Les scores, les tables choisies et les réglages restent dans le navigateur de l'appareil et ne sont envoyés nulle part. Seul l'adulte qui achète l'accès indique son nom et son adresse mail, uniquement pour recevoir son code."
+     "text": "Sans prénom, tout reste dans le navigateur de l'appareil : scores, progression, badges et réglages. Si tu écris le prénom de ton enfant dans « Qui joue ? » (facultatif), sa progression est aussi sauvegardée en ligne, sous un code tiré au hasard, pour la retrouver sur un autre appareil. Un bouton « Supprimer le compte » l'efface. Rien ne sert à de la publicité. Seul l'adulte qui achète l'accès indique son nom et son adresse mail, uniquement pour recevoir son code."
     }
    },
    {
@@ -307,7 +315,7 @@ footer a { text-underline-offset: 3px; }
     "name": "Que se passe-t-il si je change de navigateur ou vide les données ?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Le déblocage et les records sont gardés dans le navigateur. Si ces données sont effacées, retape simplement ton code."
+     "text": "Le déblocage, les records et la progression sont gardés dans le navigateur. Pour l'accès illimité, retape simplement ton code. Pour la progression, ouvre « 👤 Mon compte » et tape le code du compte : il existe dès qu'un prénom est écrit dans « Qui joue ? »."
     }
    }
   ]
@@ -334,17 +342,17 @@ footer a { text-underline-offset: 3px; }
   <main>
     <!-- HÉROS : démo jouable (demo.js) visible dès le premier écran -->
     <section class="hero2">
-      <h1>Votre enfant révise ses maths en jouant, <em>même pendant les trajets.</em></h1>
+      <h1>Apprendre les tables de multiplication <em>devient un jeu !</em></h1>
       <div class="demo" data-demo="jeu.html"></div>
       <div class="suite">
         <div class="cta-row">
-          <a class="btn soleil" href="jeu.html" id="play">Essayer gratuitement</a>
+          <a class="btn soleil" href="jeu.html" id="play">Jouer gratuitement</a>
           <a class="btn clair" href="additions.html" id="play1">Additions et soustractions</a>
         </div>
         <ul class="puces">
           <li>Du CP au CM2</li><li>Sans compte</li><li>Sans publicité</li><li>Même sans réseau</li>
         </ul>
-        <p class="lead">Tables de multiplication, additions, soustractions : des parties courtes et chronométrées, sur téléphone ou tablette.</p>
+        <p class="lead">Multiplications, additions et soustractions : 5 minutes par jour pour progresser en calcul mental, avec ou sans chrono.</p>
         <p class="note">Tables de 2, 5 et 10 gratuites, sans limite. Pour le reste, 3 parties par jeu pour essayer.</p>
       </div>
     </section>
@@ -357,7 +365,7 @@ footer a { text-underline-offset: 3px; }
         <div class="game g-tables">
           <div class="vig" aria-hidden="true"><span>7</span><i>×</i><span>8</span><i>=</i><b>56</b></div>
           <h3>Tables Express</h3>
-          <p>Les tables de multiplication de 1 à 10. On choisit celles à réviser, et on répond avant la fin du chrono.</p>
+          <p>Les tables de multiplication de 1 à 10. On choisit celles à réviser, avec ou sans chrono, et on voit lesquelles sont maîtrisées.</p>
           <a class="btn" href="jeu.html">Jouer aux tables</a>
         </div>
         <div class="game g-calcul">
@@ -404,7 +412,7 @@ footer a { text-underline-offset: 3px; }
     <section>
       <div class="band">
         <p class="eyebrow">Pourquoi ça donne envie de rejouer</p>
-        <h2>Le chrono motive, il ne punit pas.</h2>
+        <h2>Le chrono motive, et on peut jouer sans.</h2>
         <ul class="feats">
           <li>
             <h3>Du temps gagné à chaque bonne réponse</h3>
@@ -434,9 +442,20 @@ footer a { text-underline-offset: 3px; }
       </div>
     </section>
 
+    <!-- CONFIANCE -->
+    <section aria-labelledby="t-pourquoi">
+      <h2 id="t-pourquoi">Pourquoi choisir Jeux Express ?</h2>
+      <ul class="feats">
+        <li><h3>Aucune publicité, aucun abonnement</h3><p>On essaie gratuitement. Pour tout débloquer, un seul paiement, valable à vie.</p></li>
+        <li><h3>Aucune inscription</h3><p>L'enfant ouvre la page et joue. Ni adresse mail, ni mot de passe.</p></li>
+        <li><h3>Des progrès visibles</h3><p>Table par table : maîtrisée, en progression ou à retravailler. Avec des badges et une mission par partie.</p></li>
+        <li><h3>Idéal pendant les trajets</h3><p>Une fois la page ouverte, les jeux marchent sans réseau, en train comme en voiture.</p></li>
+      </ul>
+    </section>
+
     <!-- QUESTIONS -->
     <section style="padding-top:8px;padding-bottom:8px">
-  <p style="font-weight:700"><a href="apprendre-tables-de-multiplication.html">Apprendre les tables : à quel âge et comment</a> · <a href="meilleurs-jeux-tables-de-multiplication.html">Quel jeu choisir pour les tables</a> · Fiches et astuces par table de multiplication : <a href="table-de-1.html">table de 1</a> · <a href="table-de-2.html">table de 2</a> · <a href="table-de-3.html">table de 3</a> · <a href="table-de-4.html">table de 4</a> · <a href="table-de-5.html">table de 5</a> · <a href="table-de-6.html">table de 6</a> · <a href="table-de-7.html">table de 7</a> · <a href="table-de-8.html">table de 8</a> · <a href="table-de-9.html">table de 9</a> · <a href="table-de-10.html">table de 10</a></p>
+  <p style="font-weight:700"><a href="apprendre-tables-de-multiplication.html">Apprendre les tables : à quel âge et comment</a> · <a href="meilleurs-jeux-tables-de-multiplication.html">Quel jeu choisir pour les tables</a> · <a href="calcul-mental-ce1.html">Calcul mental CE1</a> · <a href="calcul-mental-ce2.html">Calcul mental CE2</a> · Fiches et astuces par table de multiplication : <a href="table-de-1.html">table de 1</a> · <a href="table-de-2.html">table de 2</a> · <a href="table-de-3.html">table de 3</a> · <a href="table-de-4.html">table de 4</a> · <a href="table-de-5.html">table de 5</a> · <a href="table-de-6.html">table de 6</a> · <a href="table-de-7.html">table de 7</a> · <a href="table-de-8.html">table de 8</a> · <a href="table-de-9.html">table de 9</a> · <a href="table-de-10.html">table de 10</a></p>
   <p style="margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)"><b>Et pour l'orthographe ?</b> <a href="https://dictee.wagramconseil.fr/" class="lien-dictee" style="font-weight:700">Ma dictée</a> lit la dictée à voix haute, phrase par phrase, du CP au CM2 : l'enfant la fait seul, sur téléphone ou tablette.</p>
 </section>
 <section>
@@ -473,15 +492,19 @@ footer a { text-underline-offset: 3px; }
         </details>
         <details>
           <summary>Comment obtenir mon code ?</summary>
-          <p>L'accès illimité se débloque une seule fois, sans abonnement, après les parties gratuites. Clique sur « Débloquer les deux jeux », indique ton nom et ton adresse mail, puis fais ton paiement. Une fois le paiement reçu, ton code t'est envoyé par mail. Tu le tapes dans le champ « J'ai déjà un code » du jeu et l'accès illimité s'active. Un souci ? Écris-moi à <a class="js-mail" href="#">l'adresse de contact</a>.</p>
+          <p>L'accès illimité se débloque une seule fois, sans abonnement, après les parties gratuites. Clique sur « Débloquer les 2 jeux », indique ton nom et ton adresse mail, puis fais ton paiement. Une fois le paiement reçu, ton code t'est envoyé par mail, en général en moins de 5 minutes. Tu le tapes dans le champ « J'ai déjà un code » du jeu et l'accès illimité s'active. Un souci ? Écris-moi à <a class="js-mail" href="#">l'adresse de contact</a>.</p>
         </details>
         <details>
           <summary>Faut-il créer un compte ?</summary>
-          <p>Non. Il n'y a ni compte, ni mot de passe, ni inscription. L'enfant ouvre la page et joue.</p>
+          <p>Non. L'enfant ouvre la page et joue, sans inscription ni mot de passe. Écrire un prénom est facultatif : cela crée un simple code pour retrouver sa progression.</p>
+        </details>
+        <details>
+          <summary>Comment suivre les progrès de mon enfant ?</summary>
+          <p>Dans chaque jeu, le bouton « Ma progression » montre l'état de chaque table (maîtrisée, en progression, à retravailler) ou de chaque niveau d'additions et de soustractions. Une table est dite maîtrisée après au moins 20 réponses, avec 90 % de réussite et aucune erreur qui revient.</p>
         </details>
         <details>
           <summary>Que deviennent les données de mon enfant ?</summary>
-          <p>Le jeu ne demande aucune information sur l'enfant. Les scores, les tables choisies et les réglages restent dans le navigateur de l'appareil et ne sont envoyés nulle part. Seul l'adulte qui achète l'accès indique son nom et son adresse mail, uniquement pour recevoir son code.</p>
+          <p>Sans prénom, tout reste dans le navigateur de l'appareil : scores, progression, badges et réglages. Si tu écris le prénom de ton enfant dans « Qui joue ? » (facultatif), sa progression est aussi sauvegardée en ligne, sous un code tiré au hasard, pour la retrouver sur un autre appareil. Un bouton « Supprimer le compte » l'efface. Rien ne sert à de la publicité. Seul l'adulte qui achète l'accès indique son nom et son adresse mail, uniquement pour recevoir son code.</p>
         </details>
         <details>
           <summary>Le code marche-t-il sur plusieurs appareils ?</summary>
@@ -489,7 +512,7 @@ footer a { text-underline-offset: 3px; }
         </details>
         <details>
           <summary>Que se passe-t-il si je change de navigateur ou vide les données ?</summary>
-          <p>Le déblocage et les records sont gardés dans le navigateur. Si ces données sont effacées, retape simplement ton code.</p>
+          <p>Le déblocage, les records et la progression sont gardés dans le navigateur. Pour l'accès illimité, retape simplement ton code. Pour la progression, ouvre « 👤 Mon compte » et tape le code du compte : il existe dès qu'un prénom est écrit dans « Qui joue ? ».</p>
         </details>
       </div>
     </section>

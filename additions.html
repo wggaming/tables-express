@@ -62,7 +62,7 @@
   --ink: #1b2150;
   --muted: #5d6598;
   --violet: #6c4dff;
-  --coral: #ff5a5f;
+  --coral: #ff5a5f; --cta: #e0393f;
   --sun: #ffc83d;
   --mint: #12b886;
   --line: #d5dcf5;
@@ -142,6 +142,20 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 .codebox input { flex: 1; min-width: 0; font: inherit; font-weight: 800; text-transform: uppercase; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--ink); user-select: text; -webkit-user-select: text; }
 .codebox button { background: var(--violet); color: #fff; border-radius: 12px; padding: 0 16px; font-weight: 800; }
 .codemsg { min-height: 22px; margin-top: 6px; font-size: 14px; color: var(--coral); }
+.recap, .mission { text-align: center; margin: 12px 0 0; font-size: 15px; color: var(--muted); }
+.mission { margin: 6px 0 20px; color: var(--ink); font-weight: 800; }
+.plus-pass { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; text-align: left; }
+.plus-pass li { padding-left: 26px; position: relative; line-height: 1.35; }
+.plus-pass li::before { content: "✓"; position: absolute; left: 4px; color: var(--violet); font-weight: 800; }
+.lock #mailline { margin: 10px 0 0; font-size: 14px; }
+.lock { margin-top: 14px; }
+.lock h2, .lock .cta { line-height: 1.2; }
+.lock .cta { font-size: 23px; }
+#start { margin-top: 14px; }
+.free { margin-bottom: 14px; }
+.chip.su::after { content: "★"; color: #ffc83d; font-size: 15px; vertical-align: super; line-height: 0; -webkit-text-stroke: 1px #7a5200; paint-order: stroke; }
+.stop { display: block; margin: 12px auto 0; font-size: 15px; }
+#rank:focus { outline: none; }
 .best { text-align: center; margin-top: 14px; color: var(--muted); }
 .best b { color: var(--ink); font-family: var(--display); font-size: 22px; }
 
@@ -163,7 +177,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 .bar > i { display: block; height: 100%; width: 100%; background: var(--violet); border-radius: 99px; transform-origin: left; }
 .bar > i.low { background: var(--coral); }
 .stage { text-align: center; }
-.combo { height: 28px; font-weight: 800; color: var(--sun); font-size: 18px; text-shadow: 0 1px 0 rgba(0,0,0,.25); }
+.combo { height: 28px; font-weight: 800; color: var(--ink); font-size: 18px; }
 .q { font-size: clamp(56px, 18vw, 84px); line-height: 1.05; margin: 2px 0 6px; font-variant-numeric: tabular-nums; }
 .q .x { color: var(--coral); }
 .q.cmp { font-size: clamp(30px, 9vw, 50px); display: flex; align-items: center; justify-content: center; gap: .3em; white-space: nowrap; }
@@ -173,7 +187,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 .speed { height: 8px; max-width: 220px; margin: 0 auto 12px; background: var(--line); border-radius: 99px; overflow: hidden; }
 .speed > i { display: block; height: 100%; width: 100%; background: var(--sun); transform-origin: left; }
 .ans { font-family: var(--display); font-weight: 800; font-size: 52px; min-height: 70px; line-height: 70px; max-width: 220px; margin: 0 auto 12px; border-radius: 18px; background: var(--key); border: 3px solid var(--line); font-variant-numeric: tabular-nums; }
-.ans.ok { background: var(--mint); color: #fff; border-color: var(--mint); }
+.ans.ok { background: #0b7a57; color: #fff; border-color: #0b7a57; }
 .ans.ko { background: var(--cta, var(--coral)); color: #fff; border-color: var(--coral); animation: shake .35s; }
 @keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
 .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -182,7 +196,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 .ans.cmp:empty { visibility: hidden; }
 .ans.cmp { font-size: 26px; min-height: 44px; line-height: 44px; max-width: 300px; }
 .pad.cmp button { height: clamp(72px, 13vh, 96px); font-size: 46px; }
-.pad .okb { background: var(--mint); color: #fff; box-shadow: 0 4px 0 rgba(0,0,0,.22); }
+.pad .okb { background: #0b7a57; color: #fff; box-shadow: 0 4px 0 rgba(0,0,0,.22); }
 .countdown { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(18,21,58,.78); font-family: var(--display); font-weight: 800; font-size: 140px; color: #fff; z-index: 5; }
 
 /* Résultats */
@@ -203,6 +217,21 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 .errbtn { display: block; width: 100%; margin-top: 10px; font-size: 18px; }
 .btn2 { background: var(--key); border-radius: 18px; padding: 12px; font-family: var(--display); font-weight: 800; font-size: 20px; box-shadow: 0 4px 0 var(--line); }
 .mute { position: absolute; right: 0; top: 0; background: var(--key); border-radius: 12px; padding: 6px 10px; font-size: 14px; font-weight: 800; color: var(--muted); }
+/* téléphone couché : le calcul à gauche, le pavé à droite, tout à l'écran */
+@media (orientation: landscape) and (max-height: 520px) {
+  .wrap:has(#game:not([hidden])) { max-width: 760px; margin-top: -8px; }
+  #game { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr auto; gap: 0 20px; padding: 14px 18px; }
+  #game .pad { grid-column: 2; grid-row: 1 / 5; align-content: center; gap: 8px; }
+  #game .pad button { height: clamp(44px, 17vh, 68px); }
+  #game .stop { margin-top: 0; }
+  .q { font-size: 56px; } .q.cache { font-size: 38px; } .q.cmp { font-size: 30px; }
+  .ans { font-size: 40px; min-height: 54px; line-height: 50px; margin-bottom: 4px; }
+}
+@media (orientation: portrait) and (max-height: 620px) {
+  .wrap:has(#game:not([hidden])) .card { padding-block: 10px; margin-top: -8px; }
+  .hud { margin-bottom: 6px; } .bar { height: 10px; margin-bottom: 6px; } .pad { gap: 8px; }
+  .ans { font-size: 42px; min-height: 58px; line-height: 54px; margin-bottom: 8px; }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
 </style>
 
@@ -216,6 +245,28 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     <p class="sub">Additions et soustractions : réponds vite et bats ton record !</p>
     <div id="profilZone"></div>
 
+    <button class="cta" id="start" type="button">▶ Jouer</button>
+    <p class="recap" id="recap"></p>
+    <p class="mission" id="mission"></p>
+    <div class="lock" id="lock" hidden>
+      <h2>Parties gratuites terminées</h2>
+      <p id="lockBravo" hidden></p>
+      <ul class="plus-pass">
+        <li>Les deux jeux sans limite : toutes les tables, additions et soustractions</li>
+        <li>Paiement unique, aucun abonnement</li>
+        <li>Valable sur 3 appareils de la famille</li>
+      </ul>
+      <a class="cta" id="pay" target="_blank" rel="noopener" href="#" onclick="track('clic-debloquer-jeu')">Débloquer</a>
+      <p id="mailline"></p>
+      <p class="pass"><b>Ou le <a href="https://geographie.wagramconseil.fr/france.html?offre=pass" onclick="track('clic-pass-tables')">Pass famille</a> : tous nos jeux, toutes les classes du CP au CM2, <span data-noel="à 9,99&nbsp;€ au lieu de 19,99&nbsp;€ (offre de Noël, jusqu'au 3 janvier)">pour 19,99&nbsp;€</span></b> (Tables Express, Ma dictée, maths, français, anglais, sciences, carte de France, frise d'histoire).</p>
+      <div class="codebox">
+        <input id="code" type="text" placeholder="J'ai déjà un code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code de déblocage">
+        <button id="codeOk" type="button">Valider</button>
+      </div>
+      <div class="codemsg" id="codemsg" role="status"></div>
+    </div>
+    <p class="free" id="free"></p>
+
     <p class="label">Quel type de calcul ?</p>
     <div class="seg" id="ops" role="group" aria-label="Type de calcul"></div>
 
@@ -227,21 +278,8 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     <div class="seg deux" id="tempo" role="group" aria-label="Avec ou sans chrono"></div>
     <p class="tempo-aide" id="tempoAide"></p>
 
-    <button class="cta" id="start" type="button">C'est parti !</button>
     <button class="btn2 errbtn" id="errBtn" type="button" hidden></button>
-    <div class="lock" id="lock" hidden>
-      <h2>Parties gratuites terminées</h2>
-      <p>Débloque les deux jeux, Tables Express et Calcul Express, pour toujours : 4,99 €, une seule fois.</p>
-      <p id="mailline"></p>
-      <a class="cta" id="pay" target="_blank" rel="noopener" href="#" onclick="track('clic-debloquer-jeu')">Débloquer</a>
-      <p class="pass"><b>Ou le <a href="https://geographie.wagramconseil.fr/france.html?offre=pass" onclick="track('clic-pass-tables')">Pass famille</a> : tous nos jeux, toutes les classes du CP au CM2, <span data-noel="à 9,99&nbsp;€ au lieu de 19,99&nbsp;€ (offre de Noël, jusqu'au 3 janvier)">pour 19,99&nbsp;€</span></b> (Tables Express, Ma dictée, maths, français, anglais, sciences, carte de France, frise d'histoire).</p>
-      <div class="codebox">
-        <input id="code" type="text" placeholder="J'ai déjà un code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code de déblocage">
-        <button id="codeOk" type="button">Valider</button>
-      </div>
-      <div class="codemsg" id="codemsg" role="status"></div>
-    </div>
-    <p class="free" id="free"></p>
+    <button class="btn2 errbtn" id="progBtn" type="button">📈 Ma progression</button>
     <p class="best">Meilleur score avec ces réglages : <b id="best">0</b></p>
     <details class="opts" id="opts">
       <summary class="label">Réglages et règles</summary>
@@ -271,14 +309,16 @@ a.cta { display: block; text-align: center; text-decoration: none; }
       <div class="ans" id="ans" aria-live="polite"></div>
     </div>
     <div class="pad" id="pad"></div>
+    <button class="link stop" id="stop" type="button">Arrêter la partie</button>
   </section>
 
   <!-- RÉSULTATS -->
   <section class="screen card" id="end" hidden>
     <div class="stars" id="stars" aria-hidden="true"></div>
-    <h2 class="title" id="rank"></h2>
+    <h2 class="title" id="rank" tabindex="-1"></h2>
     <div class="final" id="final">0</div>
     <div class="newbest" id="newbest"></div>
+    <div id="gains" role="status"></div>
     <div class="tiles">
       <div class="tile"><b id="sOk">0</b><span>Réussies</span></div>
       <div class="tile"><b id="sAvg">0</b><span>s par calcul</span></div>
@@ -301,12 +341,15 @@ a.cta { display: block; text-align: center; text-decoration: none; }
 
 <script src="codes.js?v=20261222"></script>
 <script src="profils.js?v=20261209"></script>
+<script src="progression.js?v=20261224"></script>
+<script src="achat-retour.js?v=20261224"></script>
 <script src="serie.js?v=20261205"></script>
 <script src="fete.js?v=20261222"></script>
 <script>TEP.bouton(document.getElementById('profilZone'));</script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  if (!window.track) window.track = function () {}; // hors connexion, stats.js n'est pas chargé : sans cela la partie ne démarrait pas (stats.js remplace cette fonction)
   // ---------- accès payant : à régler ici ----------
   var PAYMENT_URL = 'https://payment-links.mollie.com/payment/agDScFLzD3ujfdAKSewWo';
   var CONTACT_EMAIL = 'matthieu@wagramconseil.fr';          // lien de paiement Stripe (Payment Link), à coller entre les guillemets
@@ -321,6 +364,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
   var maxN = clamp(load('ca-max', 20), 10, 100, 20);
+  (function () { var m = location.search.match(/[?&]max=(100|[1-9]0)(?:&|$)/); if (m) maxN = +m[1]; })(); // additions.html?max=50 (liens des fiches calcul mental)
   var mode = load('ca-mode', 'both');
   if (['add', 'sub', 'both', 'cmp'].indexOf(mode) < 0) mode = 'both';
   // additions.html?mode=comparer ouvre directement le mode Comparer
@@ -347,7 +391,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     if (mode === 'cmp') return;
     var k = errKey(q);
     if (!ok) errBank[k] = { q: q.op ? { a: q.a, b: q.b, op: q.op } : { a: q.a, b: q.b }, n: 2 };
-    else if (errBank[k] && --errBank[k].n <= 0) delete errBank[k];
+    else if (errBank[k] && --errBank[k].n <= 0) { delete errBank[k]; WGProg.corrigee(); }
     else if (!errBank[k]) return;
     save(TEP.cle('ca-err'), errBank);
   }
@@ -368,14 +412,17 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     var locked = !unlocked && left === 0;
     $('lock').hidden = !locked;
     if (locked && !window.__lockSeen) { window.__lockSeen = true; setTimeout(function () { if (window.track) track('blocage-calcul'); }, 0); }
-    $('start').hidden = locked;
+    $('start').hidden = $('recap').hidden = $('mission').hidden = locked;
     refreshErrBtn(locked);
     $('free').textContent = unlocked ? 'Version complète débloquée' : left + (left > 1 ? ' parties gratuites restantes' : ' partie gratuite restante');
+    var deja = WGProg.resume();
+    $('lockBravo').hidden = deja.reussis < 10;
+    $('lockBravo').textContent = 'Bravo, déjà ' + deja.reussis + ' calculs réussis' + (deja.badges ? ' et ' + deja.badges + (deja.badges > 1 ? ' badges' : ' badge') : '') + ' ! Ta progression est gardée.';
     $('free').hidden = locked;
     $('again').textContent = locked ? 'Débloquer pour rejouer' : 'Rejouer';
     var pay = $('pay');
-    if (PAYMENT_URL) { pay.textContent = 'Débloquer pour ' + PRICE_LABEL; pay.removeAttribute('target'); pay.href = 'acheter.html?src=calcul'; $('mailline').hidden = false;
-      $('mailline').textContent = 'Tu indiques ton nom et ton mail, tu paies, puis ton code t\'est envoyé par mail.'; }
+    if (PAYMENT_URL) { pay.textContent = 'Débloquer les 2 jeux pour ' + PRICE_LABEL; pay.removeAttribute('target'); pay.href = 'acheter.html?src=calcul'; $('mailline').hidden = false;
+      $('mailline').textContent = 'Pour un parent : nom et mail, paiement sécurisé, puis le code arrive par mail.'; }
     else { pay.textContent = 'Demander mon code'; pay.removeAttribute('target'); pay.href = 'mailto:matthieu@wagramconseil.fr?subject=Tables%20Express%20-%20demande%20de%20code&body=Bonjour%2C%0A%0AJe%20souhaite%20recevoir%20un%20code%20pour%20d%C3%A9bloquer%20Tables%20Express.%0A%0AMon%20pr%C3%A9nom%20%3A%20'; $('mailline').textContent = 'Écris à ' + CONTACT_EMAIL + ' et je t\'envoie un code.'; }
   }
 
@@ -430,10 +477,18 @@ a.cta { display: block; text-align: center; text-decoration: none; }
       : 'Additions (somme jusqu\'à ' + maxN + ') et soustractions (jusqu\'à ' + maxN + ')';
     $('hint').textContent = what + (mode === 'cmp' ? '' : '.');
     save('ca-max', maxN); save('ca-mode', mode);
+    recap();
     best = load(bestKey(), 0);
     $('best').textContent = best;
   }
   $('best').textContent = best;
+  // « Partie rapide » : le bouton Jouer est en haut et rappelle les derniers réglages
+  function recap() {
+    $('recap').textContent = { add: 'Additions', sub: 'Soustractions', both: 'Additions et soustractions', cmp: 'Comparer' }[mode] + ' jusqu\'à ' + maxN + ' · ' + (load('ca-train', false) === true ? 'sans chrono' : 'avec chrono');
+    $('mission').textContent = '🎯 Mission : ' + WGProg.mission(ctxMission()).t.replace(/^./, function (c) { return c.toLowerCase(); });
+  }
+  function ctxMission() { return mode === 'cmp' ? {} : { niveaux: (mode === 'sub' ? [] : ['+' + maxN]).concat(mode === 'add' ? [] : ['-' + maxN]) }; }
+  $('progBtn').onclick = function () { WGProg.ouvrir('calcul', function (c) { mode = c.op; maxN = c.max; refreshChips(); window.scrollTo(0, 0); }); };
 
   // réglages : temps de départ, bonus et pénalité
   var defs = [
@@ -503,6 +558,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   buildPad();
   document.addEventListener('keydown', function (e) {
     if ($('game').hidden) return;
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('button')) return; // le bouton atteint au clavier répond seul
     if (mode === 'cmp') {
       if (e.key === '<' || e.key === ',' || e.key === 'ArrowLeft') choose('<');
       else if (e.key === '>' || e.key === '.' || e.key === 'ArrowRight') choose('>');
@@ -580,18 +636,19 @@ a.cta { display: block; text-align: center; text-decoration: none; }
       setTimeout(function () { if (!G.over) nextQuestion(); }, 350);
     } else {
       sym.textContent = good; sym.className = 'sym ko';
-      lose();
+      lose('Presque !');
       var why = val(q.L) + ' ' + good + ' ' + val(q.R);
       G.missed[txt(q.L) + good + txt(q.R)] = { line: sideHtml(q.L) + ' ' + esc(good) + ' ' + sideHtml(q.R) + (why === txt(q.L) + ' ' + good + ' ' + txt(q.R) ? '' : ' <em>(' + esc(why) + ')</em>') };
       G.retry.push({ q: q, at: G.asked + 3 + rnd(3) });
       $('ans').className = 'ans cmp ko';
       $('ans').textContent = why;
-      setTimeout(function () { if (!G.over) nextQuestion(); }, 1400);
+      setTimeout(function () { if (!G.over) nextQuestion(); }, G.train ? 2400 : 1400);
     }
   }
 
   function nextQuestion() {
     if (G.train && G.asked >= TRAIN_N) return endGame();
+    updateHud(); // efface « Presque ! »
     if (mode === 'cmp') return nextCompare();
     $('q').className = 'q big';
     var q = pickQuestion();
@@ -626,15 +683,15 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     errNote(q, parseInt(G.typed, 10) === good);
     if (parseInt(G.typed, 10) === good) {
       $('ans').className = 'ans ok';
-      win(secs);
+      WGProg.calcul(q, true, maxN, !G.onlyErr && Math.max(q.a, good) <= maxN); win(secs);
       setTimeout(function () { if (!G.over) nextQuestion(); }, 220);
     } else {
-      lose();
+      WGProg.calcul(q, false, maxN, !G.onlyErr && Math.max(q.a, good) <= maxN); lose('Presque ! ' + q.a + ' ' + q.op + ' ' + q.b + ' = ' + good);
       G.missed[q.a + q.op + q.b] = { line: q.a + ' ' + q.op + ' ' + q.b + ' = <em>' + good + '</em>' };
       G.retry.push({ a: q.a, b: q.b, op: q.op, at: G.asked + 3 + Math.floor(Math.random() * 3) });
       $('ans').className = 'ans ko';
       $('ans').textContent = good;
-      setTimeout(function () { if (!G.over) nextQuestion(); }, 1000);
+      setTimeout(function () { if (!G.over) nextQuestion(); }, G.train ? 2200 : 1000); // sans chrono : le temps de lire la bonne réponse
     }
   }
   function win(secs) {
@@ -647,11 +704,12 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     (bonus === 10 ? sfx.fast : sfx.ok)();
     updateHud();
   }
-  function lose() {
+  function lose(mot) {
     G.streak = 0;
     if (!G.train) { G.time = Math.max(0, G.time - BAD); floatMsg('−' + BAD + ' s', 'bad'); }
     sfx.ko();
     updateHud();
+    $('combo').textContent = mot;
   }
 
   function updateHud() {
@@ -671,7 +729,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     }
     [[false, '⏱️ Avec chrono'], [true, '🐢 Sans chrono']].forEach(function (m) {
       var b = document.createElement('button'); b.type = 'button'; b.textContent = m[1];
-      b.onclick = function () { train = m[0]; save('ca-train', train); maj(); sfx.tick(); };
+      b.onclick = function () { train = m[0]; save('ca-train', train); maj(); recap(); sfx.tick(); };
       z.appendChild(b);
     });
     maj();
@@ -714,7 +772,8 @@ a.cta { display: block; text-align: center; text-decoration: none; }
     if (!unlocked) { plays++; save('ca-plays', plays); }
     track('partie-' + (mode === 'cmp' ? 'comparer' : 'calcul') + (unlocked ? '-payant' : '-gratuit'));
     buildPad();
-    G = { train: train, time: START_TIME, score: 0, ok: 0, asked: 0, streak: 0, bestCombo: 0, sumTime: 0, retry: [], missed: {}, locked: true, over: false, last: performance.now(), lastKey: '', lastTick: -1, onlyErr: onlyErr, lastErr: '' };
+    var but = onlyErr ? null : WGProg.mission(ctxMission());
+    G = { mission: but, train: train, time: START_TIME, score: 0, ok: 0, asked: 0, streak: 0, bestCombo: 0, sumTime: 0, retry: [], missed: {}, locked: true, over: false, last: performance.now(), lastKey: '', lastTick: -1, onlyErr: onlyErr, lastErr: '' };
     show('game');
     $('clock').textContent = G.train ? '1/' + TRAIN_N : START_TIME;
     $('clock').classList.toggle('train', G.train);
@@ -736,10 +795,11 @@ a.cta { display: block; text-align: center; text-decoration: none; }
           timer = setInterval(frame, 50);
         }, 450);
       }
-    }, 700);
+    }, 450);
   }
 
   function endGame() {
+    if (G.over) return;
     clearInterval(timer); G.over = true; G.locked = true;
     if (window.track) track('fin-partie-calcul' + (unlocked ? '-payant' : '-gratuit'));
     sfx.end();
@@ -774,11 +834,15 @@ a.cta { display: block; text-align: center; text-decoration: none; }
       list.appendChild(li);
     });
     $('reviewBox').hidden = keys.length === 0;
+    WGProg.fin($('gains'), { reponses: G.asked, ok: G.ok, combo: G.bestCombo, mission: G.mission });
+    if (!unlocked && plays === FREE_PLAYS && window.track) track('gratuit-3e-finie-calcul');
     if (window.WGSerie) WGSerie.fin($('newbest')); /* série de jours 🔥 (serie.js) */
-    show('end');
-    refreshAccess();
+    show('end'); $('rank').focus({ preventScroll: true });
+    refreshAccess(); refreshChips();
   }
 
+  // Retour de paiement : si la page « Merci » a été fermée trop tôt, le code est récupéré ici (achat-retour.js)
+  if (!unlocked && window.WGAchat) WGAchat.verifier().then(function (c) { if (c && !unlocked) tryUnlock(c).then(function (ok) { if (ok) { WGAchat.fini(); if (window.track) track('code-ok-auto-calcul'); } }); });
   $('codeOk').onclick = function () {
     $('codemsg').textContent = 'Vérification…';
     tryUnlock($('code').value).then(function (ok) {
@@ -798,6 +862,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   $('start').onclick = startGame;
   $('again').onclick = startGame;
   $('errBtn').onclick = function () { startGame(true); };
+  $('stop').onclick = function () { if (G && !G.over) { if (window.track) track('partie-arretee-calcul'); endGame(); } };
   $('toMenu').onclick = function () { show('menu'); };
 })();
 </script>
@@ -820,6 +885,7 @@ a.cta { display: block; text-align: center; text-decoration: none; }
   <p style="margin:10px 0 0">Le mode Comparer fait choisir entre &lt; (plus petit que), = (égal à) et &gt; (plus grand que), par exemple 14 ? 9 ou 12 ? 21 : l'enfant compare deux nombres, jusqu'au maximum choisi, comme au CP.</p>
   <p style="margin:10px 0 0">À la fin de la partie, la liste des calculs ratés s'affiche avec leur résultat. Du CP (jusqu'à 10 ou 20) au CM2 (jusqu'à 100), chacun révise à son niveau ce qui a été vu en classe.</p>
   <p style="margin:10px 0 0">3 parties gratuites, sans compte ni publicité. Les scores restent sur l'appareil.</p>
+  <p style="margin:10px 0 0">Astuces et exercices corrigés : <a href="calcul-mental-ce1.html" style="color:inherit">calcul mental CE1</a> · <a href="calcul-mental-ce2.html" style="color:inherit">calcul mental CE2</a></p>
   <p style="margin:10px 0 0"><a href="index.html" style="color:inherit">Les deux jeux et les questions des parents</a></p>
 </details>
 <p style="text-align:center;font-size:14px;margin:18px 16px 0;line-height:1.7">Nos autres jeux pour réviser : <a href="https://dictee.wagramconseil.fr/" style="color:inherit">la dictée</a> · <a href="https://geographie.wagramconseil.fr/france.html" style="color:inherit">la carte de France</a> · <a href="https://histoire.wagramconseil.fr/" style="color:inherit">la frise d'histoire</a> · <a href="https://maths.wagramconseil.fr/" style="color:inherit">les maths</a> · <a href="https://francais.wagramconseil.fr/" style="color:inherit">le français</a> · <a href="https://anglais.wagramconseil.fr/" style="color:inherit">l'anglais</a> · <a href="https://sciences.wagramconseil.fr/" style="color:inherit">les sciences</a> · <a href="nos-jeux.html" style="color:inherit">tous les jeux</a></p>

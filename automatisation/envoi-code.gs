@@ -45,6 +45,19 @@ function mollie_(method, path, body) {
   return d;
 }
 
+/* Déblocage automatique au retour sur le site (24/12/2026) : le navigateur de l'acheteur a gardé le n° du paiement et son jeton secret.
+   Le code n'est rendu que si Mollie confirme le paiement ET si le jeton est celui mis dans les métadonnées à la création. */
+function etat_(b) {
+  var id = String(b.id || ''), jeton = String(b.jeton || '');
+  if (!/^tr_[A-Za-z0-9]{5,40}$/.test(id) || !/^[a-f0-9]{64}$/.test(jeton)) return { ok: false, erreur: 'donnees' };
+  var pay = mollie_('get', 'payments/' + id), m = pay.metadata || {};
+  if (m.app !== 'tables-express' || m.jeton !== jeton) return { ok: false, erreur: 'donnees' };
+  if (pay.status !== 'paid' || (pay.amountRefunded && Number(pay.amountRefunded.value) > 0)) return { ok: true, etat: pay.status === 'paid' ? 'refunded' : pay.status };
+  traiter_(id);                    // envoie le mail si le webhook n'est pas encore passé (sans effet sinon)
+  var fait = JSON.parse(prop_('envoye:' + id) || 'null');
+  return { ok: true, etat: 'paid', code: fait && fait.n ? codeNumero_(fait.n) : '' };
+}
+
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
 /* Appelé par le site (création du paiement) et par Mollie (webhook). */
@@ -57,18 +70,20 @@ function doPost(e) {
   try {
     var b = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (b.action === 'compte') { try { envoyerCompte_(b.cle); } catch (err) { console.error(err); } return json_({ ok: true }); }
+    if (b.action === 'etat') return json_(etat_(b));
     var nom = String(b.nom || '').trim().slice(0, 100);
     var mail = String(b.mail || '').trim().slice(0, 200);
     if (nom.length < 3 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) return json_({ ok: false, erreur: 'donnees' });
+    var jeton = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '');
     var pay = mollie_('post', 'payments', {
       amount: { currency: 'EUR', value: PRIX },
       description: DESCRIPTION,
       redirectUrl: SITE + '/merci.html',
       webhookUrl: ScriptApp.getService().getUrl(),
       locale: 'fr_FR',
-      metadata: { app: 'tables-express', nom: nom, mail: mail }
+      metadata: { app: 'tables-express', nom: nom, mail: mail, jeton: jeton }
     });
-    return json_({ ok: true, url: pay._links.checkout.href });
+    return json_({ ok: true, url: pay._links.checkout.href, id: pay.id, jeton: jeton });
   } catch (err) {
     console.error(err);
     return json_({ ok: false, erreur: 'serveur' });
@@ -116,9 +131,9 @@ function envoyerCode_(nom, mail, code, pay) {
     '    ' + code + '\n\n' +
     'Ce code est valable à vie : il débloque pour toujours Tables Express et Calcul Express, sans abonnement.\n\n' +
     'Pour l\'utiliser :\n' +
-    '1. Ouvre le jeu : ' + SITE + '/jeu.html\n' +
-    '2. Tape le code dans le champ « J\'ai déjà un code ».\n' +
-    'L\'accès illimité s\'active tout de suite. Le code marche sur 3 appareils de la famille (par exemple la tablette de ton enfant et ton téléphone).\n\n' +
+    '1. Sur l\'appareil de ton enfant, touche ce lien, tout se débloque : ' + SITE + '/jeu.html?code=' + code + '\n' +
+    '2. Ou ouvre ' + SITE + '/jeu.html et tape le code dans le champ « J\'ai déjà un code ».\n' +
+    'Le code marche sur 3 appareils de la famille (par exemple la tablette de ton enfant et ton téléphone).\n\n' +
     'Garde ce mail : si les données du navigateur sont effacées, il suffit de retaper le code.\n\n' +
     'Une question ? Réponds simplement à ce mail.\n\n' +
     'Bon jeu !\nMatthieu, Tables Express' +
@@ -216,7 +231,7 @@ function envoyerAlerte_(p, prefixe) {
     'Payé le : ' + quand + ' (Paris)\n' +
     'Paiement : ' + p.id + '\n' +
     (p._links && p._links.dashboard ? 'Mollie : ' + p._links.dashboard.href + '\n' : '') +
-    (Object.keys(m).length ? 'Métadonnées : ' + JSON.stringify(m) + '\n' : '');
+    (Object.keys(m).length ? 'Métadonnées : ' + JSON.stringify(m, function (k, v) { return k === 'jeton' ? undefined : v; }) + '\n' : '');
   MailApp.sendEmail({ to: ALERTE_A, name: 'Alerte ventes', subject: sujet, body: corps });
 }
 
