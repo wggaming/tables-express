@@ -40,6 +40,10 @@ input:focus-visible { outline: 3px solid var(--violet); outline-offset: 1px; }
 .btn:disabled { opacity: .6; }
 .msg { min-height: 24px; margin-top: 12px; font-size: 15px; color: var(--coral); }
 .steps { margin: 18px 0 0; padding: 0 0 0 20px; color: var(--muted); font-size: 15px; display: grid; gap: 4px; }
+#auto { background: var(--key); border-radius: 16px; padding: 14px 16px; margin: 10px 0 16px; }
+#auto p { margin: 0 0 6px; }
+#auto .ok { font-weight: 800; font-size: 21px; }
+#auto .code { font: 800 24px ui-monospace, Menlo, monospace; letter-spacing: 1px; user-select: all; -webkit-user-select: all; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -56,9 +60,10 @@ input:focus-visible { outline: 3px solid var(--violet); outline-offset: 1px; }
 <div class="wrap">
   <a class="back" href="index.html">← Accueil</a>
   <main class="card">
-    <h1>Merci !</h1>
-    <p class="lead">Dès que ton paiement est confirmé, ton code part tout seul par mail, en général en moins de 5 minutes.</p>
-    <ol class="steps">
+    <h1 id="titre">Merci !</h1>
+    <div id="auto" role="status" hidden></div>
+    <p class="lead" id="lead">Dès que ton paiement est confirmé, ton code part tout seul par mail, en général en moins de 5 minutes.</p>
+    <ol class="steps" id="etapes">
       <li>Ouvre le mail « Ton code Tables Express ». Pas reçu ? Regarde dans les courriers indésirables.</li>
       <li>Ouvre le jeu et tape le code dans le champ « J'ai déjà un code ».</li>
       <li>C'est débloqué pour toujours, sur 3 appareils de ta famille.</li>
@@ -69,5 +74,35 @@ input:focus-visible { outline: 3px solid var(--violet); outline-offset: 1px; }
   </main>
 </div>
 <script src="stats.js"></script>
+<script src="codes.js?v=20261222"></script>
+<script src="achat-retour.js?v=20261224"></script>
+<script>
+/* Déblocage automatique : on interroge le service pendant une minute et demie. Sans réponse, les consignes habituelles restent affichées. */
+(function () {
+  if (!window.WGAchat || !WGAchat.lire()) return;
+  var $ = function (id) { return document.getElementById(id); }, z = $('auto'), n = 0;
+  function suivi(e) { if (window.track) track(e); }
+  function dire(html) { z.hidden = false; z.innerHTML = html; }
+  function debloque(code) {
+    window.checkCode(code).then(function (ok) {
+      if (!ok) return fin();
+      try { localStorage.setItem('te-unlock', 'true'); localStorage.setItem('te-code', JSON.stringify(code)); } catch (e) {}
+      if (window.partagerCode) window.partagerCode(code);
+      WGAchat.fini(); suivi('code-ok-auto-merci');
+      dire('<p class="ok">✓ C\'est débloqué sur cet appareil.</p><p>Ton code, à garder pour tes 2 autres appareils :</p><p class="code"></p>');
+      z.querySelector('.code').textContent = code; $('lead').textContent = 'Le code t\'est aussi envoyé par mail.'; $('etapes').hidden = true;
+    });
+  }
+  function fin() { z.hidden = true; }
+  dire('<p>Un instant, on vérifie ton paiement…</p>');
+  (function essai() {
+    WGAchat.etat().then(function (d) {
+      if (d && d.code) return debloque(d.code);
+      if (d && /^(canceled|failed|expired)$/.test(d.etat)) { WGAchat.fini(); suivi('merci-paiement-annule'); $('etapes').hidden = true; $('lead').textContent = 'Le paiement n\'a pas abouti.'; $('titre').textContent = 'Pas de souci'; return fin(); }
+      if (++n < 18) setTimeout(essai, 5000); else fin();
+    });
+  })();
+})();
+</script>
 </body>
 </html>

@@ -22,3 +22,10 @@
 - `nos-jeux.html` : la classe en un toucher, tous ses jeux aussitôt ; plus de portes enfant / parent ; voix réglable sous les jeux (maîtresse par défaut).
 - `fete.js` : étoiles et confettis de fin de partie, affichage seulement.
 - Test : `node test/accueil.mjs`.
+
+## Progression, missions et déblocage automatique (24/12/2026)
+
+- `progression.js` (`window.WGProg`) : fenêtre « Ma progression », étoile sur les tables maîtrisées, une mission par partie, badges. Les règles de maîtrise sont écrites en tête du fichier. Données dans `te-prog` (par enfant), avec un numéro de génération : une remise à zéro n'est pas annulée par la sauvegarde en ligne. Les records ne sont jamais effacés.
+- `achat-retour.js` (`window.WGAchat`) : après un paiement, le jeu demande au script Google si le paiement est réglé, puis enregistre le code tout seul. La preuve est un jeton aléatoire de 64 caractères créé avec le paiement ; seul le script connaît la clé de paiement.
+- **À faire une fois** : recoller `automatisation/envoi-code.gs` dans Apps Script et le redéployer (« Nouvelle version », même adresse). Tant que ce n'est pas fait, le code arrive par mail comme avant.
+- Test : `node test/progression.mjs` (progression, limite gratuite, 6 tailles d'écran, clavier, hors connexion, déblocage).

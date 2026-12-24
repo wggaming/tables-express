@@ -148,7 +148,7 @@ var AUTO_URL = 'https://script.google.com/macros/s/AKfycbzhXyh__fb8u1AZ0g0B1362X
     var auto = !AUTO_URL ? Promise.resolve(null) : fetch(AUTO_URL, {
       method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ nom: nom, mail: mail })
-    }).then(function (r) { return r.json(); }).then(function (d) { return d && d.ok && d.url ? d.url : null; }).catch(function () { return null; });
+    }).then(function (r) { return r.json(); }).then(function (d) { if (d && d.ok && d.url) { if (window.WGAchat) WGAchat.garder(d.id, d.jeton); return d.url; } return null; }).catch(function () { return null; });
 
     auto.then(function (u) { return notifier(u).then(function (ok) { return [ok, u]; }); }).then(function (res) {
       var url = res[1] || (res[0] ? PAYMENT_URL : null);   // secours : ancien lien, code envoyé à la main
@@ -164,5 +164,6 @@ var AUTO_URL = 'https://script.google.com/macros/s/AKfycbzhXyh__fb8u1AZ0g0B1362X
 })();
 </script>
 <script src="stats.js"></script>
+<script src="achat-retour.js?v=20261224"></script>
 </body>
 </html>
