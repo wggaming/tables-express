@@ -345,7 +345,7 @@ function envoyerCompte_(cle) {
   var r = UrlFetchApp.fetch(SERVICE_JEUX, { method: 'post', contentType: 'text/plain', payload: JSON.stringify({ action: 'compte_info', cle: cle }), muteHttpExceptions: true });
   var d = JSON.parse(r.getContentText() || '{}');
   if (!d.ok || !d.mail) return;
-  var code = /^[ABCDEFGHJKMNPQRSTUVWXYZ2-9]{8}$/.test(cle) ? cle.slice(0, 4) + '-' + cle.slice(4) : cle; // code choisi (ex. ELEONORE) : tel quel
+  var code = /^[ABCDEFGHJKMNPQRSTUVWXYZ2-9]{8}$/.test(cle) ? cle.slice(0, 4) + '-' + cle.slice(4) : cle; // code choisi : tel quel
   var noms = (d.prenoms || []).slice(0, 4).map(function (n) { return String(n).slice(0, 20); });
   var liste = noms.length > 1 ? noms.slice(0, -1).join(', ') + ' et ' + noms[noms.length - 1] : (noms[0] || '');
   var de = !liste ? '' : (/^[aeiouyhàâäéèêëîïôöûüAEIOUYHÀÂÉÈÊÎÔÛ]/.test(liste) ? ' d\'' : ' de ') + liste;

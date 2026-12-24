@@ -25,7 +25,7 @@
   var a = document.createElement('a');
   a.id = 'noel-pass';
   a.href = (matiere ? '' : 'https://maths.wagramconseil.fr/') + '?offre=site';
-  a.innerHTML = '<span><b>🎄 Offre de Noël : Pass famille</b>Toute la fratrie au prix d’une classe, jusqu’au 3 janvier.</span><span class="np-go"><s>19,99 €</s><br>9,99 €</span>';
+  a.innerHTML = '<span><b>🎄 Offre de Noël : Pass famille</b>Tous les jeux, du CP au CM2. Jusqu’au 3 janvier, puis 19,99 €.</span><span class="np-go">9,99 €</span>';
   a.addEventListener('click', function () { suivi('noel-encart-clic'); });
   document.head.appendChild(st);
   /* Carte et frise : la page d'accueil est le jeu lui-même, l'encart va donc dessous (prix discret pendant le jeu). */
