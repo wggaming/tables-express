@@ -11,9 +11,10 @@
     if (l.some(function (c) { return /^(PA|CP|C1|C2|M1|M2|S6|D[A-L])-/i.test(String(c)); })) return;
   } catch (e) {}
   var h = location.hostname.split('.')[0], matiere = /^(maths|francais|anglais|sciences)$/.test(h);
-  var site = matiere ? h : /nos-jeux/.test(location.pathname) ? 'nos-jeux' : 'tables';
-  if (site === 'tables' && !/^\/(index\.html)?$/.test(location.pathname)) return;
-  var cible = document.querySelector(matiere ? '#niveaux' : site === 'nos-jeux' ? 'header.hero' : 'section.hero2');
+  var dictee = h === 'dictee', jeu = /^(geographie|histoire)$/.test(h);
+  var site = matiere || dictee || jeu ? h : /nos-jeux/.test(location.pathname) ? 'nos-jeux' : 'tables';
+  if ((dictee || jeu || site === 'tables') && !/^\/(index\.html)?$/.test(location.pathname)) return;
+  var cible = document.querySelector(matiere || dictee ? '#niveaux' : jeu ? 'main.game' : site === 'nos-jeux' ? 'header.hero' : 'section.hero2');
   if (!cible) return;
   var suivi = function (nom) { try { if (window.track) { window.track(nom + '-' + site); return true; } } catch (e) {} return false; };
   var st = document.createElement('style');
@@ -27,7 +28,9 @@
   a.innerHTML = '<span><b>🎄 Offre de Noël : Pass famille</b>Toute la fratrie au prix d’une classe, jusqu’au 3 janvier.</span><span class="np-go"><s>19,99 €</s><br>9,99 €</span>';
   a.addEventListener('click', function () { suivi('noel-encart-clic'); });
   document.head.appendChild(st);
-  cible.parentNode.insertBefore(a, cible);
+  /* Carte et frise : la page d'accueil est le jeu lui-même, l'encart va donc dessous (prix discret pendant le jeu). */
+  if (jeu) a.style.width = 'calc(100% - 24px)';
+  cible.parentNode.insertBefore(a, jeu ? cible.nextSibling : cible);
   var essais = 0;
   (function vue() { if (!suivi('noel-encart-vue') && ++essais < 20) setTimeout(vue, 500); })();
 })();
