@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://jeux.wagramconseil.fr/parents.html">
 <meta property="og:image" content="https://jeux.wagramconseil.fr/og.png">
 <script src="/sauvegarde.js" defer></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap">
+<link rel="stylesheet" href="/polices/polices.css">
 <style>
 :root { --bg: #e9efff; --card: #fff; --ink: #1b2150; --muted: #565e92; --violet: #6c4dff; --cta: #e0393f; --sun: #ffc83d; --mint: #12b886; --line: #d5dcf5; --key: #f3f5ff; --display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif; --body: "Nunito", system-ui, sans-serif; }
 @media (prefers-color-scheme: dark) { :root { --bg: #12153a; --card: #1d2252; --ink: #f1f3ff; --muted: #a2a9dc; --violet: #8f78ff; --cta: #d33b44; --sun: #ffd25e; --mint: #3fd5a6; --line: #333a7a; --key: #272e68; color-scheme: dark; } }
@@ -177,7 +177,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
     try { l = m ? decodeURIComponent(m[1]).split('.') : []; } catch (e) {}
     return l.concat(lire('te-code') || []).map(String);
   }
-  if (Date.now() < Date.parse('2027-01-04T00:00:00+01:00')) $('prixPass').innerHTML = '9,99&nbsp;€ jusqu\'au 3 janvier, au lieu de 19,99&nbsp;€';
+  if (Date.now() < Date.parse('2027-01-04T00:00:00+01:00')) $('prixPass').innerHTML = '9,99&nbsp;€ jusqu\'au 3 janvier, 19,99&nbsp;€ ensuite';
   if (enfants.length > 1) {
     $('enfants').hidden = false;
     enfants.forEach(function (e, i) { var x = document.createElement('button'); x.type = 'button'; x.dataset.id = e.id; x.textContent = e.nom || 'Enfant ' + (i + 1); x.onclick = function () { id = e.id; montrer(); }; $('enfants').appendChild(x); });

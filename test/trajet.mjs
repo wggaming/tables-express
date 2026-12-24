@@ -46,7 +46,7 @@ await Promise.all([
   (async () => { // deux enfants : « Qui joue ? » passe avant le choix du trajet, et ne vient pas sur la page des parents
     const p = await page('legal.html'); await p.context().addCookies([{ name: 'wg_enfants', value: encodeURIComponent('p1~Alice~|p2~Zoé~'), domain: 'localhost', path: '/' }, { name: 'wg_enfant', value: 'p1', domain: 'localhost', path: '/' }]);
     await p.goto(U + 'jeu.html?trajet=1'); for (let i = 0; i < 20 && !(await p.$('.wgs-fond')); i++) { await p.clock.runFor(500); await p.waitForTimeout(50); }
-    await p.clock.runFor(500); assert.ok(await p.isVisible('.wgs-fond')); assert.ok(!(await p.$('.wgt'))); await p.click('.wgs-fond [data-id="p1"]'); await p.clock.runFor(500); await partir(p, 5); assert.ok(await p.isVisible('#game'));
+    await p.clock.runFor(500); assert.ok(await p.isVisible('.wgs-fond')); await p.waitForSelector('.wgt', { state: 'detached', timeout: 5000 }); /* l'événement « close » qui la retire n'attend pas l'horloge simulée */ await p.click('.wgs-fond [data-id="p1"]'); await p.clock.runFor(500); await partir(p, 5); assert.ok(await p.isVisible('#game'));
     await p.context().clearCookies({ name: 'wg_qui' }); await p.goto(U + 'parents.html'); for (let i = 0; i < 6; i++) { await p.clock.runFor(1000); await p.waitForTimeout(50); } assert.ok(!(await p.$('.wgs-fond')));
   })(),
   (async () => { // limites gratuites : bouton absent quand c'est fini, présent pour 2, 5, 10 sans décompte ; le tableau parents reste ouvert
