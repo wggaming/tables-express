@@ -7,9 +7,9 @@ const U = `http://localhost:${process.env.PORT || 8090}/`, b = await chromium.la
 async function page(url, avant, opt = {}) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', ...opt }), p = await ctx.newPage();
   p.on('pageerror', e => errs.push(url + ' : ' + e.message)); await p.route(u => !u.toString().startsWith('http://localhost'), r => r.abort());
-  if (avant) await p.addInitScript(o => { if (!localStorage.getItem('test-ok')) { localStorage.setItem('test-ok', '1'); for (const k in o) localStorage.setItem(k, JSON.stringify(o[k])); } }, avant);
+  if (avant) await p.addInitScript(o => { if (window.top === window && !localStorage.getItem('test-ok')) { localStorage.setItem('test-ok', '1'); for (const k in o) localStorage.setItem(k, JSON.stringify(o[k])); } }, avant);
   await ctx.addCookies(url === 'legal.html' ? [] : [{ name: 'wg_qui', value: '1', domain: 'localhost', path: '/' }]); // « Qui joue ? » déjà passé
-  await p.clock.install({ time: new Date('2027-01-05T10:00:00') }); await p.goto(U + url); return p;
+  await p.clock.install({ time: new Date('2027-01-05T10:00:00') }); await p.goto(U + url); if (url === 'parents.html') { await p.clock.runFor(6500); await p.waitForSelector('#attente', { state: 'hidden' }); } /* les autres sites ne répondent pas ici : test/parents.mjs */ return p;
 }
 const shot = async (p, n, full) => { if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/${n}.png`, fullPage: !!full }); };
 const lire = (p, k) => p.evaluate(k => JSON.parse(localStorage.getItem(k)), k);
@@ -61,7 +61,7 @@ await Promise.all([
     const f = {}; for (let i = 1; i <= 10; i++) { f[Math.min(2, i) + 'x' + Math.max(2, i)] = { n: 5, h: '11111' }; f[Math.min(7, i) + 'x' + Math.max(7, i)] = { n: 5, h: i > 5 ? '10010' : '11111' }; } f['2x7'] = { n: 5, h: '11111' };
     const s = (o) => ({ g: 0, g0: { n: 90, f, b: {}, s: { t: o } } });
     p = await page('parents.html', { 'te-unlock': true, 'te-profils': [{ id: 'p1', nom: 'Alice' }, { id: 'p2', nom: 'Zoé' }], 'te-prog': s({ 20270101: { n: 25, o: 18, d: 1116 }, 20270103: { n: 30, o: 27, d: 1026 } }), 'te-prog@p2': s({ 20270101: { n: 50, o: 40, d: 2000 } }) });
-    assert.strictEqual(await p.textContent('#titre'), 'Les progrès d\'Alice'); assert.ok(await p.isHidden('#exemple')); assert.ok(await p.isHidden('#offre'), 'version complète : pas d\'offre');
+    assert.strictEqual(await p.textContent('#titre'), 'Les progrès d\'Alice'); assert.ok(await p.isHidden('#exemple')); assert.ok(await p.isHidden('#offreTables'), 'version complète : pas d\'offre pour les tables');
     let t = await p.textContent('#bord'); assert.match(t, /1 sur 10✅ table maîtrisée/); assert.match(t, /La table de 7\./); assert.match(t, /72 % → 90 %/); assert.match(t, /6,2 s → 3,8 s/); assert.strictEqual(await p.getAttribute('#bord a.btn', 'href'), 'jeu.html?table=7'); assert.deepStrictEqual(await p.$$eval('.chiffre b', l => l.filter(x => x.scrollWidth > x.clientWidth + 1).map(x => x.textContent)), [], 'chiffres entiers dans leur case'); await shot(p, 'parents', true);
     await p.click('#enfants [data-id="p2"]'); t = await p.textContent('#bord'); assert.strictEqual(await p.textContent('#titre'), 'Les progrès de Zoé'); assert.match(t, /80 %/); assert.ok(!/→/.test(t), 'un seul jour : pas d\'évolution'); assert.ok(!(await p.$('#bord a.btn')));
     p = await page('parents.html', { 'te-prog': 'cassé' }, { viewport: { width: 320, height: 568 } }); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), '320 px');

@@ -119,7 +119,7 @@
     var tri = function (a, b) { return a.sus - b.sus || a.t - b.t; };
     var rev = ts.filter(function (s) { return s.e === 'revoir'; }).sort(tri), mieux = ts.filter(function (s) { return s.e === 'mieux'; }).sort(tri), vus = {};
     var rates = []; ts.forEach(function (s) { s.rates.forEach(function (r) { var k = r.split(' × ').sort().join(); if (!vus[k]) { vus[k] = 1; rates.push(r); } }); });
-    return { reussis: p.n, badges: Object.keys(p.b).length, jours: Object.keys(jours).length, tables: ts, niveaux: ns, maitrisees: nbTables(p), travailler: (rev.length ? rev : mieux).slice(0, 3).map(function (s) { return s.t; }).sort(function (a, b) { return a - b; }), rates: rates, suiviTables: evolution(p.s.t), suiviCalcul: evolution(p.s.c) };
+    return { reussis: p.n, badges: Object.keys(p.b).length, jours: Object.keys(jours).length, dates: Object.keys(jours), tables: ts, niveaux: ns, maitrisees: nbTables(p), travailler: (rev.length ? rev : mieux).slice(0, 3).map(function (s) { return s.t; }).sort(function (a, b) { return a - b; }), rates: rates, suiviTables: evolution(p.s.t), suiviCalcul: evolution(p.s.c) };
   }
   /* id = enfant (celui qui joue par défaut) */
   function lireEnfant(id) { var d; try { d = JSON.parse(localStorage.getItem(id === undefined || !window.TEP ? cle() : TEP.cle(CLE, id))); } catch (e) {} if (!objet(d)) d = {}; d.g = +d.g || 0; return partie(d); }
