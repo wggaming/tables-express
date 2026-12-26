@@ -46,6 +46,7 @@ input:focus-visible { outline: 3px solid var(--violet); outline-offset: 1px; }
 .btn:disabled { opacity: .6; }
 .msg { min-height: 24px; margin-top: 12px; font-size: 15px; color: var(--coral); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.reco { background: #fff4d1; color: #1b2150; border-radius: 16px; padding: 12px 14px; font-size: 16px; margin: 0 0 16px; }
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -56,6 +57,7 @@ input:focus-visible { outline: 3px solid var(--violet); outline-offset: 1px; }
 <meta name="apple-mobile-web-app-title" content="Tables">
 <script src="/ecran-accueil.js" defer></script>
 <script src="/sauvegarde.js" defer></script>
+<link rel="stylesheet" href="/wagram.css">
 </head>
 <body>
 <div class="wrap">
@@ -70,6 +72,8 @@ input:focus-visible { outline: 3px solid var(--violet); outline-offset: 1px; }
       <li>Valable sur 3 appareils de la famille</li>
       <li>Page de paiement sécurisée</li>
     </ul>
+
+    <p class="reco"><b>Recommandé : le <a href="pass-famille.html" onclick="window.track&&track('acheter-vers-pass')">Pass famille</a>.</b> Un seul code pour ces deux jeux et tous les autres : maths, français, anglais, sciences, dictée, géographie et histoire, du CP au CM2.</p>
 
     <form id="form" novalidate>
       <label for="nom">Prénom et nom</label>
@@ -165,5 +169,13 @@ var AUTO_URL = 'https://script.google.com/macros/s/AKfycbzhXyh__fb8u1AZ0g0B1362X
 </script>
 <script src="stats.js"></script>
 <script src="achat-retour.js?v=20261224"></script>
+<!-- wg:pied (outils/cadre.mjs, dépôt tables-express) -->
+<footer class="wg-pied" style="--m:#8a3fc4">
+<!-- wg:propre --><!-- /wg:propre -->
+<nav class="wg-matieres" aria-label="Toutes les matières"><a href="https://francais.wagramconseil.fr/" onclick="window.track&amp;&amp;track('pied-jeux-francais')"><span aria-hidden="true">📖</span>Français</a><a href="https://maths.wagramconseil.fr/" onclick="window.track&amp;&amp;track('pied-jeux-maths')"><span aria-hidden="true">🔢</span>Maths</a><a href="https://anglais.wagramconseil.fr/" onclick="window.track&amp;&amp;track('pied-jeux-anglais')"><span aria-hidden="true">🇬🇧</span>Anglais</a><a href="https://sciences.wagramconseil.fr/" onclick="window.track&amp;&amp;track('pied-jeux-sciences')"><span aria-hidden="true">🔬</span>Sciences</a><a href="https://jeux.wagramconseil.fr/" onclick="window.track&amp;&amp;track('pied-jeux-tables')"><span aria-hidden="true">✖️</span>Tables</a><a href="https://jeux.wagramconseil.fr/additions.html" onclick="window.track&amp;&amp;track('pied-jeux-calcul')"><span aria-hidden="true">➕</span>Calcul</a><a href="https://dictee.wagramconseil.fr/" onclick="window.track&amp;&amp;track('pied-jeux-dictee')"><span aria-hidden="true">✏️</span>Dictée</a><a href="https://geographie.wagramconseil.fr/" onclick="window.track&amp;&amp;track('pied-jeux-geo')"><span aria-hidden="true">🧩</span>Régions</a><a href="https://geographie.wagramconseil.fr/france.html" onclick="window.track&amp;&amp;track('pied-jeux-carte')"><span aria-hidden="true">🗺️</span>Carte de France</a><a href="https://histoire.wagramconseil.fr/" onclick="window.track&amp;&amp;track('pied-jeux-histoire')"><span aria-hidden="true">📜</span>Histoire</a></nav>
+<div class="wg-marque"><img src="/wagram-jeux.svg" width="155" height="26" loading="lazy" alt="Wagram Jeux"><p>Tous les jeux éducatifs pour apprendre en s'amusant.<br>Créés par un papa pour les devoirs de ses filles. Sans publicité, sans abonnement, rien à installer.</p></div>
+<p class="wg-legal"><a href="https://jeux.wagramconseil.fr/parents.html?src=jeux">Espace parents</a> · <a href="https://jeux.wagramconseil.fr/pass-famille.html">Pass famille</a> · <a href="legal.html">Mentions légales</a> · <a href="legal.html#cgv">Conditions de vente</a> · <a href="legal.html#confidentialite">Confidentialité</a> · <a href="mailto:matthieu@wagramconseil.fr">Contact</a><br>Édité par <a href="https://wagramconseil.fr/">Wagram Conseil</a></p>
+</footer>
+<!-- /wg:pied -->
 </body>
 </html>
