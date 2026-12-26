@@ -33,3 +33,10 @@
 ## Fichiers communs aux 8 sites
 
 Une seule source par fichier, listée dans `outils/communs.mjs`. Modifier la source, lancer `node outils/communs.mjs copier` (dépôts côte à côte), fusionner la source en premier. Chaque PR vérifie les copies et la lecture par Safari 15 (`outils/vieux-safari.mjs`).
+
+## Menu, pied de page et charte Wagram Jeux
+
+- `wagram.css` et `wagram-jeux.svg` : charte commune des 8 sites (sources ici, recopiées par `outils/communs.mjs`).
+- `outils/cadre.mjs` : écrit le menu et le pied de page dans toutes les pages des 8 dépôts, entre `<!-- wg:menu -->` et `<!-- wg:pied -->`. Ne pas modifier ces blocs à la main : changer `cadre.mjs`, puis `node outils/cadre.mjs` (dépôts côte à côte). `node outils/cadre.mjs verifier` signale les pages en retard. Le contenu propre à une page se place entre `<!-- wg:propre -->` et `<!-- /wg:propre -->`.
+- Après `dictee/outils/pages-classes.mjs` ou une nouvelle page : relancer `cadre.mjs`.
+- `pass-famille.html` + `pass.js` : page centrale du Pass. Tous les liens d'achat y mènent ; le paiement passe par le Worker `dictee-ia` (dépôt dictee), qui note le site d'origine de la vente (`metadata.site`, `metadata.de`), sans cookie.

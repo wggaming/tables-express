@@ -7,6 +7,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/app.webmanifest">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Wagram Jeux">
 <meta property="og:title" content="Tableau de bord parents : les progrès de votre enfant dans tous nos jeux">
 <meta property="og:description" content="Tables, maths, français, anglais, sciences, géographie, histoire et dictée : ce qui est réussi, ce qu'il faut reprendre. Gratuit et sans compte.">
 <meta property="og:url" content="https://jeux.wagramconseil.fr/parents.html">
@@ -49,7 +50,11 @@ h3 { font: 800 20px/1.2 var(--display); margin: 0 0 6px; } .jauge { height: 10px
 summary { cursor: pointer; font-weight: 800; min-height: 44px; padding: 10px 0; } details p { margin: 0 0 10px; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
 @media (max-width: 420px) { .tables { grid-template-columns: repeat(4, 1fr); } }
-</style></head><body>
+</style><link rel="stylesheet" href="/wagram.css">
+</head><body>
+<!-- wg:menu (outils/cadre.mjs, dépôt tables-express) -->
+<nav class="wg-jeux" aria-label="Wagram Jeux" style="--m:#8a3fc4"><a class="wg-logo" href="https://jeux.wagramconseil.fr/nos-jeux.html" onclick="window.track&amp;&amp;track('barre-logo')"><img src="/wagram-jeux.svg" width="131" height="22" alt="Wagram Jeux"></a><div class="wg-rub"><a href="https://jeux.wagramconseil.fr/nos-jeux.html" data-wg="tous" onclick="window.track&amp;&amp;track('barre-jeux-tous')"><i aria-hidden="true">🏠</i>Accueil</a><a href="https://francais.wagramconseil.fr/" data-wg="francais" onclick="window.track&amp;&amp;track('barre-jeux-francais')"><i aria-hidden="true">📖</i>Français</a><a href="https://maths.wagramconseil.fr/" data-wg="maths" onclick="window.track&amp;&amp;track('barre-jeux-maths')"><i aria-hidden="true">🔢</i>Maths</a><a href="https://anglais.wagramconseil.fr/" data-wg="anglais" onclick="window.track&amp;&amp;track('barre-jeux-anglais')"><i aria-hidden="true">🇬🇧</i>Anglais</a><a href="https://sciences.wagramconseil.fr/" data-wg="sciences" onclick="window.track&amp;&amp;track('barre-jeux-sciences')"><i aria-hidden="true">🔬</i>Sciences</a><details class="wg-autres"><summary><i aria-hidden="true">🎲</i>Autres jeux</summary><div><a href="https://jeux.wagramconseil.fr/" data-wg="tables" onclick="window.track&amp;&amp;track('barre-jeux-tables')"><i aria-hidden="true">✖️</i>Tables</a><a href="https://jeux.wagramconseil.fr/additions.html" data-wg="calcul" onclick="window.track&amp;&amp;track('barre-jeux-calcul')"><i aria-hidden="true">➕</i>Calcul</a><a href="https://dictee.wagramconseil.fr/" data-wg="dictee" onclick="window.track&amp;&amp;track('barre-jeux-dictee')"><i aria-hidden="true">✏️</i>Dictée</a><a href="https://geographie.wagramconseil.fr/" data-wg="geo" onclick="window.track&amp;&amp;track('barre-jeux-geo')"><i aria-hidden="true">🧩</i>Régions</a><a href="https://geographie.wagramconseil.fr/france.html" data-wg="carte" onclick="window.track&amp;&amp;track('barre-jeux-carte')"><i aria-hidden="true">🗺️</i>Carte de France</a><a href="https://histoire.wagramconseil.fr/" data-wg="histoire" onclick="window.track&amp;&amp;track('barre-jeux-histoire')"><i aria-hidden="true">📜</i>Histoire</a></div></details></div><div class="wg-outils"></div><a class="wg-pass" href="https://jeux.wagramconseil.fr/pass-famille.html" data-wg="pass" onclick="window.track&amp;&amp;track('barre-pass')">Pass famille</a></nav>
+<!-- /wg:menu -->
 <main>
   <div>
     <a class="home" href="index.html">← Accueil</a>
@@ -67,6 +72,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   <div id="semaine"></div>
   <div id="matieres"></div>
   <div id="bord" style="display:grid;gap:16px"></div>
+  <section class="card" id="passActif" hidden>
+    <h2>Votre Pass famille est actif</h2>
+    <p>Découvrez les autres matières incluses dans votre Pass&nbsp;: <a href="https://maths.wagramconseil.fr/">maths</a>, <a href="https://francais.wagramconseil.fr/">français</a>, <a href="https://anglais.wagramconseil.fr/">anglais</a>, <a href="https://sciences.wagramconseil.fr/">sciences</a>, <a href="https://dictee.wagramconseil.fr/">dictée</a>, <a href="https://geographie.wagramconseil.fr/france.html">géographie</a> et <a href="https://histoire.wagramconseil.fr/">histoire</a>.</p>
+    <a class="btn doux" href="pass-famille.html">Retrouver mon code</a>
+  </section>
   <section class="card" id="offre" hidden>
     <h2>Pour aller plus loin</h2>
     <div id="offrePass" hidden>
@@ -86,6 +96,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
     <p><b>Les données :</b> ces chiffres sont lus dans ce navigateur. Si le prénom de l'enfant est écrit dans « Qui joue ? », sa progression est aussi sauvegardée en ligne pour être retrouvée sur un autre appareil. Il faut alors ouvrir chaque jeu une fois ici, avec le même compte, pour que ses résultats arrivent sur cette page.</p>
   </details>
 </main>
+<!-- wg:pied (outils/cadre.mjs, dépôt tables-express) -->
+<footer class="wg-pied" style="--m:#8a3fc4">
+<!-- wg:propre --><!-- /wg:propre -->
+<div class="wg-invite"><p><b>Après le calcul, essayez les problèmes de maths, le français et l'anglais.</b> Le Pass famille ouvre toutes les matières, du CP au CM2, pour tous vos enfants.</p><a class="wg-btn" href="https://jeux.wagramconseil.fr/pass-famille.html" onclick="window.track&amp;&amp;track('pied-pass')">Découvrir le Pass famille</a></div>
+<nav class="wg-matieres" aria-label="Toutes les matières"><a href="https://francais.wagramconseil.fr/" onclick="window.track&amp;&amp;track('pied-jeux-francais')"><span aria-hidden="true">📖</span>Français</a><a href="https://maths.wagramconseil.fr/" onclick="window.track&amp;&amp;track('pied-jeux-maths')"><span aria-hidden="true">🔢</span>Maths</a><a href="https://anglais.wagramconseil.fr/" onclick="window.track&amp;&amp;track('pied-jeux-anglais')"><span aria-hidden="true">🇬🇧</span>Anglais</a><a href="https://sciences.wagramconseil.fr/" onclick="window.track&amp;&amp;track('pied-jeux-sciences')"><span aria-hidden="true">🔬</span>Sciences</a><a href="https://jeux.wagramconseil.fr/" onclick="window.track&amp;&amp;track('pied-jeux-tables')"><span aria-hidden="true">✖️</span>Tables</a><a href="https://jeux.wagramconseil.fr/additions.html" onclick="window.track&amp;&amp;track('pied-jeux-calcul')"><span aria-hidden="true">➕</span>Calcul</a><a href="https://dictee.wagramconseil.fr/" onclick="window.track&amp;&amp;track('pied-jeux-dictee')"><span aria-hidden="true">✏️</span>Dictée</a><a href="https://geographie.wagramconseil.fr/" onclick="window.track&amp;&amp;track('pied-jeux-geo')"><span aria-hidden="true">🧩</span>Régions</a><a href="https://geographie.wagramconseil.fr/france.html" onclick="window.track&amp;&amp;track('pied-jeux-carte')"><span aria-hidden="true">🗺️</span>Carte de France</a><a href="https://histoire.wagramconseil.fr/" onclick="window.track&amp;&amp;track('pied-jeux-histoire')"><span aria-hidden="true">📜</span>Histoire</a></nav>
+<div class="wg-marque"><img src="/wagram-jeux.svg" width="155" height="26" loading="lazy" alt="Wagram Jeux"><p>Tous les jeux éducatifs pour apprendre en s'amusant.<br>Créés par un papa pour les devoirs de ses filles. Sans publicité, sans abonnement, rien à installer.</p></div>
+<p class="wg-legal"><a href="https://jeux.wagramconseil.fr/parents.html?src=jeux">Espace parents</a> · <a href="https://jeux.wagramconseil.fr/pass-famille.html">Pass famille</a> · <a href="legal.html">Mentions légales</a> · <a href="legal.html#cgv">Conditions de vente</a> · <a href="legal.html#confidentialite">Confidentialité</a> · <a href="mailto:matthieu@wagramconseil.fr">Contact</a><br>Édité par <a href="https://wagramconseil.fr/">Wagram Conseil</a></p>
+</footer>
+<!-- /wg:pied -->
 <script src="profils.js?v=20261226"></script>
 <script src="progression.js?v=20261228"></script>
 <script>
@@ -159,7 +178,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
     $('attente').hidden = pret;
     $('vide').hidden = $('exemple').hidden = !(vide && pret);
     var pass = codes().some(function (c) { return /^PA-/i.test(c); }), te = lire('te-unlock') === true;
-    $('offrePass').hidden = pass; $('offreTables').hidden = pass || te; $('offre').hidden = pass || !pret;
+    $('offrePass').hidden = pass; $('passActif').hidden = !pass; $('offreTables').hidden = pass || te; $('offre').hidden = pass || !pret;
     $('semaine').innerHTML = Object.keys(dates).length ? semaine(dates) : '';
     var autres = SITES.filter(function (s) { return vus.indexOf(s) < 0; }).map(function (s) { return ['https://' + s[0] + '.wagramconseil.fr/', s[1] + ' ' + s[2]]; });
     if (!tables) autres.unshift(['jeu.html', '✖️ Tables']);

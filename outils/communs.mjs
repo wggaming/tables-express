@@ -5,7 +5,7 @@
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 const MATIERES = ['maths', 'francais', 'anglais', 'sciences'], AUTRES = ['dictee', 'geographie', 'histoire'], SEPT = [...MATIERES, ...AUTRES];
 export const COMMUNS = [
-  { de: 'tables-express', vers: SEPT, f: ['sauvegarde.js', 'suggestion.js', 'ecran-accueil.js'] },
+  { de: 'tables-express', vers: SEPT, f: ['sauvegarde.js', 'suggestion.js', 'ecran-accueil.js', 'wagram.css', 'wagram-jeux.svg'] },
   { de: 'tables-express', vers: ['geographie', 'histoire'], f: ['veille.js'] },
   { de: 'maths', vers: SEPT, f: ['js/fidelite.js', 'js/bilan.js'] },
   { de: 'maths', vers: MATIERES, f: ['js/commun.js', 'js/moteur.js', 'jeux.css', 'test/jouer.mjs', 'test/textes-classe.mjs', 'test/seance.mjs', 'test/test.mjs'] },
