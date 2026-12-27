@@ -76,6 +76,14 @@ for (const site of Object.keys(SITES)) {
     else if (/<footer[\s\S]*?<\/footer>/.test(s)) s = s.replace(/<footer[\s\S]*?<\/footer>/, b => pied(site, page, garder(b)));
     else if (page === 'parents.html') s = s.replace('</main>', () => '</main>\n' + pied(site, page, ''));
     else s = s.replace(/<\/body>/, () => pied(site, page, '') + '\n</body>');
+    /* repère principal pour les lecteurs d'écran : tout ce qui est entre le menu et le pied (27/12/2026) */
+    if (!/<main[\s>]/.test(s) && s.includes('<!-- /wg:menu -->')) s = s.replace(/(<!-- \/wg:menu -->)([\s\S]*?)(<!-- wg:pied)/, (tout, a, corps, z) => {
+      const ouvertes = t => (t.match(/<(div|section|article)[\s>]/g) || []).length - (t.match(/<\/(div|section|article)>/g) || []).length;
+      if (!ouvertes(corps)) return a + '\n<main>' + corps + '</main>\n' + z;
+      /* le pied est dans un bloc ouvert juste après le menu (.wrap) : le repère va dedans, sinon le bloc serait coupé */
+      const m = corps.match(/^\s*<div[^>]*>/);
+      return m && ouvertes(corps) === 1 ? a + m[0] + '\n<main class="wg-main">' + corps.slice(m[0].length) + '</main>\n' + z : tout;
+    });
     if (!s.includes('href="/wagram.css"')) s = s.replace('</head>', '<link rel="stylesheet" href="/wagram.css">\n</head>');
     if (!s.includes('og:site_name') && /property="og:title"/.test(s)) s = s.replace(/<meta property="og:title"/, x => '<meta property="og:site_name" content="Wagram Jeux">\n' + x);
     if (page === 'legal.html' && !s.includes('id="confidentialite"')) s = s.replace(/<(h[12])>(\s*Confidentialité)/, '<$1 id="confidentialite">$2');
