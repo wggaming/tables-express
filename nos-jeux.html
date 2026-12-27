@@ -17,6 +17,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/jeux.webmanifest">
 <meta name="theme-color" content="#6c4dff">
+<link rel="preload" href="/polices/baloo-2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/polices/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/polices/polices.css">
 <style>
 /* Layout : une lettre de papa, puis le catalogue des jeux, puis les prix. Mobile d'abord. */
@@ -85,7 +87,7 @@ h2 { font-size: clamp(28px, 5vw, 40px); margin-bottom: 8px; }
 .pass { background: var(--violet); color: #fff; border-radius: 26px; padding: 24px; box-shadow: 0 6px 0 rgba(0,0,0,.25); display: grid; gap: 10px; }
 .pass h3 { font-size: 26px; }
 .pass .amount { font-family: var(--display); font-weight: 800; font-size: 52px; line-height: 1; }
-.pass .amount small { font-family: var(--body); font-size: 17px; font-weight: 700; opacity: .9; }
+.pass .amount small { font-family: var(--body); font-size: 17px; font-weight: 700; }
 .pass p { opacity: .95; }
 .pass .btn { justify-self: start; display: inline-block; font-family: var(--display); font-weight: 800; font-size: 20px; text-decoration: none; padding: 11px 22px; border-radius: 16px; background: #fff; color: #3b22c4; box-shadow: 0 5px 0 rgba(0,0,0,.2); }
 .pass .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.2); }
@@ -172,7 +174,10 @@ footer { padding: 30px 0 calc(40px + env(safe-area-inset-bottom, 0px)); color: v
 <!-- /wg:menu -->
 
 <div class="wrap">
-  <header class="hero">
+<main class="wg-main">
+  <!-- place réservée à l'encart du Pass (noel-pass.js) : la page ne saute plus quand il arrive -->
+<div id="np-place"></div><script>if(/wg_codes=[^;]*\b(PA|CP|C1|C2|M1|M2|S6|D[A-L])-/i.test(document.cookie))document.getElementById('np-place').hidden=true</script>
+<header class="hero">
     <h1>Les devoirs, version jeu, <em>du CP au CM2</em></h1>
     <p class="lead"><b>Tous les jeux éducatifs pour apprendre en s'amusant.</b><br>Choisissez la classe, touchez un jeu. Gratuit pour essayer, sans inscription.</p>
   </header>
@@ -333,7 +338,8 @@ footer { padding: 30px 0 calc(40px + env(safe-area-inset-bottom, 0px)); color: v
 
   </div>
 
-  <!-- wg:pied (outils/cadre.mjs, dépôt tables-express) -->
+  </main>
+<!-- wg:pied (outils/cadre.mjs, dépôt tables-express) -->
 <footer class="wg-pied" style="--m:#8a3fc4">
 <!-- wg:propre --><p class="par-classe" data-toutes>Par classe : <a href="jeux-educatifs-cp.html">Jeux éducatifs CP</a> · <a href="jeux-educatifs-ce1.html">Jeux éducatifs CE1</a> · <a href="jeux-educatifs-ce2.html">Jeux éducatifs CE2</a> · <a href="jeux-educatifs-cm1.html">Jeux éducatifs CM1</a> · <a href="jeux-educatifs-cm2.html">Jeux éducatifs CM2</a></p><p class="par-classe" data-cl="cp" hidden><a href="jeux-educatifs-cp.html">Tous les jeux éducatifs du CP</a></p><p class="par-classe" data-cl="ce1" hidden><a href="jeux-educatifs-ce1.html">Tous les jeux éducatifs du CE1</a></p><p class="par-classe" data-cl="ce2" hidden><a href="jeux-educatifs-ce2.html">Tous les jeux éducatifs du CE2</a></p><p class="par-classe" data-cl="cm1" hidden><a href="jeux-educatifs-cm1.html">Tous les jeux éducatifs du CM1</a></p><p class="par-classe" data-cl="cm2" hidden><a href="jeux-educatifs-cm2.html">Tous les jeux éducatifs du CM2</a></p>
     
@@ -442,6 +448,6 @@ var MATIERES = [['maths','🔢','Maths'],['francais','📖','Français'],['angla
 <script src="stats.js"></script>
 <script src="/demo.js" defer></script>
 <script src="suggestion.js" defer></script>
-<script src="/noel-pass.js"></script>
+<script src="/noel-pass.js" onerror="document.getElementById('np-place').hidden=true"></script>
 </body>
 </html>

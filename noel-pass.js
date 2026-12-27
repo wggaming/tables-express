@@ -14,7 +14,7 @@
     var m = document.cookie.match(/(?:^|; )wg_codes=([^;]*)/), l = m ? decodeURIComponent(m[1]).split('.') : [];
     var lit = function (k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } };
     l = l.concat(lit('wg-codes'), lit('wg-code'), lit('te-code'));
-    if (l.some(function (c) { return /^(PA|CP|C1|C2|M1|M2|S6|D[A-L])-/i.test(String(c)); })) return;
+    if (l.some(function (c) { return /^(PA|CP|C1|C2|M1|M2|S6|D[A-L])-/i.test(String(c)); })) { var vide = document.getElementById('np-place'); if (vide) vide.hidden = true; return; }
   } catch (e) {}
   var h = location.hostname.split('.')[0], matiere = /^(maths|francais|anglais|sciences)$/.test(h);
   var dictee = h === 'dictee', jeu = /^(geographie|histoire)$/.test(h);
@@ -38,7 +38,8 @@
   document.head.appendChild(st);
   /* Carte et frise : la page d'accueil est le jeu lui-même, l'encart va donc dessous (prix discret pendant le jeu). */
   if (jeu) a.style.width = 'calc(100% - 24px)';
-  cible.parentNode.insertBefore(a, jeu ? cible.nextSibling : cible);
+  var place = document.getElementById('np-place'); /* place déjà réservée dans la page (wagram.css) : rien ne saute */
+  if (place) { place.hidden = false; place.appendChild(a); } else cible.parentNode.insertBefore(a, jeu ? cible.nextSibling : cible);
   var essais = 0;
   (function vue() { if (!suivi(evt + 'vue') && ++essais < 20) setTimeout(vue, 500); })();
 })();

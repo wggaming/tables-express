@@ -11,6 +11,8 @@
 <meta property="og:description" content="En train ou en voiture, sur téléphone ou tablette, même sans réseau : tables de multiplication, additions, soustractions. Tables de 2, 5 et 10 gratuites sans limite.">
 <meta property="og:url" content="https://jeux.wagramconseil.fr/">
 <meta property="og:type" content="website">
+<link rel="preload" href="/polices/baloo-2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/polices/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/polices/polices.css">
 <style>
 /* Layout: page produit pour les parents. Héros à deux colonnes (texte + maquettes des deux jeux), puis étapes, atouts, tarif, questions. */
@@ -344,7 +346,9 @@ footer a { text-underline-offset: 3px; }
 
   <main>
     <!-- HÉROS : démo jouable (demo.js) visible dès le premier écran -->
-    <section class="hero2">
+    <!-- place réservée à l'encart du Pass (noel-pass.js) : la page ne saute plus quand il arrive -->
+<div id="np-place"></div><script>if(/wg_codes=[^;]*\b(PA|CP|C1|C2|M1|M2|S6|D[A-L])-/i.test(document.cookie))document.getElementById('np-place').hidden=true</script>
+<section class="hero2">
       <h1>Apprendre les tables de multiplication <em>devient un jeu !</em></h1>
       <div class="demo" data-demo="jeu.html"></div>
       <div class="suite">
@@ -586,6 +590,6 @@ var CONTACT_EMAIL = 'matthieu@wagramconseil.fr';  // adresse où écrire pour de
 <script src="stats.js"></script>
 <script src="/demo.js" defer></script>
 <script src="suggestion.js" defer></script>
-<script src="/noel-pass.js"></script>
+<script src="/noel-pass.js" onerror="document.getElementById('np-place').hidden=true"></script>
 </body>
 </html>
