@@ -23,7 +23,7 @@ jobs:
           python3 -m http.server 8090 >/dev/null 2>&1 &
           sleep 2
           ko=0
-          for t in textes.test.js calculs.test.js accueil.mjs codes.mjs erreurs.mjs noel.mjs parcours.mjs parents.mjs pass-famille.mjs profils.mjs programme.mjs progression.mjs trajet.mjs; do
+          for t in textes.test.js calculs.test.js accueil.mjs codes.mjs compte-pass.mjs erreurs.mjs noel.mjs parcours.mjs parents.mjs pass-famille.mjs profils.mjs programme.mjs progression.mjs trajet.mjs; do
             echo "::group::$t"; node test/$t || { ko=1; echo "::error::test/$t"; }; echo "::endgroup::"
           done
           exit $ko
