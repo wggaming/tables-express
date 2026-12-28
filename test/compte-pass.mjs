@@ -22,4 +22,16 @@ r = await essai('C1ABCDEFGHJK', () => ({ erreur: 'appareils' })); assert.match(r
 r = await essai('C1ABCDEFGHJK', d => d.action === 'verifier' ? { erreur: 'code' } : { ok: true, existe: false }); assert.match(r.msg, /n'existe pas/);
 r = await essai('K7PM-QX4R', () => ({ ok: true, existe: false })); assert.match(r.msg, /n'existe pas/); assert.strictEqual(r.recus[0].action, 'charger');
 r = await essai('TE-ABCDE-FGHJK', () => ({})); assert.match(r.msg, /Tables Express/); assert.strictEqual(r.recus.length, 0);
+{ // arrivée par le carré à scanner : on demande, puis la progression et le Pass arrivent (Pass vérifié avant d'être gardé)
+  const c = await b.newContext(), p = await c.newPage(), recus = [];
+  p.on('pageerror', e => errs.push(e.message));
+  await p.route('**/*.workers.dev/**', r => { const d = JSON.parse(r.request().postData()); recus.push(d); r.fulfill({ body: JSON.stringify(d.action === 'charger' ? { ok: true, existe: true, partage: { t: 1, d: { wg_enfants: 'p1~Alice~3' }, pass: 'C1-ABCDE-FGHJK' }, site: null } : { ok: true }), contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' } }); });
+  await p.goto('http://localhost:8090/index.html#reprendre=K7PMQX4R');
+  await p.click('[data-a=oui]');
+  await p.waitForFunction(() => /✓/.test((document.querySelector('.wgs-msg') || {}).textContent || ''));
+  assert.match(await p.textContent('.wgs-msg'), /progression et le Pass/);
+  assert.strictEqual((await c.cookies()).find(x => x.name === 'wg_codes').value, 'C1-ABCDE-FGHJK');
+  assert.ok(recus.find(d => d.action === 'verifier').appareil);
+  await c.close();
+}
 assert.deepStrictEqual(errs, []); await b.close(); console.log('compte-pass OK');
