@@ -16,6 +16,20 @@
     l = l.concat(lit('wg-codes'), lit('wg-code'), lit('te-code'));
     if (l.some(function (c) { return /^(PA|CP|C1|C2|M1|M2|S6|D[A-L])-/i.test(String(c)); })) { var vide = document.getElementById('np-place'); if (vide) vide.hidden = true; return; }
   } catch (e) {}
+  var suivi = function (nom) { try { if (window.track) { window.track(nom); return true; } } catch (e) {} return false; };
+  var voir = function (nom) { var essais = 0; (function vue() { if (!suivi(nom) && ++essais < 20) setTimeout(vue, 500); })(); };
+  /* Pages de révision et de vacances (29/12) : pas d'encart en haut, l'offre est dite dans l'invitation de fin de page, pendant Noël seulement. */
+  if (/^\/(programme-revisions-noel-|vacances-)/.test(location.pathname)) {
+    var inv = noel && document.querySelector('.wg-invite');
+    if (!inv) return;
+    var offre = document.createElement('span'), lien = inv.querySelector('a');
+    offre.id = 'noel-pass';
+    offre.innerHTML = ' <strong>🎄 Offre de Noël jusqu’au 3 janvier : 9,99 € au lieu de 19,99 €.</strong>';
+    inv.querySelector('p').appendChild(offre);
+    lien.addEventListener('click', function () { suivi('noel-encart-clic-revisions'); });
+    voir('noel-encart-vue-revisions');
+    return;
+  }
   var h = location.hostname.split('.')[0], matiere = /^(maths|francais|anglais|sciences)$/.test(h);
   var dictee = h === 'dictee', jeu = /^(geographie|histoire)$/.test(h);
   var site = matiere || dictee || jeu ? h : /nos-jeux/.test(location.pathname) ? 'nos-jeux' : 'tables';
@@ -23,7 +37,6 @@
   var cible = document.querySelector(matiere || dictee ? '#niveaux' : jeu ? 'main.game' : site === 'nos-jeux' ? 'header.hero' : 'section.hero2');
   if (!cible) return;
   var evt = noel ? 'noel-encart-' : 'pass-encart-';
-  var suivi = function (nom) { try { if (window.track) { window.track(nom + '-' + site); return true; } } catch (e) {} return false; };
   var st = document.createElement('style');
   st.textContent = '#noel-pass{display:flex;align-items:center;gap:12px;box-sizing:border-box;max-width:640px;margin:10px auto 12px;padding:10px 14px;border-radius:18px;' +
     'background:' + (noel ? 'linear-gradient(135deg,#0d5c3d,#12784f)' : 'linear-gradient(135deg,#4a2ee0,#6b3fe8)') + ';border:2px solid #f5b32b;color:#fff;text-align:left;text-decoration:none;font-size:14px;line-height:1.35;box-shadow:0 4px 0 rgba(0,0,0,.18)}' +
@@ -34,12 +47,11 @@
   a.href = 'https://jeux.wagramconseil.fr/pass-famille.html';
   a.innerHTML = noel ? '<span><b>🎄 Offre de Noël : Pass famille</b>Tous les jeux, du CP au CM2. Jusqu’au 3 janvier, puis 19,99 €.</span><span class="np-go">9,99 €</span>'
     : '<span><b>Parents : un seul Pass pour toutes les matières</b>Tous les jeux, du CP au CM2, pour toute la famille.</span><span class="np-go">Découvrir</span>';
-  a.addEventListener('click', function () { suivi(evt + 'clic'); });
+  a.addEventListener('click', function () { suivi(evt + 'clic-' + site); });
   document.head.appendChild(st);
   /* Carte et frise : la page d'accueil est le jeu lui-même, l'encart va donc dessous (prix discret pendant le jeu). */
   if (jeu) a.style.width = 'calc(100% - 24px)';
   var place = document.getElementById('np-place'); /* place déjà réservée dans la page (wagram.css) : rien ne saute */
   if (place) { place.hidden = false; place.appendChild(a); } else cible.parentNode.insertBefore(a, jeu ? cible.nextSibling : cible);
-  var essais = 0;
-  (function vue() { if (!suivi(evt + 'vue') && ++essais < 20) setTimeout(vue, 500); })();
+  voir(evt + 'vue-' + site);
 })();
