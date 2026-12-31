@@ -45,7 +45,9 @@
   var a = document.createElement('a');
   a.id = 'noel-pass';
   a.href = 'https://jeux.wagramconseil.fr/pass-famille.html';
-  a.innerHTML = noel ? '<span><b>🎄 Offre de Noël : Pass famille</b>Tous les jeux, du CP au CM2. Jusqu’au 3 janvier, puis 19,99 €.</span><span class="np-go">9,99 €</span>'
+  /* Le 31/12 seulement : le Pass famille acheté avant minuit (Paris) ouvre aussi la 6e à vie (FIN_6E du service de paiement). */
+  var six = Date.now() >= Date.parse('2026-12-31T00:00:00+01:00') && Date.now() < Date.parse('2027-01-01T00:00:00+01:00');
+  a.innerHTML = noel ? '<span><b>🎄 Offre de Noël : Pass famille</b>' + (six ? 'Acheté aujourd’hui : du CP à la 6e, à vie. 19,99 € dès le 4 janvier.' : 'Tous les jeux, du CP au CM2. Jusqu’au 3 janvier, puis 19,99 €.') + '</span><span class="np-go">9,99 €</span>'
     : '<span><b>Parents : un seul Pass pour toutes les matières</b>Tous les jeux, du CP au CM2, pour toute la famille.</span><span class="np-go">Découvrir</span>';
   a.addEventListener('click', function () { suivi(evt + 'clic-' + site); });
   document.head.appendChild(st);
